@@ -226,7 +226,7 @@ pub(crate) fn scan_stats_over_roots_excluding(
 
 /// [`scan_stats_over_roots`] over one project snapshot's scope: its roots, less its
 /// cache holes and the directories its user excluded.
-#[allow(dead_code, reason = "test helper kept beside the production stats scan")]
+#[expect(dead_code, reason = "test helper kept beside the production stats scan")]
 pub(crate) fn scan_stats_over_project(
     project: &super::input::ProjectSnapshot,
 ) -> (Vec<FileStat>, super::universe::ScanVerdict) {

@@ -56,7 +56,7 @@ pub(crate) enum Reason {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
-#[allow(dead_code, reason = "closed wire vocabulary includes native file and batch producers")]
+#[expect(dead_code, reason = "closed wire vocabulary includes native file and batch producers")]
 pub(crate) enum Unit {
     Files,
     Chunks,

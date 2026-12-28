@@ -290,7 +290,7 @@ pub(crate) fn prepare_file_documents_with_context(
     Ok(documents)
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn check_source_part(
     key: &FileKey,
     parent: &Chunk,

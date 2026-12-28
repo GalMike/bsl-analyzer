@@ -609,7 +609,7 @@ fn process_error(
     }
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "One native compile attempt needs its independent source, request, deadline, and passport inputs"
 )]
@@ -1965,7 +1965,7 @@ async fn verify_copy_extensions(
     Ok(())
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "One extension export uses the source credentials and the current bounded job context"
 )]
@@ -2012,7 +2012,7 @@ async fn export_effective_extensions(
     Ok(())
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "Each source hash recheck uses the same independent bounded snapshot inputs"
 )]
@@ -2063,7 +2063,7 @@ async fn verify_effective_extension_hashes(
     Ok(())
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "The file extension manifest combines source identity with this attempt's tool limits"
 )]

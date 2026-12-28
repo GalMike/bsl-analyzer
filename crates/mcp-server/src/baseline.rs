@@ -663,7 +663,7 @@ impl BaselineRuntime {
         )
     }
 
-    #[allow(clippy::too_many_arguments, reason = "private resolution chain uses all inputs")]
+    #[expect(clippy::too_many_arguments, reason = "private resolution chain uses all inputs")]
     fn bootstrap_for_corpus(
         corpus: CorpusId,
         project_root: Option<&Path>,
@@ -1038,7 +1038,7 @@ impl ExternalBaselineService {
         }))
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the actor call takes the search's own identity values plus the caller's token; a one-use context struct would only rename them"
     )]

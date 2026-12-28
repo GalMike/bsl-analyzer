@@ -105,7 +105,7 @@ pub fn method_result_open_query<'db>(db: &'db dyn HirDatabase, method: MethodIdI
     infer_method_query(db, method).open_result
 }
 
-#[allow(
+#[expect(
     clippy::needless_lifetimes,
     reason = "Salsa callback signature requires explicit lifetimes"
 )]
@@ -118,7 +118,7 @@ pub fn method_result_open_initial<'db>(
     false
 }
 
-#[allow(
+#[expect(
     clippy::needless_lifetimes,
     reason = "Salsa callback signature requires explicit lifetimes"
 )]
@@ -132,7 +132,7 @@ pub fn method_result_open_cycle<'db>(
     *last_provisional || value
 }
 
-#[allow(
+#[expect(
     clippy::needless_lifetimes,
     reason = "Salsa callback signature requires explicit lifetimes"
 )]
@@ -145,7 +145,7 @@ pub fn method_return_type_initial<'db>(
     db.unknown()
 }
 
-#[allow(
+#[expect(
     clippy::needless_lifetimes,
     reason = "Salsa callback signature requires explicit lifetimes"
 )]
@@ -235,7 +235,7 @@ pub fn set_infer_method_lru_sweep_mode(db: &mut dyn HirDatabase, sweep: bool) {
     );
 }
 
-#[allow(
+#[expect(
     clippy::needless_lifetimes,
     reason = "Salsa callback signature requires explicit lifetimes"
 )]
@@ -249,7 +249,7 @@ pub fn infer_method_initial<'db>(
     Arc::new(BodyInferenceResult::empty_for(DefWithBodyId::Method(mid.local_id)))
 }
 
-#[allow(
+#[expect(
     clippy::needless_lifetimes,
     reason = "Salsa callback signature requires explicit lifetimes"
 )]

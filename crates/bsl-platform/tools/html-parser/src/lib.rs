@@ -495,7 +495,7 @@ fn parse_shcntx_data(shcntx_dir: &Path) -> Result<ContextRecords> {
     Ok((types, methods, global_functions, constructors, properties))
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn parse_catalog_directory(
     catalog_path: &Path,
     types: &mut Vec<TypeInfo>,

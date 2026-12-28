@@ -208,7 +208,7 @@ fn check_body_exprs(
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn check_insert_call(
     body: &Body,
     source_map: &BodySourceMap,

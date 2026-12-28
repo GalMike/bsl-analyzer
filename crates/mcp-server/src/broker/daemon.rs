@@ -148,7 +148,7 @@ pub enum SharedSession {
 ///
 /// With a [`SupersedePolicy`], a backend whose executable has been replaced by a newer build
 /// also leaves once its clients' traffic has been quiet for the policy's period.
-#[allow(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
+#[expect(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
 pub async fn run_shared_with_supersede<T, A, F, Fut>(
     key: SharedBackendKey,
     admit: impl Fn(AdapterKind, Vec<u8>) -> A + Send + Sync + 'static,
@@ -191,7 +191,7 @@ where
 }
 
 /// [`run_shared_with_supersede`] for a backend that never retires on being superseded.
-#[allow(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
+#[expect(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
 pub async fn run_shared<T, A, F, Fut>(
     key: SharedBackendKey,
     admit: impl Fn(AdapterKind, Vec<u8>) -> A + Send + Sync + 'static,
@@ -228,7 +228,7 @@ where
 }
 
 #[cfg(test)]
-#[allow(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
+#[expect(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
 async fn serve_shared<L, T, A, F, Fut>(
     key: SharedBackendKey,
     listener: L,
@@ -267,7 +267,7 @@ where
     .await
 }
 
-#[allow(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
+#[expect(clippy::too_many_arguments)] // Each callback belongs to the upper adapter owner.
 async fn serve_shared_policed<L, T, A, F, Fut>(
     key: SharedBackendKey,
     listener: L,
@@ -923,7 +923,7 @@ trait BrokerListener: Send + Sync {
 }
 
 // Only the Windows reservation can be refused: a Unix production build grants every idle exit.
-#[cfg_attr(not(any(windows, test)), allow(dead_code))]
+#[cfg_attr(not(any(windows, test)), expect(dead_code))]
 #[derive(Debug)]
 enum IdleReservation<G> {
     Held(G),

@@ -37,7 +37,7 @@ union MallocConfPtr {
 }
 
 #[cfg(not(target_os = "windows"))]
-#[allow(non_upper_case_globals)]
+#[expect(non_upper_case_globals)]
 #[export_name = "_rjem_malloc_conf"]
 pub static malloc_conf: Option<&'static core::ffi::c_char> =
     Some(unsafe { MallocConfPtr { bytes: &MALLOC_CONF_BYTES[0] }.cchar });
@@ -97,7 +97,7 @@ struct Cli {
 }
 
 #[derive(Subcommand)]
-#[allow(clippy::large_enum_variant, reason = "CLI command enum should stay unboxed")]
+#[expect(clippy::large_enum_variant, reason = "CLI command enum should stay unboxed")]
 enum Commands {
     /// Run diagnostics over a source tree and report the findings.
     Analyze {

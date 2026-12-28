@@ -389,7 +389,7 @@ fn render_validation(
     structured_with_text(text, envelope)
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn envelope_and_text(
     query: &str,
     local: &LocalBlock,
@@ -460,7 +460,7 @@ fn envelope_and_text(
     (envelope, text)
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn render_text(
     query: &str,
     local: &LocalBlock,

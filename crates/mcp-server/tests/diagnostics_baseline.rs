@@ -67,7 +67,7 @@ async fn diagnostic_rules_resident_preserves_occurrence_ranges_and_reloads_param
 }
 
 // Shared helpers for the gates in this binary; not every binary uses every one.
-#[allow(dead_code)]
+#[expect(dead_code)]
 mod common;
 
 type Client = RunningService<RoleClient, ()>;

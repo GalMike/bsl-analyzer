@@ -1184,7 +1184,7 @@ fn estimate_graph_build_eta_seconds(
 /// every file id to its path for id encoding. `batches` are the contiguous runs of
 /// `modules` loaded and projected together (see [`stdx::batch::chunks_by_budget`]);
 /// their union must be `modules` in order.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "each argument is a distinct borrowed channel of the streaming build \
               (inputs, batch opener, row/chunk sinks, progress); a bundling struct \
@@ -1582,7 +1582,7 @@ pub struct ReprojectedRows {
 /// `changed` MUST be a subset of `all_modules` in the same (file-id) order, so a
 /// brand-new aux object introduced by an edit gets the same first-seen spelling a
 /// full build would give it.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the same distinct borrowed channels as the full build it mirrors; \
               the two signatures are read side by side and are kept alike"

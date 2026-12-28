@@ -144,7 +144,7 @@ impl WorkspaceCacheLayout {
             std::env::var_os(WORKSPACE_CACHE_BASE_ENV),
             inherited_origin,
         )?;
-        #[allow(
+        #[expect(
             clippy::disallowed_methods,
             reason = "the system temp dir is the base of the default workspace cache for workspaces that live under it"
         )]
@@ -1808,7 +1808,7 @@ mod tests {
         let project = project(workspace.path());
         let layout =
             WorkspaceCacheLayout::for_project(&project, None, workspace.path(), None).unwrap();
-        #[allow(
+        #[expect(
             clippy::disallowed_methods,
             reason = "verifies that the production default cache base for a temp workspace lands under the OS temp dir"
         )]

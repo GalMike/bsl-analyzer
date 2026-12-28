@@ -3364,7 +3364,7 @@ pub(super) enum GraphAccess {
         since: Instant,
     },
     Held(
-        #[allow(dead_code, reason = "held for its drop, which releases the lock")]
+        #[expect(dead_code, reason = "held for its drop, which releases the lock")]
         crate::workspace_lease::ExclusiveFileLock,
     ),
     /// Ownership is gone; the lock was let go and is never taken again by this process.

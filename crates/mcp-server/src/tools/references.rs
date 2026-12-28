@@ -542,7 +542,7 @@ fn outcome_str(outcome: &ReferencesOutcome) -> &'static str {
     }
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the projection needs the database, the root table, the answer, the request that \
               produced it and both caps; grouping them would be a struct built at the one call \
@@ -1395,7 +1395,7 @@ pub(crate) const DEFAULT_BUDGET: usize = DEFAULT_OUTPUT_BUDGET_TOKENS;
 /// reads this type must say so rather than let "not checked" pass for "checked".
 #[derive(Deserialize, JsonSchema, Serialize)]
 #[serde(deny_unknown_fields)]
-#[allow(dead_code, reason = "schema-only shape published by tools/list")]
+#[expect(dead_code, reason = "schema-only shape published by tools/list")]
 pub(crate) struct ReferenceEntry {
     /// Where the occurrence is, under the location contract.
     location: Option<crate::tools::location::WireLocation>,
@@ -1426,7 +1426,7 @@ pub(crate) struct ReferenceEntry {
 #[derive(Deserialize, JsonSchema, Serialize)]
 #[serde(untagged)]
 #[schemars(transform = crate::tools::symbol_info::union_as_one_of)]
-#[allow(
+#[expect(
     dead_code,
     clippy::large_enum_variant,
     reason = "schema-only union published by tools/list is never instantiated"
@@ -1439,7 +1439,7 @@ pub(crate) enum ReferencesOutput {
 /// The resident is still building, so there is no answer yet — only the lifecycle snapshot
 /// a poller needs to tell progress from a stall.
 #[derive(Deserialize, JsonSchema, Serialize)]
-#[allow(dead_code, reason = "schema-only shape published by tools/list")]
+#[expect(dead_code, reason = "schema-only shape published by tools/list")]
 pub(crate) struct ReferencesLoading {
     /// Version of this response shape. Always `"1"`.
     schema_version: LoadingSchemaVersion,
@@ -1494,7 +1494,7 @@ pub(crate) fn loading(report: &crate::diagnostics_state::StatusReport) -> CallTo
 }
 
 #[derive(Deserialize, JsonSchema, Serialize)]
-#[allow(
+#[expect(
     dead_code,
     reason = "the type exists to publish `outputSchema`; the body it describes is built as a \
               `Value` so the location contract stays the only serializer of a place"

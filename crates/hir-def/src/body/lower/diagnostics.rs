@@ -36,7 +36,7 @@ pub(crate) fn check_duplicated_code_blocks(ctx: &mut LoweringCtx, branch_nodes: 
         }
 
         let mut has_duplicate = false;
-        #[allow(clippy::needless_range_loop, reason = "reported stores the matched branch index")]
+        #[expect(clippy::needless_range_loop, reason = "reported stores the matched branch index")]
         for j in (i + 1)..branch_nodes.len() {
             let other_block = &branch_nodes[j];
             let other_count = count_statements(other_block);

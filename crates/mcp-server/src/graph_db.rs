@@ -1866,7 +1866,7 @@ pub(crate) fn compute_body_patch(
 
 /// As [`compute_body_patch`], with a proved local XML owner delta. Metadata rows and
 /// their old owner prefixes are carried to the same SQL transaction as BSL rows.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the production caller passes distinct inputs for one atomic BSL and metadata projection"
 )]

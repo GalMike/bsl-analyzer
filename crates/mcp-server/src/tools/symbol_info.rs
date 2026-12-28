@@ -33,7 +33,7 @@ pub(crate) const DEFAULT_CANDIDATE_LIMIT: usize = 20;
 #[derive(Deserialize, JsonSchema, Serialize)]
 #[serde(untagged)]
 #[schemars(transform = union_as_one_of)]
-#[allow(
+#[expect(
     dead_code,
     clippy::large_enum_variant,
     reason = "schema-only union published by tools/list is never instantiated"
@@ -103,7 +103,7 @@ struct SymbolInfoCandidates<S> {
 #[derive(Deserialize, JsonSchema, Serialize)]
 #[serde(untagged)]
 #[schemars(transform = overlapping_union)]
-#[allow(dead_code, reason = "schema-only member union published by tools/list")]
+#[expect(dead_code, reason = "schema-only member union published by tools/list")]
 enum SymbolMemberOutput {
     Typed(TypedMemberOutput),
     Callable(CallableMemberOutput),
@@ -171,7 +171,7 @@ struct MemberSignatureOutput {
 macro_rules! wire_enum {
     ($name:ident { $($variant:ident => $wire:literal),+ $(,)? }) => {
         #[derive(Deserialize, JsonSchema, Serialize)]
-        #[allow(dead_code, reason = "schema-only wire values published by tools/list")]
+        #[expect(dead_code, reason = "schema-only wire values published by tools/list")]
         enum $name {
             $(#[serde(rename = $wire)] $variant),+
         }
@@ -367,7 +367,7 @@ pub(crate) fn warrants_rescan(
 /// Resolve the semantic card on the resident host. Runs inside the resident read lock.
 /// `Ok(None)` means the resident could not resolve the request — the caller then offers graph
 /// candidates rather than a hard error. A malformed positional request is a param error.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "one argument per declared tool parameter; a grouping struct here would have to be \
               built at the single call site and taken apart again in the first statement"

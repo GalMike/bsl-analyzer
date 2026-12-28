@@ -795,7 +795,10 @@ fn verify_applied(env: &BenchEnv, post: &ResolvedTarget) -> Result<(), RunError>
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments, reason = "two call sites; grouping would only rename the args")]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "two call sites; grouping would only rename the args"
+)]
 fn run_edit_point(
     args: &RunArgs,
     env: &mut BenchEnv,
@@ -858,7 +861,7 @@ fn run_edit_point(
     finish_report(args, env, target, &after_obs, after_edit_ns, warm_after, Some(phases))
 }
 
-#[allow(clippy::too_many_arguments, reason = "flat report assembly; grouping would only rename")]
+#[expect(clippy::too_many_arguments, reason = "flat report assembly; grouping would only rename")]
 fn finish_mode_report(
     args: &RunArgs,
     env: &BenchEnv,
@@ -884,7 +887,7 @@ fn finish_report(
     build_report(args, env, target, observation, cold_ns, warm_ns, edit, None, None)
 }
 
-#[allow(clippy::too_many_arguments, reason = "flat report assembly; grouping would only rename")]
+#[expect(clippy::too_many_arguments, reason = "flat report assembly; grouping would only rename")]
 fn build_report(
     args: &RunArgs,
     env: &BenchEnv,

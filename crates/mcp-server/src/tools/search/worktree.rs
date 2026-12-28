@@ -115,7 +115,7 @@ impl Candidates {
         }
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "one argument per external baseline input: index, source, query, cancellation, vector, chunk profile and cap"
     )]

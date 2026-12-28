@@ -371,7 +371,7 @@ pub fn parse_form_from_bsl_path_with_owner_in(
     )
 }
 
-#[allow(clippy::type_complexity)]
+#[expect(clippy::type_complexity)]
 pub fn parse_form_from_bsl_path_with_reader_in(
     bsl_path: &std::path::Path,
     owner: Option<&super::helpers::EdtOwnerChildren>,
@@ -819,7 +819,7 @@ fn parse_edt_common_form_descriptor(xml: &str) -> Option<FormMetadataInfo> {
     Some(FormMetadataInfo { name, form_type, uuid: mdo_uuid(root) })
 }
 
-#[allow(clippy::type_complexity)]
+#[expect(clippy::type_complexity)]
 fn parse_edt_form_from_bsl_path_in(
     bsl_path: &std::path::Path,
     parsed: crate::module_path::FormModulePath<'_>,

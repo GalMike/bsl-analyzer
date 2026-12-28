@@ -1,4 +1,4 @@
-#![allow(dead_code)] // Shared by process and resident tests, which use different adapters.
+#![expect(dead_code)] // Shared by process and resident tests, which use different adapters.
 
 use serde_json::Value;
 use std::path::{Path, PathBuf};

@@ -29,7 +29,7 @@ where
     S: Subscriber + for<'span> LookupSpan<'span>,
     W: for<'writer> MakeWriter<'writer> + Send + Sync + 'static,
 {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     pub fn new(spec: &str, writer: W) -> impl Layer<S> {
         let filter = JsonFilter::from_spec(spec);
 

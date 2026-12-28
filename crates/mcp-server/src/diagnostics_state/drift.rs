@@ -1324,7 +1324,7 @@ impl DiagnosticsState {
     }
 
     /// Returns `true` when a pause deferred the batch before any mutation.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn apply_drained_resident(
         &self,
         xml_paths: &[PathBuf],

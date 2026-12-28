@@ -233,7 +233,7 @@ pub fn find_ordinary_binary_companion_sidecar_in(
     }
 }
 
-#[allow(clippy::type_complexity)]
+#[expect(clippy::type_complexity)]
 pub(crate) fn read_ordinary_form_sidecar_in(
     sidecar_path: &Path,
     form_name: &str,

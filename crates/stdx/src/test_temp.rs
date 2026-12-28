@@ -24,7 +24,7 @@ pub fn root() -> &'static Path {
 }
 
 fn absolute_system_temp() -> io::Result<PathBuf> {
-    #[allow(
+    #[expect(
         clippy::disallowed_methods,
         reason = "the normal test root belongs in the configured system temp dir"
     )]
@@ -295,7 +295,7 @@ mod tests {
         let name = dir.path().file_name().unwrap().to_str().unwrap();
         assert!(name.starts_with(PREFIX), "the name shows where it came from, and is not .tmp*");
 
-        #[allow(
+        #[expect(
             clippy::disallowed_methods,
             reason = "positive control: the banned call is exactly what this test compares the wrapper against"
         )]

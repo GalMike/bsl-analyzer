@@ -188,7 +188,7 @@ fn run_publish(
     let sqlite_path = match args.sqlite {
         Some(path) => path,
         None => {
-            #[allow(
+            #[expect(
                 clippy::disallowed_methods,
                 reason = "CLI graph baseline publish stages a temporary SQLite graph cleaned up on drop"
             )]

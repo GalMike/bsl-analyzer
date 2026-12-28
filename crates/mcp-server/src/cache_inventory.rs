@@ -619,7 +619,7 @@ enum Age {
 /// person can resolve and the tool cannot.
 // Every fact the selection rule refuses on is an explicit argument: bundling them would hide
 // which refusal takes precedence and let a caller pass a stale pair together.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn select(
     claimed: bool,
     lease: &LeaseState,

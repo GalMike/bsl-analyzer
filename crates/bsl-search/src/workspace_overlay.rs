@@ -1823,7 +1823,7 @@ impl WorkspaceOverlayCache {
         .map(|(plan, _)| plan)
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the scan, baseline, authority and embed inputs are independent; a wrapper would only rename them"
     )]
@@ -2001,7 +2001,7 @@ impl WorkspaceOverlayCache {
         ))
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the scan, baseline, authority, and embed inputs are independent; a wrapper would only rename them"
     )]
@@ -2132,7 +2132,7 @@ impl WorkspaceOverlayCache {
         })
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the roots, baseline, store, authority, and embed inputs are independent; a wrapper would only rename them"
     )]
@@ -2861,7 +2861,7 @@ pub(crate) struct PointRead {
 /// mark is positive evidence the fingerprint must not be trusted — an edit at unchanged
 /// (len, mtime, canonical) would otherwise be consumed silently. The price is one read per
 /// honest no-op watcher ping.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn classify_point(
     key: &FileKey,
     baseline: &PointBaseline,
@@ -2960,7 +2960,7 @@ pub(crate) fn classify_point(
     PointRead { action, resident_fed, bytes, embedding_failure }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn build_overlay_entry(
     key: &FileKey,
     content: &str,

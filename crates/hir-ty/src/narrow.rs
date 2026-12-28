@@ -2051,7 +2051,7 @@ fn preproc_decision_classes(
         .collect()
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn solve_narrow_solution(
     cfg: Arc<cfg::ControlFlowGraph>,
     body: &Body,
@@ -2542,7 +2542,7 @@ struct CallRebound {
 /// variables, any non-constructor, non-guard call can overwrite narrowed module state; for
 /// `not_undefined` facts on module variables and by-reference parameters, pure state-free
 /// platform globals are additionally exempted.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn call_rebound_names(
     db: &dyn HirDatabase,
     flow: &crate::body_flow::BodyFlow,
@@ -2953,7 +2953,7 @@ fn expr_rebound_before_read_with(
 /// Applies guards from enclosing `?(Усл, А, Б)` and lazy `И`/`ИЛИ` expressions to `expr_idx`,
 /// cancelling earlier guards (and the incoming CFG narrowing) whenever a call-bearing subtree
 /// evaluated before `expr_idx` may have rebound `name`.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the caller supplies flow/base types and the two predicates directly"
 )]
@@ -4153,7 +4153,7 @@ impl NarrowExprIndex {
     }
 
     /// Indexed equivalent of [`refine_by_expr_guards`].
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the caller supplies flow/base types and the two predicates directly"
     )]

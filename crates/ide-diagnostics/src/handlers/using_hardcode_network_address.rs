@@ -227,7 +227,7 @@ pub fn check_body(ctx: &BodyContext, acc: &mut Vec<Diagnostic<LocalRange>>) {
     check_body_literals(ctx.body(), ctx.source_map(), ctx.root(), &config, code, ctx, acc);
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn check_body_literals(
     body: &Body,
     source_map: &BodySourceMap,

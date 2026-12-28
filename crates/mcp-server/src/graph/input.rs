@@ -560,7 +560,7 @@ fn db_for_files_inner(
 /// derives the on-disk path through it, so a lazily-read file must have it. An
 /// unreadable file falls back to an empty overlay so a later query yields `""`
 /// instead of panicking on the disk re-read.
-#[allow(
+#[expect(
     dead_code,
     reason = "compatibility entry point for crate tests that load without path aliases"
 )]

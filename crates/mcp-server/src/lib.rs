@@ -702,7 +702,7 @@ struct SyntaxHelpByReferenceIdParams {
 #[derive(JsonSchema)]
 #[serde(untagged)]
 #[schemars(transform = syntax_help_xor_schema)]
-#[allow(dead_code)] // schema-only mirror; runtime deserialization enforces the same XOR below
+#[expect(dead_code)] // schema-only mirror; runtime deserialization enforces the same XOR below
 enum SyntaxHelpParamsSchema {
     ByName(SyntaxHelpByNameParams),
     ByReferenceId(SyntaxHelpByReferenceIdParams),
@@ -4160,7 +4160,7 @@ impl ServerHandler for McpServer {
     }
 
     // logging/setLevel deprecated in SEP-2577, but logging capability is declared for the quiet-exit notice.
-    #[allow(deprecated)]
+    #[expect(deprecated)]
     async fn set_level(
         &self,
         _request: rmcp::model::SetLevelRequestParams,
@@ -5923,7 +5923,7 @@ mod graph_supersession_contract {
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    #[allow(
+    #[expect(
         clippy::await_holding_lock,
         reason = "serialize environment-dependent fixture across its async calls"
     )]
@@ -6204,7 +6204,7 @@ mod graph_supersession_contract {
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     #[ignore = "необязательный тест: ждёт событие наблюдателя ядра без надёжного срока; при неработающем наблюдателе зависает; запуск: cargo test -p mcp-server --lib -- --ignored --exact graph_supersession_contract::stale_snapshot_served_during_loading"]
-    #[allow(
+    #[expect(
         clippy::await_holding_lock,
         reason = "serialize environment-dependent fixture across its async calls"
     )]
@@ -7255,7 +7255,7 @@ mod resolve_envelope {
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    #[allow(
+    #[expect(
         clippy::await_holding_lock,
         reason = "serialize environment-dependent fixture across its async calls"
     )]

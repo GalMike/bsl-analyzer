@@ -1756,7 +1756,7 @@ impl NotifyActor {
         }
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn load_entry(
         mut watch: impl FnMut(&Path),
         entry: loader::Entry,

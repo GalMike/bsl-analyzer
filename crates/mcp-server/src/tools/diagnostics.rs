@@ -83,7 +83,7 @@ impl JsonSchema for DiagnosticsResponseSchema {
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsBaselineSuccessEnvelope {
     pub revision: u64,
     pub stale: bool,
@@ -92,7 +92,7 @@ pub struct DiagnosticsBaselineSuccessEnvelope {
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsBaselineErrorEnvelope {
     pub revision: u64,
     pub stale: bool,
@@ -101,7 +101,7 @@ pub struct DiagnosticsBaselineErrorEnvelope {
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsBaselineSuccessResult {
     pub baseline: DiagnosticsBaselineSuccess,
     #[schemars(flatten)]
@@ -109,7 +109,7 @@ pub struct DiagnosticsBaselineSuccessResult {
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsBaselineErrorResult {
     pub baseline: DiagnosticsBaselineError,
     #[schemars(flatten)]
@@ -117,7 +117,7 @@ pub struct DiagnosticsBaselineErrorResult {
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsBaselineSuccess {
     pub state: DiagnosticsBaselineSuccessState,
     pub complete: bool,
@@ -139,7 +139,7 @@ pub struct DiagnosticsBaselineSuccess {
 
 #[derive(JsonSchema)]
 #[schemars(rename_all = "snake_case")]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub enum DiagnosticsBaselineSuccessState {
     Disabled,
     Full,
@@ -147,7 +147,7 @@ pub enum DiagnosticsBaselineSuccessState {
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsBaselineError {
     pub state: DiagnosticsBaselineErrorState,
     pub complete: bool,
@@ -170,31 +170,31 @@ pub struct DiagnosticsBaselineError {
 
 #[derive(JsonSchema)]
 #[schemars(rename_all = "snake_case")]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub enum DiagnosticsBaselineErrorState {
     Error,
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsActionResponse {
     pub action: String,
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsSchemaResponse {
     pub schema_version: String,
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsStateResponse {
     pub state: String,
 }
 
 #[derive(JsonSchema)]
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub struct DiagnosticsLoadingResponse {
     pub status: String,
 }

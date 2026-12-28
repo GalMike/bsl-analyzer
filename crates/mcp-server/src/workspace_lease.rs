@@ -351,7 +351,7 @@ impl Drop for VirtualLockWait {
 /// is let go.
 #[cfg(test)]
 struct LockHeldByThisThread {
-    #[allow(dead_code, reason = "held for its drop")]
+    #[expect(dead_code, reason = "held for its drop")]
     guard: StandLock,
     path: PathBuf,
 }
@@ -999,7 +999,7 @@ impl WorkspaceLease {
                 }
             });
             #[cfg(test)]
-            #[allow(deprecated, reason = "test fault injection retains Rust 1.91 compatibility")]
+            #[expect(deprecated, reason = "test fault injection retains Rust 1.91 compatibility")]
             if self.inner.fail_checkpoint_lock.swap(false, Ordering::SeqCst)
                 || self.inner.fail_checkpoint_lock_countdown.fetch_update(
                     Ordering::SeqCst,

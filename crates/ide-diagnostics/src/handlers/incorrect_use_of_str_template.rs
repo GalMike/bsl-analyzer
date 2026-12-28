@@ -257,7 +257,7 @@ fn is_valid_placeholder(num: usize) -> bool {
     (1..=10).contains(&num)
 }
 
-#[allow(clippy::nonminimal_bool)]
+#[expect(clippy::nonminimal_bool)]
 fn compare_template_and_params(template_string: &str, used_params_count: usize) -> bool {
     let bytes = template_string.as_bytes();
     let have_params = used_params_count > 0;
@@ -500,7 +500,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -585,7 +585,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -635,7 +635,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -685,7 +685,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -732,7 +732,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -779,7 +779,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -832,7 +832,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();
@@ -881,7 +881,7 @@ mod tests {
             db.set_file_text(*fid, &file.content);
         }
 
-        #[allow(clippy::arc_with_non_send_sync)]
+        #[expect(clippy::arc_with_non_send_sync)]
         let db = Arc::new(db) as Arc<dyn RootDatabase>;
 
         let config = crate::DiagnosticsConfig::default();

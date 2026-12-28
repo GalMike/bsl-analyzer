@@ -677,7 +677,7 @@ impl SearchEngine {
         }))
     }
 
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity)]
     fn permit_checkpointed_apply(
         operation: &mut dyn FnMut(
             &mut dyn FnMut() -> ControlFlow<()>,
@@ -1920,7 +1920,7 @@ impl SearchEngine {
         observed.emit(kind == "live_index_evicted" && lifecycle::Context::current().is_some());
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_fenced_embedding_pass(
         store: &Store,
         embedder: &Embedder,
@@ -2049,7 +2049,7 @@ impl SearchEngine {
     /// chunks still missing an embedding, embeds their semantic text concurrently,
     /// updates each row, then builds and returns the vector index.
     #[cfg(test)]
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the pass takes distinct execution controls plus the publish fence; bundling them only renames the same call contract"
     )]
@@ -2090,7 +2090,7 @@ impl SearchEngine {
         result
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_embedding_pass_owned(
         store: &Store,
         embedder: &Embedder,
@@ -2194,7 +2194,7 @@ impl SearchEngine {
             // one batch is held per worker, so peak RAM stays bounded by the batch size.
             let (task_tx, task_rx) =
                 crossbeam_channel::bounded::<Vec<(i64, String, String)>>(concurrency * 2);
-            #[allow(clippy::type_complexity)]
+            #[expect(clippy::type_complexity)]
             let (result_tx, result_rx) = crossbeam_channel::bounded::<
                 Result<Vec<(i64, String, Vec<f32>)>, SearchError>,
             >(concurrency * 2);
@@ -4861,7 +4861,7 @@ impl SearchEngine {
     /// its mark is not cleared against a graph that predates it, and a re-mark of an
     /// in-flight path survives the bounded clear. Pass [`i64::MAX`] to consume every mark
     /// (an unbounded caller, e.g. a graph with no wired mark-seq source).
-    #[allow(
+    #[expect(
         clippy::type_complexity,
         reason = "the local permit-all adapter mirrors the existing host checkpoint callback"
     )]
@@ -5663,7 +5663,7 @@ impl SearchEngine {
     /// the live engine's store. The returned [`crate::OverlayPlan`] carries the plan, the vectors already
     /// paid for (live cache wins over the persisted one, and a blob whose length disagrees with the
     /// profile is no hit) and the per-file semantic shortfall, which never withholds the plan.
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the standalone pass's inputs are independent scan/embed inputs; a one-use wrapper would only rename them"
     )]
@@ -5903,7 +5903,7 @@ impl SearchEngine {
     /// persisting each batch's vectors to the standalone `store` as it lands — and handing that
     /// exact batch to `on_batch` (Phase C) immediately — so a mid-pass crash keeps the progress
     /// already paid for and the semantic half fills in as it arrives rather than all at the end.
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the batch pass takes the plan's inputs, the store it persists to, its fences and the Phase-C sink; a one-use struct would only rename them"
     )]
@@ -7765,7 +7765,7 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity)]
     fn checkpointed_atomic_transaction_rolls_back_at_batch_boundary() {
         let connection = rusqlite::Connection::open_in_memory().unwrap();
         connection.execute("CREATE TABLE applied (value INTEGER NOT NULL)", []).unwrap();
@@ -7962,7 +7962,7 @@ mod tests {
                 .collect()
         }
 
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         fn run_apply(
             apply: &mut dyn FnMut(
                 &mut dyn FnMut() -> ControlFlow<()>,
@@ -8084,7 +8084,7 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity)]
     fn embedding_publish_fence() {
         use crate::{
             Chunk, ChunkKind, EmbedderConfig, EmbeddingExecutionPolicy, SearchConfig, Store,
@@ -10133,7 +10133,7 @@ mod tests {
     /// carriers; the reverse order, which this test forbids, would leave it owned by neither: the
     /// mark cleared and the record with no obligation to rebuild it.
     #[test]
-    #[allow(clippy::type_complexity, reason = "the fence adapter's type is the host's own")]
+    #[expect(clippy::type_complexity, reason = "the fence adapter's type is the host's own")]
     fn a_refused_context_refresh_hands_the_store_less_key_over_before_it_clears_the_mark() {
         struct Graph;
         impl crate::ports::GraphContextProvider for Graph {
@@ -10577,7 +10577,7 @@ mod tests {
     }
 
     #[test]
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity)]
     fn fenced_context_refresh_preserves_completed_batch_and_clears_mark_only_after_retry() {
         use crate::{Chunk, ChunkKind, Store};
 

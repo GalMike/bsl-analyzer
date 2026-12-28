@@ -24,7 +24,7 @@ impl<S> SpanTree<S>
 where
     S: Subscriber + for<'span> LookupSpan<'span>,
 {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     pub fn new(spec: &str) -> impl Layer<S> {
         let (write_filter, allowed_names) = WriteFilter::from_spec(spec);
 

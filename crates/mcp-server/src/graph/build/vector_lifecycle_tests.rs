@@ -564,7 +564,7 @@ async fn issue441_stop_mcp(
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "process-wide embedding environment fixture; run explicitly and serially"]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "the process environment lock must span this async fixture so embedding settings stay isolated"
 )]
@@ -1311,7 +1311,7 @@ fn issue441_search_hits_match_sqlite(
 /// memory, CPU, and time. The regular graph tests remain small and deterministic.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "large mounted-disk MCP/SQLite/USEARCH acceptance workload"]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "the process environment lock must span this async workload so embedding settings stay isolated"
 )]

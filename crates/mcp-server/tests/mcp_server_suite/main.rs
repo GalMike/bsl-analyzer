@@ -2,7 +2,7 @@
 //! target: each file a module, so the crate links one test binary instead of one per file.
 
 #[path = "../common/mod.rs"]
-#[allow(dead_code, reason = "shared test harness helpers are used selectively across suites")]
+#[expect(dead_code, reason = "shared test harness helpers are used selectively across suites")]
 mod common;
 
 mod contract;

@@ -481,7 +481,7 @@ fn add_token(
     add_edit(bytes, source, token.range.clone(), new_name, edits);
 }
 
-#[allow(clippy::too_many_arguments)] // Both raw ranges and semantic identities are required for one source file.
+#[expect(clippy::too_many_arguments)] // Both raw ranges and semantic identities are required for one source file.
 fn apply_paths(
     db: &RootDatabaseImpl,
     file_id: FileId,
@@ -511,7 +511,7 @@ fn apply_paths(
     }
 }
 
-#[allow(clippy::too_many_arguments)] // XML byte mapping and query metadata resolution share the same immutable input.
+#[expect(clippy::too_many_arguments)] // XML byte mapping and query metadata resolution share the same immutable input.
 fn xml_queries(
     db: &RootDatabaseImpl,
     file_id: FileId,

@@ -15,7 +15,7 @@ fn require_onec_connection(
     state.onec_connection(connection).map_err(|e| McpError::invalid_params(e, None))
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "The check route needs independent source, backend selection, module context, budget, and cancellation inputs"
 )]

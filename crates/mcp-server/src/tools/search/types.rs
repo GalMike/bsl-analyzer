@@ -42,7 +42,7 @@ pub(super) const DOCS_SCHEMA_VERSION: &str = "6";
 // The parity test below validates every native failure code against this schema.
 #[derive(JsonSchema)]
 #[serde(deny_unknown_fields)]
-#[allow(dead_code, reason = "schema-only mirror of the native embedding failure")]
+#[expect(dead_code, reason = "schema-only mirror of the native embedding failure")]
 struct SemanticFailureSchema {
     code: SemanticFailureCodeSchema,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -55,7 +55,7 @@ struct SemanticFailureSchema {
 
 #[derive(JsonSchema)]
 #[serde(rename_all = "snake_case")]
-#[allow(
+#[expect(
     dead_code,
     clippy::enum_variant_names,
     reason = "schema-only mirror of the native embedding failure codes"
@@ -87,7 +87,7 @@ pub(super) fn search_schema_version(action: &str) -> &'static str {
 // profiles. Not a doc comment: it would land in the published schema as its description.
 #[derive(JsonSchema, Serialize)]
 #[serde(untagged)]
-#[allow(dead_code, reason = "schema-only union published by tools/list")]
+#[expect(dead_code, reason = "schema-only union published by tools/list")]
 enum SearchOutput<C, H = Value> {
     SearchCode(SearchHits<SearchCodeAction, C, H>),
     FindDocs(SearchHits<FindDocsAction, SearchSchemaVersion>),
@@ -122,7 +122,7 @@ enum SearchOutput<C, H = Value> {
 /// without either `search_code` branch and with status naming only `lite`.
 #[derive(JsonSchema, Serialize)]
 #[serde(untagged)]
-#[allow(dead_code, reason = "schema-only union published by tools/list")]
+#[expect(dead_code, reason = "schema-only union published by tools/list")]
 enum LiteSearchOutput {
     FindDocs(SearchHits<FindDocsAction, SearchSchemaVersion>),
     SearchDocs(SearchHits<SearchDocsAction, SearchSchemaVersion>),
@@ -153,7 +153,7 @@ enum LiteSearchOutput {
 
 #[derive(JsonSchema, Serialize)]
 #[serde(rename_all = "snake_case")]
-#[allow(dead_code, reason = "schema-only enum")]
+#[expect(dead_code, reason = "schema-only enum")]
 enum LiteSearchProfile {
     Lite,
 }
@@ -221,7 +221,7 @@ struct SearchNotReady<A, V> {
 macro_rules! const_enum {
     ($name:ident, $variant:ident, $wire:literal) => {
         #[derive(JsonSchema, Serialize)]
-        #[allow(dead_code, reason = "schema-only const discriminator")]
+        #[expect(dead_code, reason = "schema-only const discriminator")]
         enum $name {
             #[serde(rename = $wire)]
             $variant,
@@ -242,7 +242,7 @@ const_enum!(NotReadyStatus, NotReady, "not_ready");
 
 #[derive(JsonSchema, Serialize)]
 #[serde(rename_all = "snake_case")]
-#[allow(dead_code, reason = "schema-only enum")]
+#[expect(dead_code, reason = "schema-only enum")]
 enum SearchProfile {
     Workspace,
     Reference,
@@ -250,7 +250,7 @@ enum SearchProfile {
 
 #[derive(JsonSchema, Serialize)]
 #[serde(rename_all = "snake_case")]
-#[allow(dead_code, reason = "schema-only enum")]
+#[expect(dead_code, reason = "schema-only enum")]
 enum SearchState {
     Ready,
     Loading,

@@ -299,7 +299,7 @@ fn create_native_log(path: &Path) -> Result<(), ProcessFailure> {
     Ok(())
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "One Xvfb-wrapped Designer launch takes distinct process, deadline, output, and display inputs"
 )]
@@ -440,7 +440,7 @@ fn append_designer_args(command: &mut Command, args: &[OsString]) -> Result<(), 
     Ok(())
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "The bounded child runner takes distinct process, deadline, and log inputs"
 )]

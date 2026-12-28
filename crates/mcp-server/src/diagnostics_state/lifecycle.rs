@@ -1522,7 +1522,7 @@ impl DiagnosticsState {
     /// mutation — substrate point-refresh + body re-key + `Running`-guard — with the scan
     /// path via [`apply_resident_changes`]; only the stats update differs (delta vs full
     /// rebase), because the drain has no whole-workspace scan to rebase onto.
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "one bucket per drift class, same as the classifier"
     )]

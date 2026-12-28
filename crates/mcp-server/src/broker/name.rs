@@ -495,7 +495,7 @@ fn runtime_socket_layout() -> io::Result<SocketDirLayout> {
     #[cfg(not(unix))]
     let (canonical, temp_is_uid_private) = (None, false);
 
-    #[allow(
+    #[expect(
         clippy::disallowed_methods,
         reason = "the system temp dir is one of the candidate socket directories, chosen by socket_dir_source"
     )]
@@ -547,7 +547,7 @@ fn without_trailing_separators(path: &Path) -> &Path {
 #[cfg(unix)]
 fn temp_dir_is_uid_private() -> bool {
     use std::os::unix::fs::{MetadataExt, PermissionsExt};
-    #[allow(
+    #[expect(
         clippy::disallowed_methods,
         reason = "asks whether the system temp dir itself is private to our uid, so it must read that dir"
     )]

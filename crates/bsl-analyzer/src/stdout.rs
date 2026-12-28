@@ -16,7 +16,7 @@ pub(crate) fn print(args: fmt::Arguments<'_>) {
     }
 }
 
-#[allow(unused_macros, reason = "the library prints only whole lines")]
+#[expect(unused_macros, reason = "the library prints only whole lines")]
 macro_rules! print {
     ($($arg:tt)*) => {
         $crate::stdout::print(format_args!($($arg)*))

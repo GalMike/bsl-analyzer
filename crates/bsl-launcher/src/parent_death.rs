@@ -4,7 +4,7 @@ use anyhow::Result;
 
 pub struct LifecycleGuard {
     #[cfg(windows)]
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     job: windows_impl::JobHandle,
 }
 

@@ -486,7 +486,7 @@ fn late_embedding_response_cannot_write_after_rowid_reuse_for_new_payload() {
 
 /// Batch totals the progress record shows while each request is in flight. A finished pass
 /// clears its counters, so the plan is observable only while the pass still runs.
-#[allow(clippy::type_complexity, reason = "a fixture reply paired with its sample log")]
+#[expect(clippy::type_complexity, reason = "a fixture reply paired with its sample log")]
 fn sampling_batches(
     progress: &Arc<IndexProgress>,
     mut reply: impl FnMut(usize, &[u8]) -> (u16, String) + Send + 'static,

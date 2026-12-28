@@ -1900,7 +1900,7 @@ enum PreparedFile {
 /// caller owns the drift-baseline update (full rebase vs incremental), and lays the
 /// `read_past_scan` answer over it: the bodies whose bytes, read here, differ from what the
 /// scan saw, each with the fingerprint of the bytes actually applied.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the drift batch fields are already the shared caller interface; bundling hides which list is which"
 )]

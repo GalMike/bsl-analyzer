@@ -233,7 +233,7 @@ fn sort_key(result: MatchResult, band: &str, typematch: char, freq: char, label:
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn push_band<DB: RootDatabase>(
     out: &mut Vec<CompletionItem>,
     seen: &mut HashSet<String>,

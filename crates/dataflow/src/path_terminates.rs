@@ -37,7 +37,7 @@ impl Lattice for MayFallthrough {
 }
 
 pub struct PathTerminatesTransfer {
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     config: PathTerminatesConfig,
 }
 

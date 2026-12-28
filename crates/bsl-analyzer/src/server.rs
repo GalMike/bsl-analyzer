@@ -229,7 +229,7 @@ pub fn main_loop_resumed(
 }
 
 // A per-session test probe avoids global state shared by concurrent LSP sessions.
-#[cfg_attr(test, allow(clippy::too_many_arguments))]
+#[cfg_attr(test, expect(clippy::too_many_arguments))]
 fn run_shared_initialized(
     connection: Connection,
     workspace: impl FnOnce() -> Result<mcp_server::WorkspaceHandle>,
@@ -433,7 +433,7 @@ fn client_supports_workspace_diagnostic_refresh(raw_capabilities: &serde_json::V
 }
 
 pub fn extract_workspace_root(params: &InitializeParams) -> Option<PathBuf> {
-    #[allow(deprecated)]
+    #[expect(deprecated)]
     if let Some(ref root_uri) = params.root_uri {
         if let Ok(path) = root_uri.to_file_path() {
             return Some(path);
@@ -1244,7 +1244,7 @@ fn flush_paused_vfs_events(state: &mut GlobalState) -> Result<()> {
     Ok(())
 }
 
-#[allow(
+#[expect(
     dead_code,
     reason = "standalone entry point kept for tests and callers that flush removal batches on their own"
 )]

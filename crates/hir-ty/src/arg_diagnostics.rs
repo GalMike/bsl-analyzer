@@ -118,7 +118,7 @@ fn arg_diagnostics_heap(v: &Arc<Vec<InferenceDiagnostic>>) -> usize {
     stdx::heap::vec_bytes::<InferenceDiagnostic>(v.len())
 }
 
-#[allow(clippy::too_many_arguments, reason = "per-body inference slices passed directly")]
+#[expect(clippy::too_many_arguments, reason = "per-body inference slices passed directly")]
 fn body_arg_diagnostics(
     db: &dyn HirDatabase,
     file_id: FileId,
@@ -216,7 +216,7 @@ fn body_arg_diagnostics(
     out
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "caller context passed directly without a single-use wrapper struct"
 )]

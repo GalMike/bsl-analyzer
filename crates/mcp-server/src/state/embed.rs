@@ -287,7 +287,7 @@ impl SharedState {
     /// is a fast-path hint to skip a round when a fresher reload is imminent.
     // Each handle is an independent owner used by the long-lived publish closure; grouping them
     // would only move the same lifecycle dependencies behind a bag-of-fields type.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub(super) fn build_publish_hook(
         search_engine: SharedSearchEngine,
         stop: super::OwnerStop,
@@ -685,7 +685,7 @@ impl SharedState {
     /// "no embedder" is its own verdict rather than a terminal skip. `Pending` is reserved for a
     /// clean, complete plan whose vectors are still owed — the only case where a later pass has
     /// real work left.
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the pass's own evidence is a flat list of counters; a one-use struct would only rename them"
     )]
@@ -928,7 +928,7 @@ impl SharedState {
                 return super::WorkspaceSearchApply::Released;
             }
             #[cfg(test)]
-            #[allow(deprecated, reason = "test fault injection retains Rust 1.91 compatibility")]
+            #[expect(deprecated, reason = "test fault injection retains Rust 1.91 compatibility")]
             if FORCE_OVERLAY_PUBLICATION_REFUSALS
                 .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |remaining| {
                     remaining.checked_sub(1)
@@ -1195,7 +1195,7 @@ impl SharedState {
     /// was asked.
     // The test-side spelling of the call the hook makes, argument for argument; naming a
     // struct for it would only rename the hook's own inputs.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     #[cfg(test)]
     fn refresh_search_contexts_after_graph(
         engine: &SharedSearchEngine,
@@ -1227,7 +1227,7 @@ impl SharedState {
         )
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         clippy::type_complexity,
         reason = "the host passes one retry budget to the existing worker contract; a wrapper would only rename these inputs"
@@ -1377,7 +1377,7 @@ impl SharedState {
     /// index swap. When no embedder is configured the kick returns without claiming (lexical
     /// results, already fresh from the refresh, are the whole story).
     // Reuse the existing owner/single-flight controls with the same frozen input profile.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn kick_context_reembed(
         engine: &SharedSearchEngine,
         stop: &super::OwnerStop,
@@ -1435,7 +1435,7 @@ impl SharedState {
     /// The returned handle lets a test wait for the pass to end by joining it. Production drops
     /// it, which detaches the thread as before. `None` means no pass started: it was skipped, or
     /// the spawn failed.
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "the host passes one retry budget to the existing worker contract; a wrapper would only rename these inputs"
     )]

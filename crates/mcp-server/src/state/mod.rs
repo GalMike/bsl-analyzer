@@ -50,7 +50,7 @@ pub(crate) struct ReferenceSearchState {
     /// SQLite file this search state owns; reference and lite keep separate files.
     db_path: Option<PathBuf>,
     /// Held for the lite reference index lifetime so stale-file cleanup skips a live DB.
-    #[allow(
+    #[expect(
         dead_code,
         reason = "the file handle is kept alive by the state for its advisory lock lifetime"
     )]
@@ -488,7 +488,7 @@ pub struct SharedState {
     /// which have no workspace tree to watch. Held so additional sinks (diagnostics
     /// drain-on-read, graph invalidation) can subscribe once they land; the search
     /// sink already runs off a clone taken at construction.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     change_hub: Option<WorkspaceChangeHub>,
     /// This daemon's claim on the workspace's derived caches, held so the serve loop can retire
     /// a superseded backend early. Unmanaged for profiles with no workspace to coordinate over.
@@ -1267,7 +1267,7 @@ impl SharedState {
 
     // Consumed by the diagnostics/graph sinks once they subscribe; exposed now so
     // the hub the daemon owns is reachable from the tool layer.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     pub(crate) fn change_hub(&self) -> Option<&WorkspaceChangeHub> {
         self.change_hub.as_ref()
     }

@@ -96,7 +96,7 @@ const DYNAMIC_SOURCE: &str = r#"&НаКлиенте
 КонецПроцедуры
 "#;
 
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared test module is imported by suites that exercise different entry points."
 )]
@@ -106,7 +106,7 @@ pub fn command_module_export_diagnostics() -> (Vec<Diagnostic>, String) {
     })
 }
 
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared test module is imported by suites that exercise different entry points."
 )]
@@ -114,7 +114,7 @@ pub fn command_module_callback_guard_diagnostics() -> (Vec<Diagnostic>, String) 
     command_module_diagnostics(SOURCE, callback_guard_diagnostics)
 }
 
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared test module is imported by suites that exercise different entry points."
 )]
@@ -122,7 +122,7 @@ pub fn command_module_dynamic_callback_guard_diagnostics() -> (Vec<Diagnostic>, 
     command_module_diagnostics(DYNAMIC_SOURCE, callback_guard_diagnostics)
 }
 
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared test module is imported by platform-facts integration suites."
 )]
@@ -140,7 +140,7 @@ pub fn command_module_bare_receiver_callback_guard_diagnostics() -> (Vec<Diagnos
     })
 }
 
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared test module is imported by platform-facts integration suites."
 )]

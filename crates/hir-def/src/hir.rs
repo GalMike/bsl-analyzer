@@ -82,7 +82,7 @@ pub struct IfStmt {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-#[allow(clippy::type_complexity)]
+#[expect(clippy::type_complexity)]
 pub struct PreprocIfStmt {
     pub condition_range: LocalRange,
     pub directive_range: LocalRange,

@@ -723,7 +723,7 @@ fn percent_encode(value: &str) -> String {
 
 #[derive(JsonSchema, Serialize)]
 #[serde(untagged)]
-#[allow(
+#[expect(
     clippy::large_enum_variant,
     reason = "boxing the flattened card changes the published Schemars union shape"
 )]

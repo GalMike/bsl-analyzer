@@ -90,7 +90,7 @@ fn convert_sdbl_tokens_to_highlights(
     highlights
 }
 
-#[allow(clippy::type_complexity)]
+#[expect(clippy::type_complexity)]
 fn find_sdbl_entry_by_range<'a>(
     sdbl_hir_entries: &'a std::sync::Arc<
         Vec<(hir::SdblExprId, std::sync::Arc<sdbl_hir::SdblPackage>)>,

@@ -363,7 +363,7 @@ async fn foreign_job_that_forbids_breakaway_keeps_a_serving_broker_and_its_own_l
 
 #[test]
 #[ignore = "self-exec fixture invoked only by the Windows process lifecycle tests"]
-#[allow(
+#[expect(
     clippy::zombie_processes,
     reason = "The parent test owns worker process handles and terminates ordinary children through its Job Object"
 )]

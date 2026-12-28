@@ -87,7 +87,7 @@ mod tests {
     }
 
     #[derive(Debug, Clone, PartialEq, Eq)]
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     enum MockStmt {
         Expr(ExprId),
         Return(Option<ExprId>),

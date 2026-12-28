@@ -254,7 +254,7 @@ impl ModuleInterface {
         interface
     }
 
-    #[allow(clippy::too_many_arguments, reason = "one call per item kind, all fields named")]
+    #[expect(clippy::too_many_arguments, reason = "one call per item kind, all fields named")]
     fn method_decl(
         id: MethodId,
         name: &Name,

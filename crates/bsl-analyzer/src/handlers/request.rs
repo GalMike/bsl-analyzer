@@ -2250,7 +2250,7 @@ fn convert_document_symbol(
         Some(convert_document_symbols(line_index, text, sym.children, encoding)?)
     };
 
-    #[allow(deprecated)]
+    #[expect(deprecated)]
     Some(lsp_types::DocumentSymbol {
         name: sym.name,
         detail: None,

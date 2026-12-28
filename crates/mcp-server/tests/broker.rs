@@ -9,7 +9,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 // Shared helpers for the gates in this binary; not every binary uses every one.
-#[allow(dead_code)]
+#[expect(dead_code)]
 mod common;
 
 #[cfg(any(unix, windows))]

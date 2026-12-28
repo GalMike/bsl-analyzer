@@ -87,7 +87,7 @@ fn walked_file_key(
 /// The root table is built by the SAME call the daemon reading these rows makes, off the
 /// same project model — parity of keys has to follow from one construction, not from two
 /// implementations that happen to agree today.
-#[allow(
+#[expect(
     clippy::disallowed_methods,
     reason = "the FTS database of a baseline sync is production scratch, not test scratch: it lives for the duration of one publish and is never inside the test run root"
 )]
@@ -171,7 +171,7 @@ pub(super) fn build_workspace_code(
     })
 }
 
-#[allow(
+#[expect(
     clippy::disallowed_methods,
     reason = "the FTS database of a baseline sync is production scratch, not test scratch: it lives for the duration of one publish and is never inside the test run root"
 )]

@@ -373,7 +373,7 @@ impl<'a> ConditionalEnvIndex<'a> {
         Some(env)
     }
 
-    #[allow(
+    #[expect(
         clippy::too_many_arguments,
         reason = "The segment-tree descent carries the query bounds, the result slot and the shared budget."
     )]
@@ -1441,7 +1441,7 @@ fn semantic_notify_facts_heap(facts: &Arc<SemanticNotifyFacts>) -> usize {
         + facts.notify_candidates.len() * std::mem::size_of::<NotifyCandidate>()
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "The projection keeps database context and caller-specific inputs separate from its output."
 )]
@@ -1772,7 +1772,7 @@ fn same_normalized_target(left: &NotifyTarget, right: &NotifyTarget) -> bool {
     }
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "Source provenance and inferred receiver state are both needed to create each registration."
 )]

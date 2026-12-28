@@ -907,7 +907,7 @@ fn foreign_lease(generation: u64) -> String {
 /// An index that cannot be opened is not an index being built: the next request meets the same
 /// file, so the answer names the failure and gives no time to come back at.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "the env lock must span the boots; the embedding configuration is process-global"
 )]
@@ -947,7 +947,7 @@ async fn search_code_names_the_failure_of_an_index_that_did_not_open() {
 /// A cache held by another process is worth waiting for only while the boot itself waits for it.
 /// Once the holder leaves, the same process builds the index with no restart.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "the env lock must span the boot; the embedding configuration is process-global"
 )]
@@ -995,7 +995,7 @@ async fn search_code_waits_for_a_held_cache_and_serves_once_it_is_free() {
 /// "Not found" and "not read" are different answers, and the first boot over a tree has to tell
 /// them apart as every later one does.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "the env lock must span the boots; the embedding configuration is process-global"
 )]
@@ -1030,7 +1030,7 @@ async fn search_code_says_that_a_file_was_not_read_from_the_first_boot_on() {
 /// A cache directory owned by another workspace will never be claimed by waiting, so `search_code`
 /// refuses it immediately with `cache_unavailable` instead of asking the caller to wait.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "the env lock must span the boot; the embedding configuration is process-global"
 )]

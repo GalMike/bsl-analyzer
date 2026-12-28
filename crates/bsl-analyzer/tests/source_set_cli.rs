@@ -4694,7 +4694,7 @@ impl McpSession {
     }
 
     // Keep each launch dimension explicit for native fixtures and avoid hidden defaults.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn start_transport(
         workspace: &Path,
         flags: &[&str],
@@ -4724,7 +4724,7 @@ impl McpSession {
 
     // These launch inputs stay explicit so each native fixture's cache, state, transport,
     // embedder, and owned-process relationship is visible at its call site.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     #[cfg(windows)]
     fn start_transport_with_cwd(
         workspace: &Path,
@@ -4755,7 +4755,7 @@ impl McpSession {
     }
 
     // The extra inputs are required by the native broker fixtures and remain explicit above.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn start_transport_with_cwd_and_log(
         workspace: &Path,
         flags: &[&str],

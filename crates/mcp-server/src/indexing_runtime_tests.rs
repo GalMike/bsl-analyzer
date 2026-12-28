@@ -233,7 +233,7 @@ fn provider_env(provider: &Provider) -> Vec<EnvVarGuard> {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "intentional contention fixture; other runtime workers serve requests while the test holds the engine and environment guards"
 )]
@@ -353,7 +353,7 @@ async fn indexing_polling_smoke() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-#[allow(
+#[expect(
     clippy::await_holding_lock,
     reason = "intentional contention fixture; other runtime workers serve requests while the test holds the engine and environment guards"
 )]

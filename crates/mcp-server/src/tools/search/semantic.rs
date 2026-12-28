@@ -23,7 +23,7 @@ use tracing::warn;
 /// Produce semantic (pgvector) code hits, separated from presentation. Hard policy/terminal
 /// failures are `Err`; a still-warming index is `Pending`; a semantic shortfall that
 /// `hybrid_code` can degrade past is `Unavailable`.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "semantic search has the lexical inputs plus its runtime status; a one-use context struct would only rename them"
 )]
@@ -356,7 +356,7 @@ fn resolve_direct_semantic(
 /// Called under the engine lock after [`resolve_direct_semantic`] confirmed readiness and the
 /// embed completed. The snapshot and model identity were resolved in the lock-free phase and are
 /// passed in directly; no second `resolve_snapshot` call is made.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the resolved identity travels as the separate values the actor call takes"
 )]

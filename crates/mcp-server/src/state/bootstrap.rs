@@ -1531,7 +1531,7 @@ impl SharedState {
     // progress, runtime status, indexer counter, roots, baseline, graph, embed flight).
     // Bundling them into a context struct would only move the same fields behind one name
     // without clarifying anything, so the small over-arity is accepted here.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn spawn_workspace_search_init(
         search_engine: SharedSearchEngine,
         initializing: Arc<AtomicBool>,
@@ -2766,7 +2766,7 @@ impl SharedState {
     /// read of every file in the configuration, on every boot. `None` (tests, and the
     /// entry points that have no hub) waits for nothing and reports no watch.
     // Keep the frozen input profile explicit beside the existing workspace ownership controls.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub(super) fn init_workspace_search_engine(
         workspace_root: &std::path::Path,
         watch: Option<(&WorkspaceChangeHub, super::sync::WatchWaitPolicy)>,
@@ -5168,7 +5168,7 @@ mod tests {
             .expect("fixture cache namespace resolves")
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn spawn_local_boot(
         workspace: PathBuf,
         hub: WorkspaceChangeHub,

@@ -7,7 +7,7 @@ use bsl_platform::{
 /// verdicts from the five-parameter signature, while
 /// [`bsl_platform::has_callback_description_constructor_facts`] stays false, so semantic
 /// normalization runs with partial callback facts.
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared support module is included by suites that serve different snapshots."
 )]
@@ -34,7 +34,7 @@ pub fn unreadable_callback_constructor_snapshot() -> PlatformHelp {
     )
 }
 
-#[allow(
+#[expect(
     dead_code,
     reason = "The shared support module is included by suites that serve different snapshots."
 )]

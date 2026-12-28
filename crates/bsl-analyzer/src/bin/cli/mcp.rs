@@ -998,7 +998,7 @@ fn env_broker_override() -> Option<bool> {
 /// The broker proxy: connect to (or launch) the shared per-project backend and relay
 /// stdio to it. The backend is this same binary re-executed with `--mode daemon` and
 /// the same launch parameters, so it resolves to the same backend identity.
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "the daemon argv is assembled once; each parameter is a separate launch decision"
 )]
@@ -1737,7 +1737,7 @@ fn run_mcp_http(
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)] // The caller registers the signal before taking the lease.
+#[expect(clippy::too_many_arguments)] // The caller registers the signal before taking the lease.
 async fn serve_http_until_signal(
     listener: tokio::net::TcpListener,
     server: mcp_server::McpServer,

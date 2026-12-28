@@ -243,7 +243,7 @@ fn is_record_kind(kind: MetadataKind) -> bool {
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn push_platform_prefix_properties(
     db: &dyn TypeKernelDb,
     kind: MetadataKind,

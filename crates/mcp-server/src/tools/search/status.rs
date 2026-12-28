@@ -126,7 +126,7 @@ pub(crate) fn baseline_warming_not_ready(progress: &IndexProgress) -> CallToolRe
     )
 }
 
-#[allow(clippy::too_many_arguments, reason = "distinct status inputs, mirrored by _with_cap")]
+#[expect(clippy::too_many_arguments, reason = "distinct status inputs, mirrored by _with_cap")]
 pub fn search_status(
     profile: crate::McpProfile,
     engine: &crate::state::SharedSearchEngine,
@@ -224,7 +224,7 @@ pub(crate) fn index_initialization(
 // outcome, baselines, the empty slot's own verdict) plus the test-only acquire cap; bundling
 // them into a context struct would only rename the same fields, so the one-over-limit arity is
 // accepted here.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(super) fn search_status_with_cap(
     profile: crate::McpProfile,
     engine: &crate::state::SharedSearchEngine,
@@ -916,7 +916,7 @@ fn baseline_probe_unreachable(baseline_probe: Option<&BaselineStatusProbe>) -> b
     )
 }
 
-#[allow(clippy::too_many_arguments, reason = "distinct status inputs, mirrors search_status")]
+#[expect(clippy::too_many_arguments, reason = "distinct status inputs, mirrors search_status")]
 fn write_summary_block(
     profile: crate::McpProfile,
     out: &mut String,

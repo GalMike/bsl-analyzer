@@ -302,7 +302,7 @@ fn check_body_exprs(
     }
 }
 
-#[allow(clippy::too_many_arguments, reason = "HIR binary-expression check needs all inputs")]
+#[expect(clippy::too_many_arguments, reason = "HIR binary-expression check needs all inputs")]
 fn check_binary_expr_hir(
     expr_id: ExprId,
     lhs: ExprId,

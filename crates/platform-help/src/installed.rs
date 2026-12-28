@@ -122,7 +122,7 @@ impl LoadContext {
             .map(PathBuf::from)
             .or_else(|| dirs::cache_dir().map(|dir| dir.join("bsl-analyzer").join("platform-help")))
             .unwrap_or_else(|| {
-                #[allow(
+                #[expect(
                     clippy::disallowed_methods,
                     reason = "last-resort cache location when neither the override nor the OS cache dir is available"
                 )]

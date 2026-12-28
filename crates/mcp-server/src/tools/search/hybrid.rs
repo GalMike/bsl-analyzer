@@ -42,8 +42,8 @@ fn hits_budget(max_output_tokens: usize, note: Option<&str>, facts: &WorkspaceFa
 // This is the tool-dispatch boundary: each argument is an independent runtime handle or
 // per-request value pulled straight from `SharedState`, with no natural sub-grouping that a
 // context struct would not make more obscure than the flat list.
-#[allow(clippy::too_many_arguments)]
-#[allow(dead_code)] // unmanaged, uncancellable compatibility wrapper for tests
+#[expect(clippy::too_many_arguments)]
+#[expect(dead_code)] // unmanaged, uncancellable compatibility wrapper for tests
 pub fn hybrid_code(
     engine: &crate::state::SharedSearchEngine,
     semantic_runtime: &Arc<Mutex<SemanticRuntimeStatus>>,
@@ -76,7 +76,7 @@ pub fn hybrid_code(
     })
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn hybrid_code_cancellable(
     engine: &crate::state::SharedSearchEngine,
     cancel: &CancellationToken,

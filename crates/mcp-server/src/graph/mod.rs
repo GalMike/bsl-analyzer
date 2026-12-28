@@ -32,17 +32,17 @@ pub(crate) mod watcher;
 
 #[cfg(test)]
 pub(crate) use input::db_for_files;
-#[allow(
+#[expect(
     unused_imports,
     reason = "the stable graph facade preserves crate::graph helper paths while leaf consumers import directly"
 )]
 pub(crate) use input::{build_source_root, db_for_files_lazy, ProjectSnapshot, GRAPH_SOURCE_ROOT};
-#[allow(
+#[expect(
     unused_imports,
     reason = "the stable graph facade preserves crate::graph scan paths while leaf consumers import directly"
 )]
 pub(crate) use scan::{classify_changes, FileStat, WorkspaceDiff};
-#[allow(
+#[expect(
     unused_imports,
     reason = "the stable graph facade preserves crate::graph snapshot paths while implementation stays private"
 )]
@@ -51,7 +51,7 @@ pub(crate) use snapshot::{
     PooledGraphDb, BACKGROUND_READ_WAIT,
 };
 pub(crate) use state::{GraphState, OwedContextMarks};
-#[allow(
+#[expect(
     unused_imports,
     reason = "the stable graph facade preserves crate::graph lifecycle paths"
 )]

@@ -51,12 +51,12 @@ pub(crate) use resident::{
 };
 pub(crate) use session::{resident_call, CallOutcome, ResidentSession};
 pub(crate) use snapshot::ResidentModuleSnapshotSource;
-#[allow(
+#[expect(
     unused_imports,
     reason = "the stable diagnostics facade preserves crate::diagnostics_state value paths"
 )]
 pub(crate) use types::{DiagnosticsStatus, Freshness, ResidentOutcome, StatusReport, WatchReport};
-#[allow(
+#[expect(
     unused_imports,
     reason = "the stable diagnostics facade preserves crate::diagnostics_state workspace sweep paths"
 )]

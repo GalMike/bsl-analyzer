@@ -19,7 +19,7 @@ use tempfile::TempDir;
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 
 // Shared gates helpers; each binary uses the subset it needs, so the rest is allowed to be unused.
-#[allow(dead_code)]
+#[expect(dead_code)]
 mod common;
 use common::Retired;
 

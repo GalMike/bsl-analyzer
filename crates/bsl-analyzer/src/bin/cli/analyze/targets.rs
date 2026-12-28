@@ -183,7 +183,7 @@ fn build_path_target_filter(
     PathTargetFilter { match_prefixes, narrows_project }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(super) fn resolve_target_filter(
     source_dir: &Path,
     project_root: &Path,

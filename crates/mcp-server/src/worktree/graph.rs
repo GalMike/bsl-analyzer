@@ -428,7 +428,7 @@ fn place(
         .to_value()
 }
 
-#[allow(
+#[expect(
     clippy::too_many_arguments,
     reason = "both stored and session declarations provide the same fields, with different backing storage"
 )]
