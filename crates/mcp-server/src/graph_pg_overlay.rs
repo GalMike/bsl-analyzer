@@ -1,5 +1,5 @@
 //! Composite PostgreSQL Graph Baseline + Local Overlay backend and SQLite→PG
-//! bulk publisher for `mcp-server` (card #252).
+//! bulk publisher for `mcp-server`.
 //!
 //! Model:
 //!   `resolved graph view = PG graph baseline (selected snapshot) + local overlay (changed_files ∪ affected_callers)`
@@ -9,19 +9,19 @@
 //! responses match a cold local SQLite build.
 
 mod completeness;
+mod publish;
+
+pub use publish::publish_sqlite_graph_to_postgres;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::Path;
 use std::sync::Arc;
 
-use anyhow::Context;
 use bsl_search::{
     FileKey, GraphDynamicCallRecord, GraphDynamicQueryRecord, GraphEdgeRecord, GraphFileRecord,
-    GraphNodeRecord, GraphPublishInput, GraphPublishReport, GraphSnapshotRecord,
-    GraphUnresolvedCallRecord, PostgresGraphBaselineAdapter,
+    GraphNodeRecord, GraphSnapshotRecord, PostgresGraphBaselineAdapter,
 };
 use ide::Direction;
-use rusqlite::{Connection, OpenFlags};
 
 use crate::graph_db::GraphFp;
 use crate::graph_query::{
@@ -60,6 +60,10 @@ pub struct PgGraphOverlay {
     pub(crate) dynamic_calls: Vec<GraphDynamicCallRecord>,
     /// Reprojected dynamic query nodes for masked files.
     pub(crate) dynamic_queries: Vec<GraphDynamicQueryRecord>,
+}
+
+fn is_body_node_kind(kind: &str) -> bool {
+    matches!(kind, "method" | "module")
 }
 
 impl PgGraphOverlay {
@@ -161,8 +165,10 @@ impl PgGraphOverlay {
         if self.masked_node_ids.contains(&node.id) || self.nodes.contains_key(&node.id) {
             return true;
         }
-        if let (Some(ref rid), Some(ref path)) = (&node.file_root_id, &node.file_path) {
-            return self.masked_files.contains(&(rid.clone(), path.clone()));
+        if is_body_node_kind(&node.kind) {
+            if let (Some(ref rid), Some(ref path)) = (&node.file_root_id, &node.file_path) {
+                return self.masked_files.contains(&(rid.clone(), path.clone()));
+            }
         }
         false
     }
@@ -671,7 +677,7 @@ impl PgGraphBackend {
             }
             for e in edges {
                 if let Some(from_node) = self.overlay.nodes.get(&e.from) {
-                    if matches!(from_node.kind.as_str(), "method" | "module") {
+                    if is_body_node_kind(&from_node.kind) {
                         if let Some(ref fk) = from_node.file {
                             files.insert((fk.root_id.clone(), fk.path.clone()));
                         }
@@ -728,159 +734,6 @@ fn pg_edge_to_stored(e: GraphEdgeRecord) -> StoredEdge {
         call_absent: e.call_absent,
         crosses: e.crosses,
     }
-}
-
-/// Publish an already-built local SQLite `bsl-graph.db` directly to PostgreSQL
-/// using bulk `COPY FROM STDIN` (strictly DML-only, `writer` role).
-pub fn publish_sqlite_graph_to_postgres(
-    sqlite_path: &Path,
-    adapter: &PostgresGraphBaselineAdapter,
-    snapshot_id: &str,
-    branch: Option<&str>,
-    commit_sha: Option<&str>,
-    parent_snapshot_id: Option<&str>,
-) -> anyhow::Result<GraphPublishReport> {
-    let conn = Connection::open_with_flags(sqlite_path, OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .with_context(|| format!("opening SQLite graph database at {}", sqlite_path.display()))?;
-
-    let read_meta = |key: &str| -> anyhow::Result<Option<String>> {
-        use rusqlite::OptionalExtension;
-        conn.query_row("SELECT value FROM meta WHERE key = ?1", rusqlite::params![key], |r| {
-            r.get(0)
-        })
-        .optional()
-        .with_context(|| format!("reading SQLite meta.{key}"))
-    };
-
-    let sqlite_schema_version: u32 = read_meta("schema_version")?
-        .and_then(|v| v.parse().ok())
-        .unwrap_or(crate::graph_db::SCHEMA_VERSION);
-    let fingerprint: u64 = read_meta("fingerprint")?.and_then(|v| v.parse().ok()).unwrap_or(0);
-    let topology_fp: u64 = read_meta("topology_fp")?.and_then(|v| v.parse().ok()).unwrap_or(0);
-    let platform_help_fp: u64 =
-        read_meta("platform_help_fp")?.and_then(|v| v.parse().ok()).unwrap_or(0);
-    let casing_variants: Vec<String> = read_meta("casing_variants")?
-        .unwrap_or_default()
-        .lines()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .map(str::to_owned)
-        .collect();
-    let unread_paths_json = read_meta("unread_paths")?.unwrap_or_else(|| "[]".to_owned());
-
-    let nodes: Vec<GraphNodeRecord> = {
-        let mut stmt = conn.prepare(
-            "SELECT id, kind, name, qualified, module, file_root_id, file_path, \
-                    name_offset, sig_end, src_start, src_end, dispatch, is_export, addressable \
-             FROM nodes",
-        )?;
-        let rows = stmt.query_map([], |r| {
-            Ok(GraphNodeRecord {
-                id: r.get(0)?,
-                kind: r.get(1)?,
-                name: r.get(2)?,
-                qualified: r.get(3)?,
-                module: r.get(4)?,
-                file_root_id: r.get(5)?,
-                file_path: r.get(6)?,
-                name_offset: r.get(7)?,
-                sig_end: r.get(8)?,
-                src_start: r.get(9)?,
-                src_end: r.get(10)?,
-                dispatch: r.get(11)?,
-                is_export: r.get::<_, Option<i64>>(12)?.map(|v| v != 0),
-                addressable: r.get::<_, i64>(13)? != 0,
-            })
-        })?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-
-    let edges: Vec<GraphEdgeRecord> = {
-        let mut stmt = conn.prepare(
-            "SELECT from_id, to_id, kind, provenance, call_start, call_end, call_absent, crosses FROM edges",
-        )?;
-        let rows = stmt.query_map([], |r| {
-            Ok(GraphEdgeRecord {
-                from_id: r.get(0)?,
-                to_id: r.get(1)?,
-                kind: r.get(2)?,
-                provenance: r.get(3)?,
-                call_start: r.get(4)?,
-                call_end: r.get(5)?,
-                call_absent: r.get(6)?,
-                crosses: r.get::<_, i64>(7)? != 0,
-            })
-        })?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-
-    let in_degrees: Vec<(String, usize)> = {
-        let mut stmt = conn.prepare("SELECT id, degree FROM in_degree")?;
-        let rows =
-            stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)? as usize)))?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-
-    let files: Vec<GraphFileRecord> = {
-        let mut stmt =
-            conn.prepare("SELECT root_id, path, content_hash, fingerprint, sig_hash FROM files")?;
-        let rows = stmt.query_map([], |r| {
-            let blob: Vec<u8> = r.get(2)?;
-            let mut content_hash = [0u8; 32];
-            if blob.len() == 32 {
-                content_hash.copy_from_slice(&blob);
-            }
-            Ok(GraphFileRecord {
-                root_id: r.get(0)?,
-                path: r.get(1)?,
-                content_hash,
-                fingerprint: r.get::<_, i64>(3)? as u64,
-                sig_hash: r.get::<_, Option<i64>>(4)?.map(|v| v as u64),
-            })
-        })?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-
-    let unresolved_calls: Vec<GraphUnresolvedCallRecord> = {
-        let mut stmt = conn.prepare(
-            "SELECT target_scope, method_lower, caller_root_id, caller_path FROM unresolved_calls",
-        )?;
-        let rows = stmt.query_map([], |r| {
-            Ok(GraphUnresolvedCallRecord {
-                target_scope: r.get(0)?,
-                method_lower: r.get(1)?,
-                caller_root_id: r.get(2)?,
-                caller_path: r.get(3)?,
-            })
-        })?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-
-    let (dynamic_calls, dynamic_queries) = completeness::read_sqlite_completeness(&conn)?;
-
-    let input = GraphPublishInput {
-        snapshot_id,
-        sqlite_schema_version,
-        branch,
-        commit_sha,
-        parent_snapshot_id,
-        fingerprint,
-        topology_fp,
-        platform_help_fp,
-        casing_variants: &casing_variants,
-        unread_paths_json: &unread_paths_json,
-        nodes: &nodes,
-        edges: &edges,
-        in_degrees: &in_degrees,
-        files: &files,
-        unresolved_calls: &unresolved_calls,
-        dynamic_calls: &dynamic_calls,
-        dynamic_queries: &dynamic_queries,
-    };
-
-    adapter
-        .publish_snapshot(&input)
-        .map_err(|e| anyhow::anyhow!("publishing SQLite graph to PostgreSQL: {e}"))
 }
 
 /// Cap on directly modified/added/deleted `.bsl` files handled by the local overlay before
@@ -1149,22 +1002,22 @@ pub(crate) fn build_pg_graph_overlay(
             changed_node_ids.push(n.id.clone());
             if n.kind == "method" {
                 if let (Some(ref r), Some(ref p)) = (&n.file_root_id, &n.file_path) {
-                    old_methods_by_file
-                        .entry((r.clone(), p.clone()))
-                        .or_default()
-                        .push((n.name.to_lowercase(), n.is_export.unwrap_or(false)));
+                    old_methods_by_file.entry((r.clone(), p.clone())).or_default().push((
+                        stdx::case::fold_lower_per_char(&n.name),
+                        n.is_export.unwrap_or(false),
+                    ));
                 }
             }
         }
 
         let mut target_scopes: Vec<String> = Vec::new();
-        let mut added_method_lowers: Vec<String> = Vec::new();
+        let mut moved_method_lowers: Vec<String> = Vec::new();
         for (pair, canonical) in &sig_changed_existing {
-            let mut old_exported: HashSet<String> = HashSet::new();
+            let mut old_declared = std::collections::BTreeSet::new();
+            let mut old_exported = std::collections::BTreeSet::new();
             if let Some(old_list) = old_methods_by_file.get(pair) {
-                let mut seen_lowers: HashSet<&str> = HashSet::with_capacity(old_list.len());
                 for (lower, is_exp) in old_list {
-                    if !seen_lowers.insert(lower.as_str()) {
+                    if !old_declared.insert(lower.clone()) {
                         return Ok(PgOverlayOutcome::Fallback(format!(
                             "old baseline module {} had method name collision",
                             pair.1
@@ -1177,34 +1030,44 @@ pub(crate) fn build_pg_graph_overlay(
             }
             let key_str = canonical.to_string_lossy().into_owned();
             if let Some(profile) = profiles.get(&key_str) {
-                let newly_exported: Vec<String> = profile
+                // Both lost exports (unique global idle handler) and gained/lost non-exported
+                // declarations (priority shadowing across extension overlay bodies) can flip
+                // resolution.
+                let gained = profile.exported_lower.iter().any(|m| !old_exported.contains(m));
+                let moved: std::collections::BTreeSet<&String> = profile
                     .exported_lower
-                    .iter()
-                    .filter(|m| !old_exported.contains(*m))
-                    .cloned()
+                    .symmetric_difference(&old_exported)
+                    .chain(profile.declared_lower.symmetric_difference(&old_declared))
                     .collect();
-                if !newly_exported.is_empty() {
-                    let norm = canonical.to_string_lossy().replace('\\', "/");
-                    let Some(scope) = ide::scope_for_path(&norm) else {
-                        return Ok(PgOverlayOutcome::Fallback(format!(
-                            "sig-changed module {} added exports on non-indexable scope",
-                            pair.1
-                        )));
-                    };
+                let norm = canonical.to_string_lossy().replace('\\', "/");
+                let scope = ide::scope_for_path(&norm);
+                if gained && scope.is_none() {
+                    return Ok(PgOverlayOutcome::Fallback(format!(
+                        "sig-changed module {} added exports on non-indexable scope",
+                        pair.1
+                    )));
+                }
+                if let Some(scope) = scope.filter(|_| !moved.is_empty()) {
                     target_scopes.push(scope.clone());
                     if let Some(folded) = ide::folded_common_scope_for_path(&norm) {
                         if folded != scope {
                             target_scopes.push(folded);
                         }
                     }
-                    added_method_lowers.extend(newly_exported);
+                    moved_method_lowers.extend(moved.into_iter().cloned());
                 }
             }
         }
+        for pair in &deleted_bsl {
+            let Some(old_list) = old_methods_by_file.get(pair) else { continue };
+            target_scopes.extend(ide::folded_common_scope_for_path(&pair.1));
+            target_scopes.extend(ide::scope_for_path(&pair.1));
+            moved_method_lowers.extend(old_list.iter().map(|(name, _)| name.clone()));
+        }
         target_scopes.sort();
         target_scopes.dedup();
-        added_method_lowers.sort();
-        added_method_lowers.dedup();
+        moved_method_lowers.sort();
+        moved_method_lowers.dedup();
         healed_scopes.sort();
         healed_scopes.dedup();
 
@@ -1213,7 +1076,7 @@ pub(crate) fn build_pg_graph_overlay(
                 &snapshot.snapshot_id,
                 &changed_node_ids,
                 &target_scopes,
-                &added_method_lowers,
+                &moved_method_lowers,
             )
             .map_err(|e| anyhow::anyhow!("querying PG affected callers: {e}"))?;
         let bsl_ext = bsl_conventions::BSL_EXTENSION;
@@ -1271,10 +1134,16 @@ pub(crate) fn build_pg_graph_overlay(
     }
     let masked_files_vec: Vec<(String, String)> = masked_files.iter().cloned().collect();
 
-    // Fetch masked PG baseline nodes and outgoing edges in two batched queries.
-    let masked_pg_nodes = adapter
+    // Fetch masked PG baseline body-derived (`method`/`module`) nodes and their outgoing edges
+    // in two batched queries. Metadata (`mdo`/`form`) nodes stay unmasked, matching SQLite's
+    // `WHERE n.kind IN ('method', 'module')` filter during incremental body reprojection, because
+    // `reproject_changed_modules` does not re-emit subsystem/metadata structure nodes.
+    let masked_pg_nodes: Vec<GraphNodeRecord> = adapter
         .nodes_for_files(&snapshot.snapshot_id, &masked_files_vec)
-        .map_err(|e| anyhow::anyhow!("loading masked PG baseline nodes: {e}"))?;
+        .map_err(|e| anyhow::anyhow!("loading masked PG baseline nodes: {e}"))?
+        .into_iter()
+        .filter(|n| is_body_node_kind(&n.kind))
+        .collect();
     let masked_node_ids: Vec<String> = masked_pg_nodes.iter().map(|n| n.id.clone()).collect();
     let masked_pg_edges = adapter
         .outgoing_edges_for_nodes(&snapshot.snapshot_id, &masked_node_ids)
@@ -1350,10 +1219,11 @@ pub(crate) fn build_pg_graph_overlay(
             ));
         }
 
-        // Separate file-owned nodes vs aux nodes (`mdo`, `attribute`, `platform`, etc.).
+        // Separate body-owned nodes (`method`/`module` with a file) vs aux/metadata nodes
+        // (`mdo`, `attribute`, `platform`, etc.), which stay unmasked in PG baseline.
         let mut aux_ids: Vec<String> = Vec::new();
         for row in &rows.nodes {
-            if row.file.is_none() {
+            if row.file.is_none() || !is_body_node_kind(row.kind) {
                 aux_ids.push(row.id.clone());
             }
         }
@@ -1365,8 +1235,10 @@ pub(crate) fn build_pg_graph_overlay(
 
         let mut seen_new_ids: HashSet<String> = HashSet::with_capacity(rows.nodes.len());
         for row in rows.nodes {
-            if row.file.is_none() && existing_aux.contains(&row.id) {
-                // Aux node already exists unmasked in PG baseline; do not duplicate or alter count.
+            if (row.file.is_none() || !is_body_node_kind(row.kind))
+                && existing_aux.contains(&row.id)
+            {
+                // Aux/metadata node already exists unmasked in PG baseline; do not duplicate or alter count.
                 continue;
             }
             if !seen_new_ids.insert(row.id.clone()) {
@@ -1840,6 +1712,7 @@ mod tests {
             Some("develop"),
             Some("111111111111"),
             None,
+            false,
         )
         .unwrap();
         assert!(report.nodes > 0 && report.edges > 0 && report.files >= 3);
@@ -2047,6 +1920,7 @@ mod tests {
             Some("develop"),
             Some("222222222222"),
             Some("graph:develop:v1"),
+            false,
         )
         .unwrap();
         assert_eq!(report2.snapshot_id, "graph:develop:v2");
@@ -2064,5 +1938,55 @@ mod tests {
         assert!(pruned.executed);
         assert_eq!(pruned.pruned_snapshot_ids, vec!["graph:develop:v1".to_owned()]);
         assert_eq!(adapter.list_snapshots().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn pg_overlay_does_not_mask_metadata_nodes_on_reprojected_bsl_files() {
+        let file = ("base".to_owned(), "CommonModules/Сервер/Ext/Module.bsl".to_owned());
+        let masked_files: HashSet<(String, String)> = [file.clone()].into_iter().collect();
+        let method_node = GraphNodeRecord {
+            id: "method/common/Сервер/Шаг".to_owned(),
+            kind: "method".to_owned(),
+            name: "Шаг".to_owned(),
+            qualified: "ОбщийМодуль.Сервер.Шаг".to_owned(),
+            module: Some("common/Сервер".to_owned()),
+            file_root_id: Some(file.0.clone()),
+            file_path: Some(file.1.clone()),
+            name_offset: Some(0),
+            sig_end: Some(10),
+            src_start: Some(0),
+            src_end: Some(20),
+            dispatch: None,
+            is_export: Some(true),
+            addressable: true,
+        };
+        let mdo_node = GraphNodeRecord {
+            id: "mdo/CommonModule/Сервер".to_owned(),
+            kind: "mdo".to_owned(),
+            name: "Сервер".to_owned(),
+            qualified: "ОбщийМодуль.Сервер".to_owned(),
+            module: Some("common/Сервер".to_owned()),
+            file_root_id: Some(file.0),
+            file_path: Some(file.1),
+            name_offset: None,
+            sig_end: None,
+            src_start: None,
+            src_end: None,
+            dispatch: None,
+            is_export: None,
+            addressable: true,
+        };
+        let overlay = PgGraphOverlay::from_reprojected(
+            masked_files,
+            std::slice::from_ref(&method_node),
+            &[],
+            Vec::new(),
+            Vec::new(),
+        );
+        assert!(overlay.is_pg_node_masked(&method_node), "method node on masked file is masked");
+        assert!(
+            !overlay.is_pg_node_masked(&mdo_node),
+            "mdo node sharing the BSL path must stay unmasked"
+        );
     }
 }

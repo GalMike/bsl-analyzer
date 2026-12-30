@@ -801,7 +801,15 @@ mod contract_surface {
                     baseline-config
                     branch
                     commit
+                    configuration-root
                     corpus = workspace-code | reference
+                    extension !no-extensions
+                    extension-depends-on
+                    external !no-externals
+                    external-depends-on
+                    keep-superseded-serving
+                    no-extensions !extension
+                    no-externals !external
                     parent-snapshot-id
                     snapshot-id
                     source-dir (-s)
@@ -840,8 +848,12 @@ mod contract_surface {
                     retention
                       baseline-config
                       branch
+                      develop-retention-days !keep-heads-only
+                      keep-heads-only !develop-retention-days !min-snapshots-per-branch !vendor-keep-heads
                       limit
+                      min-snapshots-per-branch !keep-heads-only
                       source-dir (-s)
+                      vendor-keep-heads !keep-heads-only
                   admin
                     baseline-config
                     migrate
@@ -854,8 +866,12 @@ mod contract_surface {
                       source-dir (-s)
                     prune
                       baseline-config
+                      develop-retention-days !keep-heads-only
                       execute
+                      keep-heads-only !develop-retention-days !min-snapshots-per-branch !vendor-keep-heads
+                      min-snapshots-per-branch !keep-heads-only
                       source-dir (-s)
+                      vendor-keep-heads !keep-heads-only
               graph
                 baseline
                   baseline-config
@@ -863,6 +879,7 @@ mod contract_surface {
                     baseline-config
                     branch
                     commit
+                    keep-superseded
                     parent-snapshot-id
                     snapshot-id
                     source-dir (-s)

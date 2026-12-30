@@ -7,6 +7,7 @@ pub mod compat_mode;
 pub mod db;
 mod definite_init;
 pub mod doc_see;
+pub mod doc_type_validation;
 pub mod field_enum;
 pub mod field_lookup;
 pub mod form_attr;
@@ -25,8 +26,10 @@ pub mod method_graph;
 pub mod method_lookup;
 pub mod method_resolution;
 pub mod min_platform;
+pub mod module_code_locals;
 pub mod module_implicit;
 pub mod narrow;
+mod narrow_queries;
 pub(crate) mod notify_array;
 pub mod notify_export_protection;
 pub mod notify_targets;
@@ -49,6 +52,7 @@ pub mod static_string;
 pub mod structure_keys;
 pub mod structure_param_keys;
 pub mod subtype;
+pub mod temp_file_wrapper;
 pub mod this_object;
 pub mod this_object_attr;
 mod type_literal;
@@ -72,17 +76,17 @@ pub use form_items::{
 pub use form_self::managed_form_platform_type_names;
 pub use hir_def::ty::{
     form_control_platform_type_chain, form_control_platform_type_name, form_element_kind_label,
-    form_element_kind_sort_band, FormDataKind, FormElementKind, FunctionSignature, MetadataKind,
+    form_element_kind_sort_band, FormElementKind, FunctionSignature, MetadataKind,
 };
 pub use hir_def::type_ref::{BuiltinTypeRef, TypeRef};
 pub use hir_def::ConfigsDatabase;
 pub use infer::{
     owner_possible_env_modes, unshadowed_platform_global_calls, ArgCountVersionLimit, BareNameGap,
     BareNameOrigin, BareNameResolution, BareNameUse, BodyInferenceResult, CallArgBinding,
-    CandidateCallBinding, EnvCalleeKind, EnvMemberKind, ImplicitDatabaseReadKind,
-    ImplicitLocalAssignment, ImplicitLocalInfo, InferOwnerResult, InferenceContext,
-    InferenceDiagnostic, InferenceResult, ModuleCodeInferenceResult, RefPresentationCause,
-    UninitializedPath, UnresolvedMethodKind,
+    CandidateCallBinding, EnvCalleeKind, EnvMemberKind, FormDataMetadataCall,
+    ImplicitDatabaseReadKind, ImplicitLocalAssignment, ImplicitLocalInfo, InferOwnerResult,
+    InferenceContext, InferenceDiagnostic, InferenceResult, ModuleCodeInferenceResult,
+    RefPresentationCause, UninitializedPath, UnresolvedMethodKind,
 };
 pub use lower::type_string::comment_declares_a_type;
 pub use lower::TyLoweringContext;
@@ -96,6 +100,9 @@ pub use method_environment::{
 };
 pub use method_lookup::{lookup_method, MethodInfo};
 pub use method_resolution::{resolve_qualified_call, MethodResolution};
+pub use module_code_locals::{
+    is_implicit_local_write, module_code_locals_at, ModuleCodeClause, ModuleCodeCursor,
+};
 pub use module_implicit::module_implicit_fields;
 pub use notify_export_protection::{
     command_module_export_protection, command_module_export_verdict, CommandModuleExportProtection,
@@ -120,3 +127,4 @@ pub use platform_resolution::{
 };
 pub use static_string::{extract_language_entries, resolve_static_strings, StaticStringValue};
 pub use subtype::{is_assignable, is_coercible_to, is_ref_ty};
+pub use temp_file_wrapper::deleted_by_wrapper_calls;

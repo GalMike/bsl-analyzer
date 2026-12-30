@@ -619,9 +619,6 @@ impl ide_db::provider::AnalysisProvider for MetadataTestProvider {
     fn kernel_type_is_fixed_structure(&self, id: hir::TypeId) -> bool {
         hir::kernel_type_is_fixed_structure(&self.db, id)
     }
-    fn kernel_type_is_form_data_structure(&self, id: hir::TypeId) -> bool {
-        hir::kernel_type_is_form_data_structure(&self.db, id)
-    }
     fn kernel_type_is_boolean(&self, id: hir::TypeId) -> bool {
         hir::kernel_type_is_boolean(&self.db, id)
     }
@@ -831,6 +828,23 @@ impl ide_db::provider::AnalysisProvider for MetadataTestProvider {
         exprs: &[hir::ExprId],
     ) -> rustc_hash::FxHashMap<hir::ExprId, hir::StaticStringValue> {
         ide_db::SalsaProvider::new(&self.db, None).static_string_values(file_id, owner, body, exprs)
+    }
+
+    fn temp_file_wrapper_deletions(
+        &self,
+        file_id: vfs::FileId,
+        owner: hir::DefWithBodyId,
+        body: &hir::Body,
+        known_vars: &rustc_hash::FxHashSet<String>,
+        is_deletion_call: &dyn Fn(&str) -> bool,
+    ) -> rustc_hash::FxHashMap<hir::ExprIdx, rustc_hash::FxHashSet<String>> {
+        ide_db::SalsaProvider::new(&self.db, None).temp_file_wrapper_deletions(
+            file_id,
+            owner,
+            body,
+            known_vars,
+            is_deletion_call,
+        )
     }
 
     fn executed_query_texts(

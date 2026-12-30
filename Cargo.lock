@@ -232,6 +232,7 @@ dependencies = [
  "stdx",
  "syntax",
  "tempfile",
+ "test-utils",
  "tracing",
  "vfs",
 ]
@@ -453,8 +454,11 @@ name = "bsl-conventions"
 version = "0.4.11"
 dependencies = [
  "expect-test",
+ "serde_json",
  "stdx",
+ "syn 2.0.117",
  "tempfile",
+ "test-utils",
  "walkdir",
 ]
 
@@ -463,6 +467,7 @@ name = "bsl-debug"
 version = "0.4.11"
 dependencies = [
  "bsl-conventions",
+ "bsl-metadata",
  "dap",
  "quick-xml",
  "reqwest",
@@ -470,6 +475,7 @@ dependencies = [
  "serde_json",
  "stdx",
  "tempfile",
+ "test-utils",
  "thiserror 1.0.69",
  "tokio",
  "tracing",
@@ -513,6 +519,7 @@ dependencies = [
  "sha2 0.10.9",
  "stdx",
  "tempfile",
+ "test-utils",
  "thiserror 2.0.18",
  "tracing",
  "uuid",
@@ -526,7 +533,6 @@ dependencies = [
  "html-parser",
  "once_cell",
  "rustc-hash 2.1.2",
- "salsa",
  "serde_json",
  "sha2 0.11.0",
  "smol_str",
@@ -540,6 +546,7 @@ version = "0.4.11"
 dependencies = [
  "blake3",
  "bsl-conventions",
+ "bsl-metadata",
  "build-info",
  "code-chunk",
  "crossbeam-channel",
@@ -2102,7 +2109,6 @@ dependencies = [
  "ordered-float",
  "parser",
  "parser-error",
- "project-model",
  "rayon",
  "rustc-hash 2.1.2",
  "salsa",
@@ -4075,6 +4081,7 @@ dependencies = [
  "serde_json",
  "stdx",
  "tempfile",
+ "test-utils",
  "toml",
  "tracing",
  "url",
@@ -4791,7 +4798,6 @@ checksum = "d68f2ec51b097e4c1a75b681a8bec621909b5e91f15bb7b840c4f2f7b01148b2"
 name = "sdbl-hir"
 version = "0.4.11"
 dependencies = [
- "base-db",
  "bsl-metadata",
  "expect-test",
  "lexer",
@@ -5239,7 +5245,6 @@ dependencies = [
  "bsl-platform",
  "expect-test",
  "hir",
- "hir-def",
  "ide-db",
  "smol_str",
  "syntax",
@@ -5373,8 +5378,13 @@ name = "test-utils"
 version = "0.4.11"
 dependencies = [
  "expect-test",
+ "libc",
+ "proc-macro2",
+ "stdx",
+ "syn 2.0.117",
  "tracing",
  "tracing-subscriber",
+ "walkdir",
 ]
 
 [[package]]
@@ -6043,6 +6053,7 @@ dependencies = [
  "serde_json",
  "stdx",
  "tempfile",
+ "test-utils",
  "tracing",
 ]
 
@@ -6075,6 +6086,7 @@ dependencies = [
  "rustc-hash 2.1.2",
  "stdx",
  "tempfile",
+ "test-utils",
  "tracing",
  "vfs",
  "walkdir",

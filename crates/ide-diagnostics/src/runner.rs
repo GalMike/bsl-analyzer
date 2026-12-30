@@ -9,7 +9,6 @@ pub(crate) const SINGLE_PASS_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::UselessTernaryOperator,
     DiagnosticCode::DoubleNegatives,
     DiagnosticCode::UnknownPreprocessorSymbol,
-    DiagnosticCode::BadWords,
     DiagnosticCode::Typo,
     DiagnosticCode::NestedTernaryOperator,
     DiagnosticCode::PostfixAccessOnExpression,
@@ -19,6 +18,7 @@ pub(crate) const SINGLE_PASS_DIAGNOSTICS: &[DiagnosticCode] = &[
 ];
 
 const SYNTAX_DIAGNOSTICS: &[DiagnosticCode] = &[
+    DiagnosticCode::BadWords,
     DiagnosticCode::CodeBlockBeforeSub,
     DiagnosticCode::CodeOutOfRegion,
     DiagnosticCode::DuplicateRegion,
@@ -42,13 +42,21 @@ const ITEM_TREE_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::CommandModuleExportMethods,
     DiagnosticCode::ServerSideExportFormMethod,
     DiagnosticCode::OrdinaryAppSupport,
-    DiagnosticCode::MissingReturnedValueDescription,
-    DiagnosticCode::MissingParameterDescription,
+    DiagnosticCode::DocCommentCollectionItemType,
+    DiagnosticCode::DocCommentComplexTypeWithLink,
+    DiagnosticCode::DocCommentDescriptionEndsOnDot,
+    DiagnosticCode::DocCommentFieldInDescriptionSuggestion,
+    DiagnosticCode::DocCommentFieldName,
+    DiagnosticCode::DocCommentFieldType,
+    DiagnosticCode::DocCommentParameterInDescriptionSuggestion,
+    DiagnosticCode::DocCommentRefLink,
+    DiagnosticCode::DocCommentType,
+    DiagnosticCode::DocCommentUseMinus,
+    DiagnosticCode::LinkPartCommentSpace,
     DiagnosticCode::PublicMethodsDescription,
     DiagnosticCode::MissingVariablesDescription,
     DiagnosticCode::ExecuteExternalCodeInCommonModule,
     DiagnosticCode::CommonModuleMissingAPI,
-    DiagnosticCode::PrivilegedModuleMethodCall,
     DiagnosticCode::SetPermissionsForNewObjects,
 ];
 
@@ -91,8 +99,6 @@ const SDBL_HIR_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::QueryRegisterTotalsFromMainTable,
     DiagnosticCode::QueryTempTableWithoutIndex,
     DiagnosticCode::QueryToMissingMetadata,
-    DiagnosticCode::QueryParameterSourceWithoutInto,
-    DiagnosticCode::QueryTotalsInValueTableInto,
     DiagnosticCode::UnknownFieldInQuery,
     DiagnosticCode::UnionFieldCountMismatch,
     DiagnosticCode::UnknownPredefinedValueInQuery,
@@ -174,6 +180,7 @@ pub fn collect_syntax_diagnostics(ctx: &DiagnosticsContext) -> Vec<Diagnostic> {
 
     let mut diagnostics = Vec::new();
 
+    diagnostics.extend(run_diagnostic("BadWords", ctx, handlers::bad_words::check));
     diagnostics.extend(run_diagnostic(
         "CodeBlockBeforeSub",
         ctx,
@@ -273,14 +280,55 @@ pub fn collect_item_tree_diagnostics(ctx: &DiagnosticsContext) -> Vec<Diagnostic
     ));
 
     diagnostics.extend(run_diagnostic(
-        "MissingReturnedValueDescription",
+        "DocCommentCollectionItemType",
         ctx,
-        handlers::missing_returned_value_description::check,
+        handlers::doc_comment_collection_item_type::check,
     ));
     diagnostics.extend(run_diagnostic(
-        "MissingParameterDescription",
+        "DocCommentComplexTypeWithLink",
         ctx,
-        handlers::missing_parameter_description::check,
+        handlers::doc_comment_complex_type_with_link::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentDescriptionEndsOnDot",
+        ctx,
+        handlers::doc_comment_description_ends_on_dot::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentFieldInDescriptionSuggestion",
+        ctx,
+        handlers::doc_comment_field_in_description_suggestion::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentFieldName",
+        ctx,
+        handlers::doc_comment_field_name::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentFieldType",
+        ctx,
+        handlers::doc_comment_field_type::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentParameterInDescriptionSuggestion",
+        ctx,
+        handlers::doc_comment_parameter_in_description_suggestion::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentRefLink",
+        ctx,
+        handlers::doc_comment_ref_link::check,
+    ));
+    diagnostics.extend(run_diagnostic("DocCommentType", ctx, handlers::doc_comment_type::check));
+    diagnostics.extend(run_diagnostic(
+        "DocCommentUseMinus",
+        ctx,
+        handlers::doc_comment_use_minus::check,
+    ));
+    diagnostics.extend(run_diagnostic(
+        "LinkPartCommentSpace",
+        ctx,
+        handlers::link_part_comment_space::check,
     ));
     diagnostics.extend(run_diagnostic(
         "PublicMethodsDescription",
@@ -302,11 +350,6 @@ pub fn collect_item_tree_diagnostics(ctx: &DiagnosticsContext) -> Vec<Diagnostic
         "CommonModuleMissingAPI",
         ctx,
         handlers::common_module_missing_api::check,
-    ));
-    diagnostics.extend(run_diagnostic(
-        "PrivilegedModuleMethodCall",
-        ctx,
-        handlers::privileged_module_method_call::check,
     ));
     diagnostics.extend(run_diagnostic(
         "SetPermissionsForNewObjects",
@@ -389,16 +432,6 @@ pub fn collect_sdbl_hir_diagnostics(ctx: &DiagnosticsContext) -> Vec<Diagnostic>
     let mut diagnostics = Vec::new();
 
     diagnostics.extend(run_diagnostic("QueryParseError", ctx, handlers::query_parse_error::check));
-    diagnostics.extend(run_diagnostic(
-        "QueryParameterSourceWithoutInto",
-        ctx,
-        handlers::query_parameter_source_without_into::check,
-    ));
-    diagnostics.extend(run_diagnostic(
-        "QueryTotalsInValueTableInto",
-        ctx,
-        handlers::query_totals_in_value_table_into::check,
-    ));
 
     diagnostics.extend(collect_sdbl_hir_single_pass(ctx));
 
@@ -634,6 +667,9 @@ mod tests {
             // Members are resolved by inference; `Асинх` / `Ждать` are syntax no
             // member lookup sees and are read off the body's tokens.
             DiagnosticCode::PlatformMemberNewerThanMinVersion,
+            // Method and module-code locals are checked per body; unused module
+            // `Перем` declarations require read visibility across all bodies.
+            DiagnosticCode::UnusedLocalVariable,
         ];
 
         let mut duplicates = Vec::new();

@@ -11,20 +11,20 @@ pub(crate) mod form;
 mod metadata_cards;
 
 use bsl_metadata::MdoType;
-use bsl_platform::{PlatformCatalogStatus, PlatformGlobalCatalog};
+use bsl_platform::PlatformCatalogStatus;
 use hir::execution_env::EnvFlags;
 use hir::{
     compute_execution_context, execution_environment_at, kernel_type_label, method_return_type,
     root_metadata_object_type, root_metadata_ref_type, root_object_manager_type, DefDatabase,
-    Definition, ExecutionContext, HirFieldOrigin, ManagerType, MethodId, ModuleId, Name, Semantics,
-    Type as HirType,
+    Definition, ExecutionContext, HirDatabase, HirFieldOrigin, ManagerType, MethodId, ModuleId,
+    Name, Semantics, Type as HirType,
 };
 use ide_db::base_db::{Locale, RootQueryDb, SourceDatabase, SourceRootId};
 use ide_db::{
-    effective_module_exports_query, EffectiveMetadataMemberValue, EffectiveModuleRole,
-    RootDatabaseImpl,
+    effective_module_exports_query, standalone_module_exports, EffectiveMetadataMemberValue,
+    EffectiveModuleExports, EffectiveModuleRole, RootDatabaseImpl,
 };
-use line_index::{LineColRange, LineIndex};
+use line_index::LineColRange;
 use metadata_cards::{attribute_card, join_type_refs, object_card, static_metadata_member};
 use symbol_info::{build_signature, render_declaration, CalleeKind, MethodKind, SymbolSignature};
 use syntax::TextRange;
@@ -444,7 +444,7 @@ fn resolve_single(
     let callee = CalleeKind::GlobalFunction { name: name.into() };
     let sigs = build_signature(db, FileId(0), &callee)?;
     let sig = sigs.first()?;
-    Some(card_from_platform_sig(symbol, sig, req))
+    Some(card_from_platform_sig(db, symbol, sig, req))
 }
 
 fn common_module_card(
@@ -539,7 +539,7 @@ fn resolve_pair(
     let callee = CalleeKind::PlatformMethod { type_name: a.into(), method_name: b.into() };
     if let Some(sigs) = build_signature(db, FileId(0), &callee) {
         if let Some(sig) = sigs.first() {
-            return Some(card_from_platform_sig(symbol, sig, req));
+            return Some(card_from_platform_sig(db, symbol, sig, req));
         }
     }
 
@@ -595,19 +595,23 @@ fn applied_facet_card(
         Some(position) => db.resolve_metadata_object_for_file(position.file_id, mdo_type, name),
         None => db.resolve_metadata_object_across_roots(mdo_type, name),
     }?;
-    let mut card = if matches!(facet, AppliedFacet::Object(_)) {
-        object_card(db, symbol, mdo_type, name, req)?
+    let mut card = SymbolInfoCard::empty(symbol.to_string(), "metadata object");
+    card.container = Some(SymbolContainer {
+        kind: facet.label().to_string(),
+        name: object.name.clone(),
+        context: None,
+    });
+    card.signature = Some(if matches!(facet, AppliedFacet::Object(_)) {
+        format!(
+            "{}.{} — {} реквизит(ов), {} табличн. част(и)",
+            mdo_type.russian_name(),
+            object.name,
+            object.attributes.len(),
+            object.tabular_sections.len()
+        )
     } else {
-        let mut card = SymbolInfoCard::empty(symbol.to_string(), "metadata object");
-        card.container = Some(SymbolContainer {
-            kind: facet.label().to_string(),
-            name: object.name.clone(),
-            context: None,
-        });
-        card.signature = Some(format!("{}.{}", facet.label(), object.name));
-        card
-    };
-    card.container.as_mut()?.kind = facet.label().to_string();
+        format!("{}.{}", facet.label(), object.name)
+    });
     let members = match facet {
         AppliedFacet::Object(_) => applied_object_members(db, mdo_type, name, req),
         AppliedFacet::Reference(_) => applied_reference_members(db, mdo_type, name, req),
@@ -663,8 +667,7 @@ fn applied_object_members(
     members.extend(module_export_members(
         db,
         EffectiveModuleRole::Object,
-        mdo_type,
-        object_name,
+        Some((mdo_type, object_name)),
         None,
         req.position.map(|position| position.file_id),
     ));
@@ -727,8 +730,7 @@ fn applied_manager_members(
     let mut members = module_export_members(
         db,
         EffectiveModuleRole::Manager,
-        mdo_type,
-        object_name,
+        Some((mdo_type, object_name)),
         None,
         req.position.map(|position| position.file_id),
     );
@@ -741,23 +743,7 @@ fn applied_manager_members(
     members
 }
 
-fn module_export_members(
-    db: &RootDatabaseImpl,
-    role: EffectiveModuleRole,
-    mdo_type: MdoType,
-    object_name: &str,
-    form_name: Option<&str>,
-    visibility_file: Option<FileId>,
-) -> Vec<SymbolMember> {
-    let exports = effective_module_exports_query(
-        db,
-        CONFIG_SOURCE_ROOT,
-        visibility_file,
-        role,
-        mdo_type,
-        object_name.to_string(),
-        form_name.map(str::to_owned),
-    );
+fn project_module_exports(exports: &EffectiveModuleExports) -> Vec<SymbolMember> {
     let methods = exports.methods.iter().map(|candidate| {
         let params = candidate
             .method
@@ -790,6 +776,29 @@ fn module_export_members(
         member
     });
     methods.chain(variables).collect()
+}
+
+fn module_export_members(
+    db: &RootDatabaseImpl,
+    role: EffectiveModuleRole,
+    owner: Option<(MdoType, &str)>,
+    form_name: Option<&str>,
+    visibility_file: Option<FileId>,
+) -> Vec<SymbolMember> {
+    let exports = effective_module_exports_query(
+        db,
+        CONFIG_SOURCE_ROOT,
+        visibility_file,
+        role,
+        owner.map(|(mdo_type, object_name)| (mdo_type, object_name.to_string())),
+        form_name.map(str::to_owned),
+    );
+    project_module_exports(&exports)
+}
+
+fn single_module_export_members(db: &RootDatabaseImpl, file_id: FileId) -> Vec<SymbolMember> {
+    let exports = standalone_module_exports(db, file_id);
+    project_module_exports(&exports)
 }
 
 fn platform_receiver_members(
@@ -867,7 +876,7 @@ impl MemberAvailabilityContext {
             caller,
             checked: db.env_options().checked_environments,
             platform_catalog_complete: matches!(
-                PlatformGlobalCatalog::instance().status_for_target(target.as_deref()),
+                db.platform_global_catalog().status_for_target(target.as_deref()),
                 PlatformCatalogStatus::Complete
             ),
         }
@@ -1250,6 +1259,7 @@ fn method_graph_id(
 }
 
 fn card_from_platform_sig(
+    db: &RootDatabaseImpl,
     symbol: &str,
     sig: &SymbolSignature,
     req: &SymbolInfoRequest,
@@ -1270,7 +1280,7 @@ fn card_from_platform_sig(
             .or_else(|| Some("Полная справка → syntax_help".to_string()));
     }
     if req.sections.type_ && !sig.returns.is_empty() {
-        card.return_type = Some(join_type_refs(&sig.returns, req.locale));
+        card.return_type = Some(join_type_refs(db, &sig.returns, req.locale));
     }
     card
 }
@@ -1287,7 +1297,7 @@ fn return_type_label(
     locale: Locale,
 ) -> Option<String> {
     if !sig.returns.is_empty() {
-        return Some(join_type_refs(&sig.returns, locale));
+        return Some(join_type_refs(db, &sig.returns, locale));
     }
     let method_id = sig.method_id?;
     method_return_type_label(db, method_id, locale)
@@ -1318,7 +1328,7 @@ fn parse_mdo_type(s: &str) -> Option<MdoType> {
 /// Unicode-aware case-insensitive name match (BSL identifiers are case-insensitive and
 /// bilingual identifiers include Cyrillic, which ASCII folding would miss).
 fn name_eq(a: &str, b: &str) -> bool {
-    a.to_lowercase() == b.to_lowercase()
+    stdx::case::eq_ignore_case(a, b)
 }
 
 fn module_context(db: &RootDatabaseImpl, module_id: ModuleId) -> Option<String> {
@@ -1487,7 +1497,8 @@ fn def_from_file_line(
         return None;
     }
     let text = db.file_text(file_id);
-    let line_index = LineIndex::new(&text);
+    let line_index =
+        ide_db::RootDatabase::line_index(db, ide_db::base_db::FileIdInput::new(db, file_id));
     let line_col = line_index.line_col(offset);
     let snippet = crate::name_lookup::line_text(db, file_id, line_col.line).map(|line| {
         let trimmed = line.trim_end();
@@ -1609,12 +1620,13 @@ mod applied_member_collector_tests {
                 .map(|name| AttributeType::Ref { mdo_type: MdoType::Document, name: name.into() })
                 .to_vec(),
         };
+        let db = RootDatabaseImpl::default();
         assert_eq!(
-            metadata_cards::register_member_type(Some(&ty), "", Locale::Ru).as_deref(),
+            metadata_cards::register_member_type(&db, Some(&ty), "", Locale::Ru).as_deref(),
             Some("Документ.BaseWriter | Документ.ExtensionWriter"),
         );
         assert_eq!(
-            metadata_cards::register_member_type(Some(&ty), "", Locale::En).as_deref(),
+            metadata_cards::register_member_type(&db, Some(&ty), "", Locale::En).as_deref(),
             Some("Document.BaseWriter | Document.ExtensionWriter"),
         );
     }

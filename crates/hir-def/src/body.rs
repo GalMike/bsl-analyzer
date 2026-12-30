@@ -5,7 +5,6 @@ use intern::NormName;
 use la_arena::Arena;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::sync::Arc;
-use stdx::case::CaseExt;
 use syntax::SyntaxNode;
 use text_size::TextRange;
 
@@ -901,11 +900,13 @@ pub enum BodyDiagnostic<R = TextRange> {
         range: R,
     },
 
-    UsingFindElementByString {
+    UsingGoto {
         range: R,
     },
 
-    UsingGoto {
+    /// A label no `Перейти` of the same body names.
+    LabelWithoutGoto {
+        name: String,
         range: R,
     },
 
@@ -1168,10 +1169,10 @@ impl<R> BodyDiagnostic<R> {
             BodyDiagnostic::UsingExternalCodeTools { range } => {
                 BodyDiagnostic::UsingExternalCodeTools { range: f(range) }
             }
-            BodyDiagnostic::UsingFindElementByString { range } => {
-                BodyDiagnostic::UsingFindElementByString { range: f(range) }
-            }
             BodyDiagnostic::UsingGoto { range } => BodyDiagnostic::UsingGoto { range: f(range) },
+            BodyDiagnostic::LabelWithoutGoto { name, range } => {
+                BodyDiagnostic::LabelWithoutGoto { name, range: f(range) }
+            }
             BodyDiagnostic::UsingModalWindows { method_name, replacement, range } => {
                 BodyDiagnostic::UsingModalWindows { method_name, replacement, range: f(range) }
             }
@@ -1329,42 +1330,7 @@ pub enum ManagerType {
 
 impl ManagerType {
     pub fn from_name(name: &str) -> Option<Self> {
-        let lower = name.fold_lower();
-        match lower.as_str() {
-            "документы" | "documents" => Some(Self::Documents),
-            "справочники" | "catalogs" => Some(Self::Catalogs),
-            "обработки" | "dataprocessors" => Some(Self::DataProcessors),
-            "отчёты" | "отчеты" | "reports" => Some(Self::Reports),
-            "регистрысведений" | "informationregisters" => {
-                Some(Self::InformationRegisters)
-            }
-            "регистрынакопления" | "accumulationregisters" => {
-                Some(Self::AccumulationRegisters)
-            }
-            "регистрыбухгалтерии" | "accountingregisters" => {
-                Some(Self::AccountingRegisters)
-            }
-            "регистрырасчёта" | "регистрырасчета" | "calculationregisters" => {
-                Some(Self::CalculationRegisters)
-            }
-            "планывидовхарактеристик" | "chartsofcharacteristictypes" => {
-                Some(Self::ChartsOfCharacteristicTypes)
-            }
-            "планысчетов" | "chartsofaccounts" => Some(Self::ChartsOfAccounts),
-            "планывидоврасчёта" | "планывидоврасчета" | "chartsofcalculationtypes" => {
-                Some(Self::ChartsOfCalculationTypes)
-            }
-            "бизнеспроцессы" | "businessprocesses" => Some(Self::BusinessProcesses),
-            "задачи" | "tasks" => Some(Self::Tasks),
-            "перечисления" | "enums" => Some(Self::Enums),
-            "планыобмена" | "exchangeplans" => Some(Self::ExchangePlans),
-            "внешниеисточникиданных" | "externaldatasources" => {
-                Some(Self::ExternalDataSources)
-            }
-            "константы" | "constants" => Some(Self::Constants),
-            "очереди" | "queues" => Some(Self::Queues),
-            _ => None,
-        }
+        bsl_metadata::module_path::collection_directory(name).and_then(Self::from_mdo_type)
     }
 
     /// Whether this manager addresses a register (accumulation / information /
@@ -1492,8 +1458,8 @@ impl<R: Copy> BodyDiagnostic<R> {
             BodyDiagnostic::UseSystemInformation { range } => *range,
             BodyDiagnostic::UsingCancelParameter { range } => *range,
             BodyDiagnostic::UsingExternalCodeTools { range } => *range,
-            BodyDiagnostic::UsingFindElementByString { range } => *range,
             BodyDiagnostic::UsingGoto { range } => *range,
+            BodyDiagnostic::LabelWithoutGoto { range, .. } => *range,
             BodyDiagnostic::UsingModalWindows { range, .. } => *range,
             BodyDiagnostic::UsingSynchronousCalls { range, .. } => *range,
             BodyDiagnostic::UsingThisForm { range } => *range,

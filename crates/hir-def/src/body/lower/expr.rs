@@ -761,28 +761,6 @@ fn lower_call_expr(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Expr {
             .filter(|tok| tok.kind() == SyntaxKind::IDENT)
             .last()
         {
-            use super::diagnostics::is_find_element_method;
-            if is_find_element_method(method_token.text()) {
-                let has_literal_first_arg = check_find_element_first_arg(&args, ctx);
-                if has_literal_first_arg {
-                    let range = if let Some(ref arg_list) = arg_list_node {
-                        method_token.text_range().cover(arg_list.text_range())
-                    } else {
-                        method_token.text_range()
-                    };
-                    ctx.emit(BodyDiagnostic::UsingFindElementByString { range });
-                }
-            }
-        }
-    }
-
-    if actual_callee.kind() == SyntaxKind::FIELD_EXPR {
-        if let Some(method_token) = actual_callee
-            .children_with_tokens()
-            .filter_map(|el| el.into_token())
-            .filter(|tok| tok.kind() == SyntaxKind::IDENT)
-            .last()
-        {
             use super::diagnostics::is_find_by_code_method;
             if is_find_by_code_method(method_token.text()) {
                 if let Some(receiver) = active_children(&actual_callee).next() {
@@ -1245,9 +1223,14 @@ fn is_file_system_type(name: &str) -> bool {
         .is_some_and(|e| matches!(e.category, bsl_platform::security::Category::FileSystem))
 }
 
-fn is_style_element_type(name: &str) -> bool {
+pub fn is_style_element_type(name: &str) -> bool {
     let lower = name.fold_lower();
     matches!(lower.as_str(), "цвет" | "color" | "шрифт" | "font" | "рамка" | "border")
+}
+
+pub fn is_auto_style_element_type(name: &str) -> bool {
+    let lower = name.fold_lower();
+    matches!(lower.as_str(), "цвет" | "color" | "шрифт" | "font")
 }
 
 /// `Новый Цвет` и `Новый Шрифт` без параметров дают значения вида «Авто»
@@ -1256,7 +1239,7 @@ fn is_style_element_type(name: &str) -> bool {
 /// не нужен. У `Рамка` конструктора без параметров нет вовсе — платформа
 /// отвечает «Конструктор не найден», поэтому рамка сюда не входит.
 fn is_auto_style_constructor(node: &SyntaxNode, type_name: &str, type_is_ident: bool) -> bool {
-    if !matches!(type_name.fold_lower().as_str(), "цвет" | "color" | "шрифт" | "font") {
+    if !is_auto_style_element_type(type_name) {
         return false;
     }
     let Some(arg_list) = active_children(node).find(|n| n.kind() == SyntaxKind::ARG_LIST) else {
@@ -1863,16 +1846,6 @@ fn find_string_in_node(node: &SyntaxNode) -> Option<String> {
         }
     }
     None
-}
-
-fn check_find_element_first_arg(args: &[ExprIdx], ctx: &LoweringCtx) -> bool {
-    if args.is_empty() {
-        return true;
-    }
-
-    let first_arg = args[0];
-    let expr = ctx.body.expr_idx(first_arg);
-    matches!(expr, Expr::Literal(Literal::String(_)) | Expr::Literal(Literal::Number(_)))
 }
 
 fn determine_magic_number_context(token: &syntax::SyntaxToken) -> MagicNumberContext {

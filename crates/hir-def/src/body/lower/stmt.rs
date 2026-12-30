@@ -90,7 +90,7 @@ fn normalize_condition(condition: &str) -> String {
         if in_string {
             result.push(ch);
         } else {
-            result.push(ch.to_lowercase().next().unwrap_or(ch));
+            result.push(stdx::case::fold_case(ch));
         }
     }
 
@@ -458,7 +458,7 @@ pub(crate) fn lower_stmt(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Option<Stm
             Some(Stmt::Continue)
         }
         SyntaxKind::GOTO_STMT => lower_goto_stmt(ctx, node),
-        SyntaxKind::LABEL_STMT => lower_label_stmt(node),
+        SyntaxKind::LABEL_STMT => lower_label_stmt(ctx, node),
         SyntaxKind::EXECUTE_STMT => lower_execute_stmt(ctx, node),
         SyntaxKind::ADD_HANDLER_STMT => lower_add_handler_stmt(ctx, node),
         SyntaxKind::REMOVE_HANDLER_STMT => lower_remove_handler_stmt(ctx, node),
@@ -483,7 +483,7 @@ pub(crate) fn lower_stmt(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Option<Stm
         return None;
     };
     let stmt_id = ctx.alloc_stmt(stmt, range);
-    if node.kind() == SyntaxKind::RAISE_STMT && node.children().nth(1).is_some() {
+    if node.kind() == SyntaxKind::RAISE_STMT && active_children(node).nth(1).is_some() {
         ctx.opaque_raises.push(stmt_id);
     }
     Some(stmt_id)
@@ -1005,7 +1005,7 @@ fn lower_try_stmt(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Option<Stmt> {
 }
 
 fn lower_raise_stmt(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Option<Stmt> {
-    let value = node.children().next().map(|n| lower_expr_node(ctx, &n));
+    let value = active_children(node).next().map(|n| lower_expr_node(ctx, &n));
     Some(Stmt::Raise { value })
 }
 
@@ -1018,15 +1018,16 @@ fn lower_goto_stmt(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Option<Stmt> {
     Some(Stmt::Goto(Name::new(label_token.text())))
 }
 
-fn lower_label_stmt(node: &SyntaxNode) -> Option<Stmt> {
+fn lower_label_stmt(ctx: &mut LoweringCtx, node: &SyntaxNode) -> Option<Stmt> {
     let label_token = label_name_token(node)?;
+    ctx.labels.push((label_token.clone(), node.clone()));
 
     Some(Stmt::Label(Name::new(label_token.text())))
 }
 
 /// The label name: an identifier, or a keyword the parser took as the name
 /// right behind the tilde (`~КонецЦикла`).
-fn label_name_token(node: &SyntaxNode) -> Option<syntax::SyntaxToken> {
+pub(super) fn label_name_token(node: &SyntaxNode) -> Option<syntax::SyntaxToken> {
     let mut after_tilde = false;
     for token in node.children_with_tokens().filter_map(|el| el.into_token()) {
         let kind = token.kind();
@@ -1207,4 +1208,15 @@ fn is_direct_callee(ident_node: &SyntaxNode, call_expr: &SyntaxNode) -> bool {
         }
     }
     false
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_condition;
+
+    #[test]
+    fn normalize_condition_folds_identifiers_and_keeps_string_case() {
+        assert_eq!(normalize_condition(r#"А = "Привет" И Б = 1"#), r#"а="Привет"иб=1"#);
+        assert_eq!(normalize_condition("   Foo   =   BAR  "), "foo=bar");
+    }
 }

@@ -3,8 +3,10 @@ use crate::{
 };
 use hir::SecurityCategory;
 use hir::{
-    BodySourceMap, DefWithBodyId, ExprId, InferenceDiagnostic, LocalRange, RedundantAccessKind,
+    BodySourceMap, DefWithBodyId, ExprId, IdConversion, InferenceDiagnostic, LocalRange,
+    RedundantAccessKind,
 };
+use syntax::TextSize;
 
 pub(crate) const INFERENCE_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::UnresolvedName,
@@ -18,6 +20,7 @@ pub(crate) const INFERENCE_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::UnresolvedMetadataPath,
     DiagnosticCode::ReadOnlyPropertyAssignment,
     DiagnosticCode::GlobalPropertyNotWritable,
+    DiagnosticCode::LockForUpdateWithoutTotalsSplitting,
     DiagnosticCode::DeprecatedPlatformApi,
     DiagnosticCode::RedundantAccessToObject,
     DiagnosticCode::MissedRequiredParameter,
@@ -30,6 +33,7 @@ pub(crate) const INFERENCE_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::ExternalAppStarting,
     DiagnosticCode::FileSystemAccess,
     DiagnosticCode::UninitializedLocalVariable,
+    DiagnosticCode::UsingFindElementByString,
 ];
 
 /// The body's own inference diagnostics, in the body's coordinates.
@@ -41,7 +45,40 @@ pub fn collect_body_inference_diagnostics(
         return;
     }
     let infer = ctx.infer();
-    dispatch_local(ctx, ctx.source_map(), infer.diagnostics(), acc);
+    let suppressed = form_data_metadata_callees(ctx);
+    if suppressed.is_empty() {
+        dispatch_local(ctx, ctx.source_map(), infer.diagnostics(), acc);
+        return;
+    }
+    for diag in infer.diagnostics() {
+        if matches!(
+            diag,
+            InferenceDiagnostic::UnresolvedMethodCall { expr, .. } if suppressed.contains(expr)
+        ) {
+            continue;
+        }
+        dispatch_local(ctx, ctx.source_map(), std::slice::from_ref(diag), acc);
+    }
+}
+
+fn form_data_metadata_callees(ctx: &BodyContext) -> Vec<ExprId> {
+    if ctx.is_disabled_with_metadata(DiagnosticCode::FormDataHasNoMetadataMethod)
+        || ctx.module_metadata().module_type != bsl_metadata::ModuleType::FormModule
+    {
+        return Vec::new();
+    }
+    let body = ctx.body();
+    if body.is_lowering_incomplete() {
+        return Vec::new();
+    }
+    ctx.infer()
+        .form_data_metadata_calls()
+        .iter()
+        .filter_map(|entry| match body.expr(entry.call) {
+            hir::Expr::Call { callee, .. } => Some(ExprId::from_idx(*callee)),
+            _ => None,
+        })
+        .collect()
 }
 
 pub fn collect_body_arg_diagnostics(ctx: &BodyContext, acc: &mut Vec<Diagnostic<LocalRange>>) {
@@ -99,7 +136,7 @@ fn dispatch_local(
     acc: &mut Vec<Diagnostic<LocalRange>>,
 ) {
     for diag in diags {
-        let Some(range) = source_map.expr_range(diagnostic_expr(diag)) else {
+        let Some(range) = diagnostic_range(source_map, diag) else {
             tracing::debug!(?diag, "dropping inference diagnostic: ExprId has no range");
             continue;
         };
@@ -121,6 +158,7 @@ fn diagnostic_expr(diag: &InferenceDiagnostic) -> ExprId {
         InferenceDiagnostic::UnresolvedMetadataPath { expr, .. } => *expr,
         InferenceDiagnostic::ReadOnlyPropertyAssignment { lhs, .. } => *lhs,
         InferenceDiagnostic::GlobalPropertyNotWritable { lhs, .. } => *lhs,
+        InferenceDiagnostic::LockForUpdateWithoutTotalsSplitting { lhs, .. } => *lhs,
         InferenceDiagnostic::DeprecatedPlatformMember { expr, .. } => *expr,
         InferenceDiagnostic::RedundantAccessToObjectTwoLevel { expr, .. } => *expr,
         InferenceDiagnostic::MissedRequiredParameterCommonModule { expr, .. } => *expr,
@@ -132,9 +170,24 @@ fn diagnostic_expr(diag: &InferenceDiagnostic) -> ExprId {
         InferenceDiagnostic::PlatformMemberHiddenByCompatibilityMode { expr, .. } => *expr,
         InferenceDiagnostic::ModuleAccessibility { expr, .. } => *expr,
         InferenceDiagnostic::GuardedCall { expr, .. } => *expr,
+        InferenceDiagnostic::SearchByLiteral { expr, .. } => *expr,
         InferenceDiagnostic::ImplicitDatabaseRead { expr, .. } => *expr,
         InferenceDiagnostic::UninitializedRead { expr, .. } => *expr,
     }
+}
+
+/// The whole expression, except for a search by a literal: it is marked from the method name on,
+/// so that a long receiver chain does not hide the call itself.
+fn diagnostic_range(source_map: &BodySourceMap, diag: &InferenceDiagnostic) -> Option<LocalRange> {
+    let range = source_map.expr_range(diagnostic_expr(diag))?;
+    let InferenceDiagnostic::SearchByLiteral { callee, method, .. } = diag else {
+        return Some(range);
+    };
+    // Measure from the end of `callee` rather than subtracting lengths: a parenthesised
+    // callee starts inside `range`, while `callee` always ends right at the method name.
+    let callee_end = source_map.expr_range(*callee)?.in_root().end();
+    let arguments = range.in_root().end().checked_sub(callee_end)?;
+    Some(range.suffix(TextSize::of(method.as_str()) + arguments))
 }
 
 fn dispatch_inference_diagnostic(
@@ -207,6 +260,9 @@ fn dispatch_inference_diagnostic(
         }
         InferenceDiagnostic::GlobalPropertyNotWritable { name, .. } => {
             handlers::global_property_not_writable::from_hir(name, range, ctx)
+        }
+        InferenceDiagnostic::LockForUpdateWithoutTotalsSplitting { registers, .. } => {
+            handlers::lock_for_update_without_totals_splitting::from_hir(registers, range, ctx)
         }
         InferenceDiagnostic::DeprecatedPlatformMember {
             type_name,
@@ -295,6 +351,9 @@ fn dispatch_inference_diagnostic(
             SecurityCategory::FileSystem => handlers::file_system_access::from_hir(range, ctx),
             _ => None,
         },
+        InferenceDiagnostic::SearchByLiteral { .. } => {
+            handlers::using_find_element_by_string::from_hir(range, ctx)
+        }
         InferenceDiagnostic::ImplicitDatabaseRead { kind, .. } => {
             handlers::implicit_database_read_in_cycle::from_hir(kind, range, ctx)
         }

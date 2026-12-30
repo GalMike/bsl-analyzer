@@ -1,8 +1,7 @@
 use bsl_metadata::{Form, FormElement, MdoType};
 use bsl_platform::{PlatformData, PlatformMethod};
 use bsl_types::builders::Builders;
-use bsl_types::display::{display_name as kernel_display, Locale as KernelLocale, PlainDisplayCtx};
-use bsl_types::facet::FormDataFacet;
+use bsl_types::display::{display_name as kernel_display, PlainDisplayCtx};
 use bsl_types::intern::TypeKernelDb;
 use bsl_types::kind::{Projection, TypeId, TypeKind};
 use hir_def::configs::ConfigsDatabase;
@@ -41,6 +40,7 @@ pub struct PlatformNameEntry<'a> {
     pub kind: PlatformNameKind,
     pub name: &'a str,
     pub english_name: &'a str,
+    property: Option<&'a bsl_platform::PlatformProperty>,
     type_name: &'a str,
 }
 
@@ -49,6 +49,11 @@ impl<'a> PlatformNameEntry<'a> {
     /// name first, and the owner is only worth a type lookup for the ones that survive.
     pub fn owner(&self) -> Option<&'a str> {
         platform_owner_display(PlatformData::instance(), self.type_name)
+    }
+
+    /// Additional English spellings accepted by the platform alongside [`Self::english_name`].
+    pub fn english_aliases(&self) -> impl Iterator<Item = &'a str> {
+        self.property.into_iter().flat_map(|prop| prop.english_aliases.iter().map(|s| s.as_str()))
     }
 }
 
@@ -75,24 +80,28 @@ pub fn platform_name_entries() -> &'static [PlatformNameEntry<'static>] {
             kind: PlatformNameKind::GlobalFunction,
             name: &function.name,
             english_name: &function.english_name,
+            property: None,
             type_name: "",
         }));
         entries.extend(platform.all_types().iter().map(|ty| PlatformNameEntry {
             kind: PlatformNameKind::Type,
             name: &ty.name,
             english_name: &ty.english_name,
+            property: None,
             type_name: "",
         }));
         entries.extend(platform.all_methods().iter().map(|method| PlatformNameEntry {
             kind: PlatformNameKind::Method,
             name: &method.name,
             english_name: &method.english_name,
+            property: None,
             type_name: &method.type_name,
         }));
         entries.extend(platform.all_properties().iter().map(|property| PlatformNameEntry {
             kind: PlatformNameKind::Property,
             name: &property.name,
             english_name: &property.english_name,
+            property: Some(property),
             type_name: &property.type_name,
         }));
         entries
@@ -197,50 +206,7 @@ impl<'db, DB: ConfigsDatabase + TypeKernelDb> Type<'db, DB> {
             }
             _ => return None,
         };
-        let mdo_type = match kind {
-            MetadataKind::CatalogRef | MetadataKind::CatalogObject => MdoType::Catalog,
-            MetadataKind::DocumentRef | MetadataKind::DocumentObject => MdoType::Document,
-            MetadataKind::EnumRef => MdoType::Enum,
-            MetadataKind::TaskRef | MetadataKind::TaskObject => MdoType::Task,
-            MetadataKind::BusinessProcessRef | MetadataKind::BusinessProcessObject => {
-                MdoType::BusinessProcess
-            }
-            MetadataKind::DataProcessorObject => MdoType::DataProcessor,
-            MetadataKind::ReportObject => MdoType::Report,
-            MetadataKind::ExternalDataProcessorObject => MdoType::ExternalDataProcessor,
-            MetadataKind::ExternalReportObject => MdoType::ExternalReport,
-            MetadataKind::ExchangePlanRef | MetadataKind::ExchangePlanObject => {
-                MdoType::ExchangePlan
-            }
-            MetadataKind::ChartOfAccountsRef | MetadataKind::ChartOfAccountsObject => {
-                MdoType::ChartOfAccounts
-            }
-            MetadataKind::ChartOfCharacteristicTypesRef
-            | MetadataKind::ChartOfCharacteristicTypesObject => MdoType::ChartOfCharacteristicTypes,
-            MetadataKind::ChartOfCalculationTypesRef
-            | MetadataKind::ChartOfCalculationTypesObject => MdoType::ChartOfCalculationTypes,
-            MetadataKind::InformationRegisterRef => MdoType::InformationRegister,
-            MetadataKind::AccumulationRegisterRef => MdoType::AccumulationRegister,
-            MetadataKind::AccountingRegisterRef => MdoType::AccountingRegister,
-            MetadataKind::CalculationRegisterRef => MdoType::CalculationRegister,
-            MetadataKind::InformationRegisterRecordManager
-            | MetadataKind::InformationRegisterRecordSet
-            | MetadataKind::InformationRegisterRecord
-            | MetadataKind::AccumulationRegisterRecordSet
-            | MetadataKind::AccumulationRegisterRecord
-            | MetadataKind::AccountingRegisterRecordSet
-            | MetadataKind::AccountingRegisterRecord
-            | MetadataKind::CalculationRegisterRecordSet
-            | MetadataKind::CalculationRegisterRecord
-            | MetadataKind::ConstantValueManager
-            | MetadataKind::QueueMessage
-            | MetadataKind::RegisterDimension { .. }
-            | MetadataKind::RegisterResource { .. }
-            | MetadataKind::RegisterAttribute { .. }
-            | MetadataKind::RegisterFilter { .. }
-            | MetadataKind::TabularSection { .. }
-            | MetadataKind::TabularSectionRow { .. } => return None,
-        };
+        let mdo_type = kind.ref_mdo_type().or_else(|| kind.object_mdo_type())?;
 
         let id = self.db.object_manager_with_config(mdo_type, name, config_id);
         Some(Self::from_id(self.db, self.file_id, id))
@@ -419,10 +385,6 @@ pub fn kernel_union_member_labels(
 }
 
 fn plain_display(locale: base_db::Locale, precision: bool) -> PlainDisplayCtx {
-    let locale = match locale {
-        base_db::Locale::Ru => KernelLocale::Ru,
-        base_db::Locale::En => KernelLocale::En,
-    };
     PlainDisplayCtx { locale, precision_visible: precision }
 }
 
@@ -448,17 +410,6 @@ pub fn kernel_type_is_fixed_structure(db: &dyn TypeKernelDb, id: TypeId) -> bool
     matches!(db.lookup_type(id), TypeKind::PlatformObject(object)
         if object.name.fold_lower() == "фиксированнаяструктура"
             || object.name.eq_ignore_ascii_case("FixedStructure"))
-}
-/// Whether the type is the data of a form's object attribute (`ДанныеФормыСтруктура`, with or
-/// without a collection); a union is not, even one made only of such types.
-pub fn kernel_type_is_form_data_structure(db: &dyn TypeKernelDb, id: TypeId) -> bool {
-    matches!(
-        db.lookup_type(id),
-        TypeKind::FormData {
-            kind: FormDataFacet::Structure | FormDataFacet::StructureWithCollection,
-            ..
-        }
-    )
 }
 
 /// Whether the type is exactly `Boolean`; a union that merely contains it is not.

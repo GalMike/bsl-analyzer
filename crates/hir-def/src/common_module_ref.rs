@@ -15,7 +15,7 @@ use stdx::case::CaseExt;
 
 use crate::{
     body::Body,
-    execution_env::EnvFlags,
+    execution_env::{EnvFlags, MOBILE_ALL, MOBILE_RUNTIMES},
     hir::{Expr, ExprIdx, Literal, Stmt, StmtIdx},
     name::Name,
     preproc_condition::{PreprocCondition, PreprocSymbol},
@@ -34,13 +34,6 @@ const ALL_ENV_FLAGS: [EnvFlags; 7] = [
     EnvFlags::MOBILE_CLIENT,
     EnvFlags::EXTERNAL_CONNECTION,
 ];
-
-const MOBILE_RUNTIMES: [(u8, PreprocSymbol); 3] = [
-    (1 << 0, PreprocSymbol::MobileAppClient),
-    (1 << 1, PreprocSymbol::MobileAppServer),
-    (1 << 2, PreprocSymbol::MobileStandaloneServer),
-];
-const MOBILE_ALL: u8 = 0b111;
 
 /// Whether `module.method` is the library call that returns a common module by its name.
 ///
@@ -65,10 +58,20 @@ pub fn is_common_module_accessor_call(module: &Name, method: &Name) -> bool {
 
 /// Set of modelled 1C compilation environments (`(EnvFlags, server_mode)` plus mobile runtimes).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub(crate) struct EnvScope {
+pub struct EnvScope {
     pub(crate) server_true: EnvFlags,
     pub(crate) server_false: EnvFlags,
     pub(crate) mobile: u8,
+}
+
+impl EnvScope {
+    pub(crate) fn from_mode_envs(modes: crate::execution_env::ModeEnvs) -> Self {
+        Self {
+            server_true: modes.possible[1],
+            server_false: modes.possible[0],
+            mobile: modes.possible_mobile,
+        }
+    }
 }
 
 impl Default for EnvScope {

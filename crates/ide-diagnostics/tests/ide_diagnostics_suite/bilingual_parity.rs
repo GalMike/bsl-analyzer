@@ -13,6 +13,14 @@ const IDENTIFIER_AWARE_CODES: &[DiagnosticCode] = &[
     DiagnosticCode::ImplicitDatabaseReadInCycle,
     DiagnosticCode::DataExchangeLoading,
     DiagnosticCode::DisableSafeMode,
+    DiagnosticCode::DocCommentDescriptionEndsOnDot,
+    DiagnosticCode::DocCommentFieldInDescriptionSuggestion,
+    DiagnosticCode::DocCommentFieldName,
+    DiagnosticCode::DocCommentFieldType,
+    DiagnosticCode::DocCommentParameterInDescriptionSuggestion,
+    DiagnosticCode::DocCommentRefLink,
+    DiagnosticCode::DocCommentType,
+    DiagnosticCode::DocCommentUseMinus,
     DiagnosticCode::ExecuteExternalCode,
     DiagnosticCode::ExternalAppStarting,
     DiagnosticCode::FileSystemAccess,
@@ -21,6 +29,7 @@ const IDENTIFIER_AWARE_CODES: &[DiagnosticCode] = &[
     DiagnosticCode::InternetAccess,
     DiagnosticCode::IsInRoleMethod,
     DiagnosticCode::IteratorCollidesCollection,
+    DiagnosticCode::LinkPartCommentSpace,
     DiagnosticCode::MissingTempStorageDeletion,
     DiagnosticCode::MissingNotifyHandler,
     DiagnosticCode::MissingTemporaryFileDeletion,
@@ -166,6 +175,14 @@ const EXCLUSIONS_DOCUMENTED: &[(DiagnosticCode, &str)] = &[
     (DiagnosticCode::UnusedParameters, "dataflow liveness diagnostic"),
     (DiagnosticCode::MissingParameterDescription, "documentation diagnostic"),
     (DiagnosticCode::MissingReturnedValueDescription, "documentation diagnostic"),
+    (
+        DiagnosticCode::DocCommentCollectionItemType,
+        "documentation diagnostic; message quotes the source collection type name (RU/EN covered in unit tests)",
+    ),
+    (
+        DiagnosticCode::DocCommentComplexTypeWithLink,
+        "documentation diagnostic; message quotes the source complex type and target names (RU/EN covered in unit tests)",
+    ),
     (DiagnosticCode::ReservedParameterNames, "reserved-name convention diagnostic"),
     (DiagnosticCode::ReservedWordAsMethodName, "reserved keyword diagnostic"),
     (
@@ -255,6 +272,10 @@ const EXCLUSIONS_DOCUMENTED: &[(DiagnosticCode, &str)] = &[
         "metadata handler-name resolution; requires service metadata fixture",
     ),
     (
+        DiagnosticCode::LockForUpdateWithoutTotalsSplitting,
+        "needs register metadata; RU/EN coverage lives in the handler tests",
+    ),
+    (
         DiagnosticCode::ObjectModifiedInOnWrite,
         "identifier-aware (handler name, ЭтотОбъект/ThisObject, attribute name_en) but needs object metadata, which the plain-source fixture cannot supply; the English path is covered by the handler unit tests",
     ),
@@ -305,7 +326,9 @@ const EXCLUSIONS_DOCUMENTED: &[(DiagnosticCode, &str)] = &[
     (DiagnosticCode::CommonModuleNameServerCall, "metadata CommonModule naming policy"),
     (DiagnosticCode::CommonModuleNameWords, "metadata CommonModule naming policy"),
     (DiagnosticCode::DenyIncompleteValues, "metadata register dimension policy"),
+    (DiagnosticCode::DocumentRealTimePostingOfCalculations, "metadata document posting policy"),
     (DiagnosticCode::ForbiddenMetadataName, "metadata object naming policy"),
+    (DiagnosticCode::DocumentWritesModifiedRegisterRecords, "metadata document posting policy"),
     (DiagnosticCode::MetadataObjectNameLength, "metadata object length policy"),
     (DiagnosticCode::MissingCommonModuleMethod, "retired code, never emitted"),
     (
@@ -907,12 +930,111 @@ EndProcedure"#,
     Text = StringFunctionsClientServer.SubstituteParametersInString("Order %2", 17);
 EndProcedure"#,
     ),
+    (
+        DiagnosticCode::DocCommentUseMinus,
+        r#"// Параметры:
+//  Код — Число - Код.
+Процедура Тест(Код)
+КонецПроцедуры"#,
+        r#"// Parameters:
+//  Code — Number - Code.
+Procedure Test(Code)
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentFieldName,
+        r#"// Параметры:
+//  Данные - Соответствие из КлючИЗначение:
+//   * ExtraField - Число - лишнее.
+Процедура Тест(Данные)
+КонецПроцедуры"#,
+        r#"// Parameters:
+//  Data - Map of KeyAndValue:
+//   * ExtraField - Number - extra.
+Procedure Test(Data)
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentDescriptionEndsOnDot,
+        r#"// Первая строка описания
+// вторая строка без точки
+Процедура Тест()
+КонецПроцедуры"#,
+        r#"// First line of description
+// second line without dot
+Procedure Test()
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentFieldInDescriptionSuggestion,
+        r#"// Описание метода.
+//  * Код - Число - поле.
+Процедура Тест()
+КонецПроцедуры"#,
+        r#"// Method description.
+//  * Code - Number - field.
+Procedure Test()
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentParameterInDescriptionSuggestion,
+        r#"// Выполняет обработку.
+//  Code - Число - Код записи.
+Процедура Тест(Code)
+КонецПроцедуры"#,
+        r#"// Processes a record.
+//  Code - Number - Record code.
+Procedure Test(Code)
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::LinkPartCommentSpace,
+        r#"// См.Схемы.Создать
+Процедура Тест()
+КонецПроцедуры"#,
+        r#"// См.Schemas.Create
+Procedure Test()
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentRefLink,
+        r#"// См. MissingTarget
+Процедура Тест()
+КонецПроцедуры"#,
+        r#"// See MissingTarget
+Procedure Test()
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentType,
+        r#"// Параметры:
+//  А - UnknownCustomType - описание.
+Процедура Тест(А)
+КонецПроцедуры"#,
+        r#"// Parameters:
+//  A - UnknownCustomType - description.
+Procedure Test(A)
+EndProcedure"#,
+    ),
+    (
+        DiagnosticCode::DocCommentFieldType,
+        r#"// Параметры:
+//  А - Структура:
+//   * FieldA
+Процедура Тест(А)
+КонецПроцедуры"#,
+        r#"// Parameters:
+//  A - Structure:
+//   * FieldA
+Procedure Test(A)
+EndProcedure"#,
+    ),
 ];
 
 #[test]
 fn bilingual_inventory_has_expected_size() {
     let all = all_codes();
-    assert_eq!(all.len(), 242, "update the bilingual inventory when DiagnosticCode changes");
+    assert_eq!(all.len(), 256, "update the bilingual inventory when DiagnosticCode changes");
 }
 
 #[test]

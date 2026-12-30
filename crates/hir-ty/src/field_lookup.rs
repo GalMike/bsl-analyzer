@@ -32,16 +32,6 @@ fn form_data_structure_kind(mdo_type: MdoType) -> Option<MetadataKind> {
     }
 }
 
-/// A record form's data has exactly the fields of the record manager it mirrors
-/// (the register's columns), so a name it lacks is as absent as on the manager.
-pub(crate) fn is_record_manager_form_data(db: &dyn TypeKernelDb, ty: TypeId) -> bool {
-    matches!(
-        db.lookup_type(ty),
-        TypeKind::FormData { kind: FormDataFacet::Structure, underlying: Some(owner) }
-            if owner.mdo_type == MdoType::InformationRegister
-    )
-}
-
 fn lookup_form_data_tabular_section_field(
     db: &dyn TypeKernelDb,
     resolver: &dyn MetadataResolution,
@@ -564,22 +554,22 @@ fn lookup_field_on_metadata_ref(
     }
 
     let TypeKind::MetadataRef(facet) = db.lookup_type(effective_ty) else { return None };
-    let mdo_type = crate::method_resolution::object_kind_to_mdo(facet.kind)?;
-    resolver
-        .has_effective_module_variable(
-            ModuleType::ObjectModule,
-            mdo_type,
-            facet.name.as_str(),
-            needle,
-        )
-        .then(|| FieldInfo {
+    let object = crate::method_resolution::object_kind_to_mdo(facet.kind)
+        .map(|mdo_type| (ModuleType::ObjectModule, mdo_type));
+    let (module_type, mdo_type) = object.or_else(|| {
+        crate::method_resolution::record_set_kind_to_mdo(facet.kind)
+            .map(|mdo_type| (ModuleType::RecordSetModule, mdo_type))
+    })?;
+    resolver.has_effective_module_variable(module_type, mdo_type, facet.name.as_str(), needle).then(
+        || FieldInfo {
             name: field_name.clone(),
             name_en: None,
             ty: db.unknown(),
             value_ty: None,
             is_readonly: false,
             origin: crate::field_enum::FieldOrigin::UserAttribute,
-        })
+        },
+    )
 }
 
 fn lookup_field_in_query_projection(

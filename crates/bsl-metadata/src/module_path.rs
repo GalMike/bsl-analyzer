@@ -75,35 +75,30 @@ pub fn collection_directory(segment: &str) -> Option<MdoType> {
     MdoType::from_plural(canonical)
 }
 
+/// Canonical English directory name for any known 1C metadata collection directory
+/// (including collections without an `MdoType`, such as `DocumentJournals` and `FilterCriteria`).
+pub fn canonical_collection_dir(segment: &str) -> Option<&'static str> {
+    let nfc = stdx::unicode::normalize_nfc(segment);
+    if let Some(en) = crate::source_layout::english_collection_for_alias(&nfc) {
+        return Some(en);
+    }
+    match nfc.fold_lower().as_str() {
+        "commonmodules" | "общиемодули" => Some("CommonModules"),
+        "queues" | "очереди" => Some("Queues"),
+        "palettecolors" | "цветапалитры" => Some("PaletteColors"),
+        "sequences" | "последовательности" => Some("Sequences"),
+        "recalculations" | "перерасчеты" | "перерасчёты" => {
+            Some("Recalculations")
+        }
+        _ => None,
+    }
+}
+
 /// Whether `segment` names any known 1C metadata collection directory (including
 /// collections that have no dedicated `MdoType` yet, such as `DocumentJournals`,
 /// `FilterCriteria`, `SettingsStorages`, `Sequences`, `Recalculations`).
 pub fn is_known_collection_dir(segment: &str) -> bool {
-    if collection_directory(segment).is_some() {
-        return true;
-    }
-    let composed = stdx::unicode::normalize_nfc(segment).fold_lower();
-    matches!(
-        composed.as_str(),
-        "documentjournals"
-            | "журналыдокументов"
-            | "eventsubscriptions"
-            | "подпискинасобытия"
-            | "externaldataprocessors"
-            | "внешниеобработки"
-            | "externalreports"
-            | "внешниеотчеты"
-            | "внешниеотчёты"
-            | "filtercriteria"
-            | "критерииотбора"
-            | "settingsstorages"
-            | "хранилищанастроек"
-            | "sequences"
-            | "последовательности"
-            | "recalculations"
-            | "перерасчеты"
-            | "перерасчёты"
-    )
+    canonical_collection_dir(segment).is_some()
 }
 
 /// Whether a normalized (`/`-separated) path is the manager module of a settings storage.
@@ -560,6 +555,24 @@ pub fn split_module_path_with_edt_ext<'a>(
     designer_split
 }
 
+/// `Ext/Template.Queries.bsl` and `Ext/Form.Queries.bsl` are query extracts that indexing
+/// tools write next to the metadata; the real query lives in the XML, nothing compiles
+/// these files, and parsing them as BSL only yields `ParseError` noise.
+pub fn is_derived_queries_extract(path: &std::path::Path) -> bool {
+    let Some(stem) = path.file_stem().and_then(|n| n.to_str()) else {
+        return false;
+    };
+    stem.rsplit_once('.').is_some_and(|(_, tail)| tail.eq_ignore_ascii_case("Queries"))
+}
+
+/// Whether `path` is a compilable BSL source module (excludes EDT `BaseForm` files and
+/// derived `*.Queries.bsl` extracts).
+pub fn is_bsl_source_path(path: &std::path::Path) -> bool {
+    !is_edt_base_form_path(path)
+        && bsl_conventions::has_extension(path, bsl_conventions::BSL_EXTENSION)
+        && !is_derived_queries_extract(path)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -814,6 +827,23 @@ mod tests {
                 is_edt: true,
             })
         );
+        assert_eq!(
+            parse_command_module_path("Catalogs/Документы/Commands/Команды/Ext/CommandModule.bsl"),
+            Some(CommandModulePath::Object {
+                collection: "Catalogs",
+                object_name: "Документы",
+                command_name: "Команды",
+                is_edt: false,
+            })
+        );
+        assert_eq!(canonical_collection_dir("ОбщиеМодули"), Some("CommonModules"));
+        assert_eq!(canonical_collection_dir("Очереди"), Some("Queues"));
+        assert_eq!(canonical_collection_dir("ЦветаПалитры"), Some("PaletteColors"));
+        assert_eq!(canonical_collection_dir("ЖурналыДокументов"), Some("DocumentJournals"));
+        assert_eq!(canonical_collection_dir("Отче\u{0308}ты"), Some("Reports"));
+        for dir in ["CommonModules", "Queues", "PaletteColors", "DocumentJournals", "Reports"] {
+            assert_eq!(canonical_collection_dir(dir), Some(dir));
+        }
         assert_eq!(
             substrate_listed_family(std::path::Path::new("src/CommonModules/Ext/Module.bsl")),
             Some("CommonModules")

@@ -643,38 +643,26 @@ pub(crate) fn extend_range_with_semicolon(
         .map_or(original_range, |token| original_range.cover(token.text_range()))
 }
 
-const EXTERNAL_CODE_TOOLS: &[&str] = &[
-    "внешниеобработки",
-    "externaldataprocessors",
-    "внешниеотчеты",
-    "externalreports",
-    "расширенияконфигурации",
-    "configurationextensions",
-];
-
 const EXTERNAL_CODE_METHODS: &[&str] = &["создать", "create", "подключить", "connect"];
 
 pub(crate) fn is_external_code_tools_name(name: &str) -> bool {
-    let lower = name.fold_lower();
-    EXTERNAL_CODE_TOOLS.contains(&lower.as_str())
+    if stdx::case::eq_ignore_case(name, "РасширенияКонфигурации")
+        || name.eq_ignore_ascii_case("ConfigurationExtensions")
+    {
+        return true;
+    }
+    [bsl_metadata::MdoType::ExternalDataProcessor, bsl_metadata::MdoType::ExternalReport]
+        .into_iter()
+        .map(bsl_metadata::mdo_collections::for_mdo_type)
+        .any(|info| {
+            name.eq_ignore_ascii_case(info.xml_dir)
+                || stdx::case::eq_ignore_case(name, info.ru_plural)
+        })
 }
 
 pub(crate) fn is_external_code_tools_method(name: &str) -> bool {
     let lower = name.fold_lower();
     EXTERNAL_CODE_METHODS.contains(&lower.as_str())
-}
-
-const FIND_BY_DESCRIPTION: &[&str] = &["найтипонаименованию", "findbydescription"];
-
-const FIND_BY_CODE: &[&str] = &["найтипокоду", "findbycode"];
-
-const FIND_BY_NUMBER: &[&str] = &["найтипономеру", "findbynumber"];
-
-pub(crate) fn is_find_element_method(name: &str) -> bool {
-    let lower = name.fold_lower();
-    FIND_BY_DESCRIPTION.contains(&lower.as_str())
-        || FIND_BY_CODE.contains(&lower.as_str())
-        || FIND_BY_NUMBER.contains(&lower.as_str())
 }
 
 pub(crate) fn get_modal_method_replacement(name: &str) -> Option<&'static str> {
