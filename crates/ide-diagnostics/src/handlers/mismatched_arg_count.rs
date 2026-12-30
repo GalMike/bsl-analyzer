@@ -463,21 +463,20 @@ mod tests {
         );
     }
 
-    /// Both may be called without arguments, though the EDT model demands one.
+    /// Platform 8.3.27 compiles the first call and refuses the second one.
     #[test]
-    fn a_crypto_manager_and_a_short_caption_need_no_arguments() {
-        let fixture = r#"
-//- /test.bsl
-Процедура Тест()
-    Менеджер = Новый МенеджерКриптографии;
-    УстановитьКраткийЗаголовокПриложения();
-КонецПроцедуры
-"#;
-        let diags = check_hir_diagnostic_with_fixtures(fixture);
-        assert!(
-            diags.iter().all(|d| d.code != DiagnosticCode::MismatchedArgCount),
-            "no argument is mandatory, got: {diags:?}"
-        );
+    fn a_crypto_manager_needs_no_arguments_and_a_short_caption_does() {
+        for (statement, expected) in [
+            ("Менеджер = Новый МенеджерКриптографии;", 0),
+            ("УстановитьКраткийЗаголовокПриложения();", 1),
+        ] {
+            let fixture =
+                format!("//- /test.bsl\nПроцедура Тест()\n    {statement}\nКонецПроцедуры\n");
+            let diags = check_hir_diagnostic_with_fixtures(&fixture);
+            let reported =
+                diags.iter().filter(|d| d.code == DiagnosticCode::MismatchedArgCount).count();
+            assert_eq!(reported, expected, "{statement}: {diags:?}");
+        }
     }
 
     #[test]

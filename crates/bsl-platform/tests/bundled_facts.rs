@@ -210,7 +210,7 @@ fn the_built_in_facts_keep_what_the_edt_model_loses() {
         "`Новый МенеджерКриптографии` takes no arguments: {managers:?}"
     );
     let caption = data.get_global_function("УстановитьКраткийЗаголовокПриложения").unwrap();
-    assert!(caption.parameters[0].is_optional);
+    assert!(!caption.parameters[0].is_optional, "platform 8.3.27 refuses the call without it");
 
     let input = data.get_global_function("ВвестиСтрокуАсинх").unwrap();
     assert_eq!(input.return_type.as_deref(), Some("Обещание"));
