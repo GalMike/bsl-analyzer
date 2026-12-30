@@ -50,18 +50,21 @@ An asynchronous call returns `Обещание`: EDT names the result `Promise` 
 `$<value type>$Promise` and gives neither a Russian name. Two constructors of the
 same parameter names are one record, the one with fewer mandatory parameters.
 
-EDT follows the platform with a delay, so the file also carries 810 records of
+EDT follows the platform with a delay, so the file also carries 817 records of
 platform 8.5.4 the newest archive lacks (73 types, 117 methods, 5 global
-functions, 11 constructors and 604 properties), last in every section. They come
-from the interface facts of the 8.5.4.2072 help (`platform_facts.json` at commit
-`3926843b7`), and `--verify-against` carries them over from the previous facts
-until an archive of their release arrives. The declared version of the file stays
-8.5.1: the list is an addition, not a complete 8.5.4 surface.
+functions, 11 constructors and 611 properties), last in every section. They come
+from the interface facts at commit `3926843b7`, corrected field by field against
+`shcntx_ru.hbk` of an installed 8.5.4.2145, and `--verify-against` carries them
+over from the previous facts until an archive of their release arrives. The help
+gives `ВидЗапросаЛицензииМониторингаЛицензий` the English name of
+`ВидПриложенияМониторингаЛицензий`, and the file has the latter only. The declared
+version of the file stays 8.5.1: the list is an addition, not a complete 8.5.4
+surface.
 
 Because EDT model jars contain zero descriptive prose, `description`,
 `param_descriptions`, `examples`, `notes`, `see_also` and `keywords` never
 enter the pipeline. The file describes platform 8.5.1 (12.7 MB; 2 599 types,
-7 074 methods, 515 global functions, 460 constructors and 14 885 properties).
+7 074 methods, 515 global functions, 460 constructors and 14 892 properties).
 API entries present in 8.3.27 and removed in 8.5.1/8.5.4 are retained with
 explicit `removed_in` metadata (computed from EDT and supplemented in
 `platform_overlays.json`) so one binary serves 8.3.27 and 8.5.x targets

@@ -220,6 +220,11 @@ fn the_built_in_facts_keep_what_the_edt_model_loses() {
     let checksum = data.get_global_function("ПолучитьКонтрольнуюСуммуКонфигурации").unwrap();
     assert_eq!(checksum.min_version.as_deref(), Some("8.5.4"));
     assert!(data.get_type("МенеджерАктуализацииРазмещенияДвоичныхДанных").is_some());
+    let commands = "СтандартнаяКомандаСистемыВзаимодействия";
+    assert!(data.get_property(commands, "ПерейтиКОбсуждению").is_some());
+    let kinds = "ВидПриложенияМониторингаЛицензий";
+    assert!(data.get_property(kinds, "ТонкийКлиент").is_some());
+    assert!(data.get_property(kinds, "ЛокальноеПриложение").is_none(), "a value of another enum");
 }
 
 #[test]

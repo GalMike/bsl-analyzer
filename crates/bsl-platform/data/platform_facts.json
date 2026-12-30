@@ -34311,7 +34311,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34324,7 +34324,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34337,7 +34337,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34350,7 +34350,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34363,7 +34363,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34376,7 +34376,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34389,7 +34389,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34402,7 +34402,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34415,7 +34415,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34428,7 +34428,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34441,7 +34441,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34454,7 +34454,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34521,7 +34521,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34534,7 +34534,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34547,7 +34547,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -34560,7 +34560,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -222095,7 +222095,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingsCluster(<Кластер>)"
@@ -222141,7 +222141,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingWorkingServerByParams(<Кластер>, <Сервер>, <ИмяСервиса>, <Сервис>, <ИмяИнформационнойБазы>)"
@@ -222172,7 +222172,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "CreateAssignmentRuleByParams(<ВариантОбъекта>, <Сервис>)"
@@ -222197,7 +222197,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "UpdateAgentParameters(<Параметры>)"
@@ -222233,7 +222233,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetAssignmentRuleActive(<Кластер>, <Сервер>, <Требование>)"
@@ -222261,9 +222261,9 @@
     "thick_client": false,
     "thin_client": false,
     "web_client": false,
-    "server": true,
+    "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "EnableWorkingServer(<Кластер>, <Сервер>)"
@@ -222298,7 +222298,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "RegServiceSettingWorkingServer(<Кластер>, <Сервер>, <Настройка>)"
@@ -222339,7 +222339,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingClusterByParams(<Кластер>, <ИмяСервиса>, <Сервис>, <ИмяИнформационнойБазы>)"
@@ -222375,7 +222375,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "CreateServiceSettingCluster(<ИмяСервиса>, <Сервис>, <ИмяИнформационнойБазы>)"
@@ -222411,7 +222411,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "CreateServiceSettingWorkingServer(<ИмяСервиса>, <ИмяИнформационнойБазы>, <Сервис>)"
@@ -222441,7 +222441,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "SetClusterAuthenticationLockDuration(<Кластер>, <ДлительностьБлокировкиАутентификацииАдминистратораКластера>)"
@@ -222471,7 +222471,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "SetClusterMaxUnsuccessfulAuthenticationAttemptsCount(<Кластер>, <МаксимальноеКоличествоНеуспешныхПопытокАутентификацииАдминистратораКластера>)"
@@ -222501,7 +222501,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "DeleteServiceSettingCluster(<Кластер>, <Настройка>)"
@@ -222529,9 +222529,9 @@
     "thick_client": false,
     "thin_client": false,
     "web_client": false,
-    "server": true,
+    "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "DisableWorkingServer(<Кластер>, <Сервер>)"
@@ -222562,7 +222562,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingsWorkingServer(<Кластер>, <Сервер>)"
@@ -222587,7 +222587,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ApplyServiceSettingsCluster(<Кластер>)"
@@ -222623,7 +222623,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingWorkingServerActive(<Кластер>, <Сервер>, <Настройка>)"
@@ -222654,7 +222654,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingClusterActive(<Кластер>, <Настройка>)"
@@ -222689,7 +222689,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "DeleteServiceSettingWorkingServer(<Кластер>, <Сервер>, <Настройка>)"
@@ -222720,7 +222720,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingClusterByID(<Кластер>, <Идентификатор>)"
@@ -222739,7 +222739,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetAgentParameters()"
@@ -222775,7 +222775,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "GetServiceSettingWorkingServerByID(<Кластер>, <Сервер>, <Идентификатор>)"
@@ -222805,7 +222805,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ApplyServiceSettingsWorkingServer(<Кластер>, <Сервер>)"
@@ -222835,7 +222835,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "RegServiceSettingCluster(<Кластер>, <Настройка>)"
@@ -222888,7 +222888,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ПолучитьИнформационнуюБазу(<Имя>)"
@@ -222918,7 +222918,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "СоздатьНастройкуСервиса(<Сервис>, <ИмяИнформационнойБазы>)"
@@ -222936,7 +222936,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ПрименитьНастройкиСервисов()"
@@ -222999,7 +222999,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ПолучитьНастройкуСервиса(<ИдентификаторНастройки>)"
@@ -223025,7 +223025,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ПолучитьСеанс(<Идентификатор>)"
@@ -223044,7 +223044,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ПолучитьНастройкиСервисов()"
@@ -223062,7 +223062,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "Удалить()"
@@ -223080,7 +223080,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "Записать()"
@@ -223098,7 +223098,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "Удалить()"
@@ -223116,7 +223116,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "Записать()"
@@ -223134,7 +223134,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "Выключить()"
@@ -223152,7 +223152,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "Включить()"
@@ -223177,7 +223177,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "УстановитьПараметры(<АдминистрированиеПараметрыЦентральногоСервера>)"
@@ -223196,7 +223196,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    },
    "documentation": {
     "syntax": "ПолучитьПараметры()"
@@ -223563,28 +223563,23 @@
    "return_type": "Обещание",
    "parameters": [
     {
-     "name": "URLПеренаправления",
-     "param_type": "Строка",
-     "is_optional": false
-    },
-    {
-     "name": "Документы",
-     "param_type": "Массив",
-     "is_optional": false
-    },
-    {
      "name": "ИдентификаторПользователяВнешнейСистемы",
      "param_type": "Строка",
      "is_optional": false
     },
     {
-     "name": "ПолезнаяНагрузка",
+     "name": "URLПеренаправления",
      "param_type": "Строка",
-     "is_optional": true
+     "is_optional": false
     },
     {
      "name": "ТипПодписи",
      "param_type": "ТипПодписиВГосключе",
+     "is_optional": false
+    },
+    {
+     "name": "Документы",
+     "param_type": "Массив",
      "is_optional": false
     }
    ],
@@ -223598,7 +223593,7 @@
     "external_connection": false
    },
    "documentation": {
-    "syntax": "ЗагрузитьДокументыНаПодписаниеАсинх(<URLПеренаправления>, <Документы>, <ИдентификаторПользователяВнешнейСистемы>, <ПолезнаяНагрузка>, <ТипПодписи>)"
+    "syntax": "ЗагрузитьДокументыНаПодписаниеАсинх(<ИдентификаторПользователяВнешнейСистемы>, <URLПеренаправления>, <ТипПодписи>, <Документы>)"
    }
   },
   {
@@ -223679,11 +223674,6 @@
      "name": "Документы",
      "param_type": "Массив",
      "is_optional": false
-    },
-    {
-     "name": "ПолезнаяНагрузка",
-     "param_type": "Строка",
-     "is_optional": true
     }
    ],
    "min_version": "8.5.4",
@@ -223696,7 +223686,7 @@
     "external_connection": true
    },
    "documentation": {
-    "syntax": "ЗагрузитьДокументыНаПодписание(<ИдентификаторПользователяВнешнейСистемы>, <URLПеренаправления>, <ТипПодписи>, <Документы>, <ПолезнаяНагрузка>)"
+    "syntax": "ЗагрузитьДокументыНаПодписание(<ИдентификаторПользователяВнешнейСистемы>, <URLПеренаправления>, <ТипПодписи>, <Документы>)"
    }
   },
   {
@@ -224609,7 +224599,7 @@
    "parameters": [
     {
      "name": "Источник",
-     "param_type": "ФайловыйПоток, Строка, Поток, ПотокВПамяти, ХранилищеЗначения",
+     "param_type": "ФайловыйПоток, Строка, Поток, ПотокВПамяти, ХранилищеЗначения, ИдентификаторМоделиСинтезаРечи",
      "is_optional": true
     }
    ],
@@ -503308,7 +503298,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503327,7 +503317,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503346,7 +503336,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503365,7 +503355,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503384,7 +503374,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503403,7 +503393,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503422,7 +503412,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503441,7 +503431,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503460,7 +503450,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503479,7 +503469,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503498,7 +503488,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503517,7 +503507,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503536,7 +503526,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503555,7 +503545,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503574,7 +503564,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503593,7 +503583,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503612,7 +503602,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503631,7 +503621,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503650,7 +503640,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503669,7 +503659,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503688,7 +503678,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503707,7 +503697,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503726,7 +503716,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503745,7 +503735,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503764,7 +503754,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503783,7 +503773,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503802,7 +503792,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503821,7 +503811,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503840,7 +503830,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503859,7 +503849,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503878,7 +503868,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503897,7 +503887,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503916,7 +503906,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503935,7 +503925,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503954,7 +503944,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503973,7 +503963,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -503992,7 +503982,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504011,7 +504001,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504030,7 +504020,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504049,7 +504039,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504068,7 +504058,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504087,7 +504077,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504106,7 +504096,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504125,7 +504115,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504144,7 +504134,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504163,7 +504153,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504182,7 +504172,7 @@
     "web_client": false,
     "server": false,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504201,7 +504191,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504221,7 +504211,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504240,7 +504230,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504260,7 +504250,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504279,7 +504269,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504298,7 +504288,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504317,7 +504307,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504336,7 +504326,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504355,7 +504345,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504374,7 +504364,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504393,7 +504383,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504412,7 +504402,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504431,7 +504421,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504450,7 +504440,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504469,7 +504459,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504488,7 +504478,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504507,7 +504497,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504526,7 +504516,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504545,7 +504535,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504564,7 +504554,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504583,7 +504573,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504602,7 +504592,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504621,7 +504611,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504640,7 +504630,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504659,7 +504649,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504678,7 +504668,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504697,7 +504687,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504716,7 +504706,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504735,7 +504725,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504755,7 +504745,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504774,7 +504764,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504793,7 +504783,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504812,7 +504802,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504831,7 +504821,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504850,7 +504840,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504870,7 +504860,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504889,7 +504879,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504908,7 +504898,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504927,7 +504917,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504946,7 +504936,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504965,7 +504955,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -504984,7 +504974,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505003,7 +504993,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505023,7 +505013,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505042,7 +505032,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505061,7 +505051,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505080,7 +505070,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505099,7 +505089,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505118,7 +505108,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505137,7 +505127,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505157,7 +505147,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505176,7 +505166,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505195,7 +505185,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505214,7 +505204,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505233,7 +505223,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505253,7 +505243,7 @@
     "web_client": false,
     "server": true,
     "mobile_client": false,
-    "external_connection": true
+    "external_connection": false
    }
   },
   {
@@ -505460,7 +505450,7 @@
     "thick_client": true,
     "thin_client": true,
     "web_client": true,
-    "server": true,
+    "server": false,
     "mobile_client": false,
     "external_connection": false
    }
@@ -505479,7 +505469,7 @@
     "thick_client": true,
     "thin_client": true,
     "web_client": true,
-    "server": true,
+    "server": false,
     "mobile_client": false,
     "external_connection": false
    }
@@ -506441,22 +506431,6 @@
   {
    "id": 14510,
    "type_name": "LicenseMonitoringApplicationType",
-   "name": "КлиентАналитики",
-   "english_name": "AnalyticsClient",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14511,
-   "type_name": "LicenseMonitoringApplicationType",
    "name": "МенеджерКластера",
    "english_name": "ClusterManager",
    "is_readonly": true,
@@ -506471,7 +506445,7 @@
    }
   },
   {
-   "id": 14512,
+   "id": 14511,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "Конфигуратор",
    "english_name": "Designer",
@@ -506487,7 +506461,7 @@
    }
   },
   {
-   "id": 14513,
+   "id": 14512,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "ВнешнееСоединение",
    "english_name": "ExternalConnection",
@@ -506503,103 +506477,7 @@
    }
   },
   {
-   "id": 14514,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "ЛокальноеПриложение",
-   "english_name": "LocalApplication",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14515,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "ЛокальныйКонфигуратор",
-   "english_name": "LocalDesigner",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14516,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "ЛокальноеВнешнееСоединение32",
-   "english_name": "LocalExternalConnection32",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14517,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "ЛокальноеВнешнееСоединение64",
-   "english_name": "LocalExternalConnection64",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14518,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "ЛокальныйСервер32",
-   "english_name": "LocalServer32",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14519,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "ЛокальныйСервер64",
-   "english_name": "LocalServer64",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14520,
+   "id": 14513,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "МобильныйКлиент",
    "english_name": "MobileClient",
@@ -506615,23 +506493,7 @@
    }
   },
   {
-   "id": 14521,
-   "type_name": "LicenseMonitoringApplicationType",
-   "name": "УдаленноеПриложение",
-   "english_name": "RemoteApplication",
-   "is_readonly": true,
-   "min_version": "8.5.4",
-   "context": {
-    "thick_client": true,
-    "thin_client": true,
-    "web_client": false,
-    "server": true,
-    "mobile_client": false,
-    "external_connection": true
-   }
-  },
-  {
-   "id": 14522,
+   "id": 14514,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "АвтономныйСервер",
    "english_name": "StandaloneServer",
@@ -506647,7 +506509,7 @@
    }
   },
   {
-   "id": 14523,
+   "id": 14515,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "ТолстыйКлиент",
    "english_name": "ThickClient",
@@ -506663,7 +506525,7 @@
    }
   },
   {
-   "id": 14524,
+   "id": 14516,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "ТонкийКлиент",
    "english_name": "ThinClient",
@@ -506679,7 +506541,7 @@
    }
   },
   {
-   "id": 14525,
+   "id": 14517,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "ВебКлиент",
    "english_name": "WebClient",
@@ -506695,7 +506557,7 @@
    }
   },
   {
-   "id": 14526,
+   "id": 14518,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "РасширениеВебСервера",
    "english_name": "WebServerExtension",
@@ -506711,7 +506573,7 @@
    }
   },
   {
-   "id": 14527,
+   "id": 14519,
    "type_name": "LicenseMonitoringApplicationType",
    "name": "РабочийПроцесс",
    "english_name": "WorkingProcess",
@@ -506727,7 +506589,7 @@
    }
   },
   {
-   "id": 14528,
+   "id": 14520,
    "type_name": "LicenseMonitoringLicenseType",
    "name": "Аппаратная",
    "english_name": "Hardware",
@@ -506743,7 +506605,7 @@
    }
   },
   {
-   "id": 14529,
+   "id": 14521,
    "type_name": "LicenseMonitoringLicenseType",
    "name": "Программная",
    "english_name": "Software",
@@ -506759,7 +506621,7 @@
    }
   },
   {
-   "id": 14530,
+   "id": 14522,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "КлиентАналитики",
    "english_name": "AnalyticsClient",
@@ -506775,7 +506637,7 @@
    }
   },
   {
-   "id": 14531,
+   "id": 14523,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "Клиент",
    "english_name": "Client",
@@ -506791,7 +506653,7 @@
    }
   },
   {
-   "id": 14532,
+   "id": 14524,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "ДляРазработчиков",
    "english_name": "ForDevelopers",
@@ -506807,7 +506669,7 @@
    }
   },
   {
-   "id": 14533,
+   "id": 14525,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "ПолнаяФункциональность",
    "english_name": "FullFunctionality",
@@ -506823,7 +506685,7 @@
    }
   },
   {
-   "id": 14534,
+   "id": 14526,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "РасширениеЛицензии",
    "english_name": "LicenseUpgrade",
@@ -506839,7 +506701,7 @@
    }
   },
   {
-   "id": 14535,
+   "id": 14527,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "ТестированиеВыделеннойФункциональности",
    "english_name": "SelectedFunctionalityTesting",
@@ -506855,7 +506717,7 @@
    }
   },
   {
-   "id": 14536,
+   "id": 14528,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "Сервер32",
    "english_name": "Server32",
@@ -506871,7 +506733,7 @@
    }
   },
   {
-   "id": 14537,
+   "id": 14529,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "Сервер5Пользователей",
    "english_name": "Server5Users",
@@ -506887,7 +506749,7 @@
    }
   },
   {
-   "id": 14538,
+   "id": 14530,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "Сервер64",
    "english_name": "Server64",
@@ -506903,7 +506765,7 @@
    }
   },
   {
-   "id": 14539,
+   "id": 14531,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "ПолноеИспользованиеРесурсовСервера",
    "english_name": "UseAllServerResources",
@@ -506919,7 +506781,7 @@
    }
   },
   {
-   "id": 14540,
+   "id": 14532,
    "type_name": "LicenseMonitoringLicensingSubjectType",
    "name": "КоличествоПользователейНеОграничено",
    "english_name": "UsersCountUnlimited",
@@ -506935,7 +506797,7 @@
    }
   },
   {
-   "id": 14541,
+   "id": 14533,
    "type_name": "ActionOnExtensionCheckFailure",
    "name": "Авто",
    "english_name": "Auto",
@@ -506943,7 +506805,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14542,
+   "id": 14534,
    "type_name": "ActionOnExtensionCheckFailure",
    "name": "Ошибка",
    "english_name": "Error",
@@ -506951,7 +506813,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14543,
+   "id": 14535,
    "type_name": "ActionOnExtensionCheckFailure",
    "name": "Пропускать",
    "english_name": "Ignore",
@@ -506959,7 +506821,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14544,
+   "id": 14536,
    "type_name": "ActionOnExtensionCheckFailure",
    "name": "Предупреждение",
    "english_name": "Warning",
@@ -506967,7 +506829,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14545,
+   "id": 14537,
    "type_name": "CompatibilityMode",
    "name": "Версия8_5_1",
    "english_name": "Version8_5_1",
@@ -506975,7 +506837,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14546,
+   "id": 14538,
    "type_name": "DynamicDataRestructuringUseMode",
    "name": "НеИспользовать",
    "english_name": "DontUse",
@@ -506983,7 +506845,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14547,
+   "id": 14539,
    "type_name": "DynamicDataRestructuringUseMode",
    "name": "Использовать",
    "english_name": "Use",
@@ -506991,7 +506853,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14548,
+   "id": 14540,
    "type_name": "TemplateType",
    "name": "СхемаСистемыАналитики",
    "english_name": "AnalyticsSystemSchema",
@@ -506999,7 +506861,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14549,
+   "id": 14541,
    "type_name": "PictureLib",
    "name": "УстановитьФлажкиФлажок",
    "english_name": "CheckAllCheckBox",
@@ -507007,7 +506869,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14550,
+   "id": 14542,
    "type_name": "PictureLib",
    "name": "УстановитьФлажкиВыключатель",
    "english_name": "CheckAllSwitch",
@@ -507015,7 +506877,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14551,
+   "id": 14543,
    "type_name": "PictureLib",
    "name": "Конфигурация",
    "english_name": "Configuration",
@@ -507026,7 +506888,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14552,
+   "id": 14544,
    "type_name": "PictureLib",
    "name": "КонфигурацияРегистрБухгалтерии",
    "english_name": "ConfigurationAccountingRegister",
@@ -507037,7 +506899,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14553,
+   "id": 14545,
    "type_name": "PictureLib",
    "name": "КонфигурацияРегистрНакопления",
    "english_name": "ConfigurationAccumulationRegister",
@@ -507048,7 +506910,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14554,
+   "id": 14546,
    "type_name": "PictureLib",
    "name": "КонфигурацияРеквизит",
    "english_name": "ConfigurationAttribute",
@@ -507059,7 +506921,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14555,
+   "id": 14547,
    "type_name": "PictureLib",
    "name": "КонфигурацияБизнесПроцесс",
    "english_name": "ConfigurationBusinessProcess",
@@ -507070,7 +506932,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14556,
+   "id": 14548,
    "type_name": "PictureLib",
    "name": "КонфигурацияРегистрРасчета",
    "english_name": "ConfigurationCalculationRegister",
@@ -507081,7 +506943,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14557,
+   "id": 14549,
    "type_name": "PictureLib",
    "name": "КонфигурацияВидРасчета",
    "english_name": "ConfigurationCalculationType",
@@ -507092,7 +506954,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14558,
+   "id": 14550,
    "type_name": "PictureLib",
    "name": "КонфигурацияСправочник",
    "english_name": "ConfigurationCatalog",
@@ -507103,7 +506965,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14559,
+   "id": 14551,
    "type_name": "PictureLib",
    "name": "КонфигурацияПланСчетов",
    "english_name": "ConfigurationChartOfAccounts",
@@ -507114,7 +506976,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14560,
+   "id": 14552,
    "type_name": "PictureLib",
    "name": "КонфигурацияПланВидовРасчета",
    "english_name": "ConfigurationChartOfCalculationTypes",
@@ -507125,7 +506987,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14561,
+   "id": 14553,
    "type_name": "PictureLib",
    "name": "КонфигурацияПланВидовХарактеристик",
    "english_name": "ConfigurationChartOfCharacteristicTypes",
@@ -507136,7 +506998,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14562,
+   "id": 14554,
    "type_name": "PictureLib",
    "name": "КонфигурацияОбщие",
    "english_name": "ConfigurationCommon",
@@ -507147,7 +507009,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14563,
+   "id": 14555,
    "type_name": "PictureLib",
    "name": "КонфигурацияОбщийРеквизит",
    "english_name": "ConfigurationCommonAttribute",
@@ -507158,7 +507020,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14564,
+   "id": 14556,
    "type_name": "PictureLib",
    "name": "КонфигурацияОбщаяКоманда",
    "english_name": "ConfigurationCommonCommand",
@@ -507169,7 +507031,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14565,
+   "id": 14557,
    "type_name": "PictureLib",
    "name": "КонфигурацияКонстанта",
    "english_name": "ConfigurationConstant",
@@ -507180,7 +507042,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14566,
+   "id": 14558,
    "type_name": "PictureLib",
    "name": "КонфигурацияОбработка",
    "english_name": "ConfigurationDataProcessor",
@@ -507191,7 +507053,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14567,
+   "id": 14559,
    "type_name": "PictureLib",
    "name": "КонфигурацияИзмерение",
    "english_name": "ConfigurationDimension",
@@ -507202,7 +507064,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14568,
+   "id": 14560,
    "type_name": "PictureLib",
    "name": "КонфигурацияДокумент",
    "english_name": "ConfigurationDocument",
@@ -507213,7 +507075,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14569,
+   "id": 14561,
    "type_name": "PictureLib",
    "name": "КонфигурацияЖурналДокументов",
    "english_name": "ConfigurationDocumentJournal",
@@ -507224,7 +507086,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14570,
+   "id": 14562,
    "type_name": "PictureLib",
    "name": "КонфигурацияПеречисление",
    "english_name": "ConfigurationEnum",
@@ -507235,7 +507097,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14571,
+   "id": 14563,
    "type_name": "PictureLib",
    "name": "КонфигурацияПланОбмена",
    "english_name": "ConfigurationExchangePlan",
@@ -507246,7 +507108,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14572,
+   "id": 14564,
    "type_name": "PictureLib",
    "name": "КонфигурацияВнешнийИсточникДанных",
    "english_name": "ConfigurationExternalDataSource",
@@ -507257,7 +507119,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14573,
+   "id": 14565,
    "type_name": "PictureLib",
    "name": "КонфигурацияВнешнийИсточникДанныхКуб",
    "english_name": "ConfigurationExternalDataSourceCube",
@@ -507268,7 +507130,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14574,
+   "id": 14566,
    "type_name": "PictureLib",
    "name": "КонфигурацияВнешнийИсточникДанныхКубТаблицаИзмерения",
    "english_name": "ConfigurationExternalDataSourceCubeDimensionTable",
@@ -507279,7 +507141,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14575,
+   "id": 14567,
    "type_name": "PictureLib",
    "name": "КонфигурацияВнешнийИсточникДанныхФункция",
    "english_name": "ConfigurationExternalDataSourceFunction",
@@ -507290,7 +507152,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14576,
+   "id": 14568,
    "type_name": "PictureLib",
    "name": "КонфигурацияВнешнийИсточникДанныхТаблица",
    "english_name": "ConfigurationExternalDataSourceTable",
@@ -507301,7 +507163,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14577,
+   "id": 14569,
    "type_name": "PictureLib",
    "name": "КонфигурацияКритерийОтбора",
    "english_name": "ConfigurationFilterCriterion",
@@ -507312,7 +507174,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14578,
+   "id": 14570,
    "type_name": "PictureLib",
    "name": "КонфигурацияФорма",
    "english_name": "ConfigurationForm",
@@ -507323,7 +507185,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14579,
+   "id": 14571,
    "type_name": "PictureLib",
    "name": "КонфигурацияHTTPСервис",
    "english_name": "ConfigurationHTTPService",
@@ -507334,7 +507196,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14580,
+   "id": 14572,
    "type_name": "PictureLib",
    "name": "КонфигурацияURLHTTPСервиса",
    "english_name": "ConfigurationHTTPServiceURL",
@@ -507345,7 +507207,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14581,
+   "id": 14573,
    "type_name": "PictureLib",
    "name": "КонфигурацияШаблонURLHTTPСервиса",
    "english_name": "ConfigurationHTTPServiceURLTemplate",
@@ -507356,7 +507218,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14582,
+   "id": 14574,
    "type_name": "PictureLib",
    "name": "КонфигурацияРегистрСведений",
    "english_name": "ConfigurationInformationRegister",
@@ -507367,7 +507229,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14583,
+   "id": 14575,
    "type_name": "PictureLib",
    "name": "КонфигурацияСервисИнтеграции",
    "english_name": "ConfigurationIntegrationService",
@@ -507378,7 +507240,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14584,
+   "id": 14576,
    "type_name": "PictureLib",
    "name": "КонфигурацияКаналСервисаИнтеграции",
    "english_name": "ConfigurationIntegrationServiceChannel",
@@ -507389,7 +507251,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14585,
+   "id": 14577,
    "type_name": "PictureLib",
    "name": "КонфигурацияОчередь",
    "english_name": "ConfigurationQueue",
@@ -507400,7 +507262,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14586,
+   "id": 14578,
    "type_name": "PictureLib",
    "name": "КонфигурацияОтчет",
    "english_name": "ConfigurationReport",
@@ -507411,7 +507273,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14587,
+   "id": 14579,
    "type_name": "PictureLib",
    "name": "КонфигурацияРесурс",
    "english_name": "ConfigurationResource",
@@ -507422,7 +507284,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14588,
+   "id": 14580,
    "type_name": "PictureLib",
    "name": "КонфигурацияРегламентноеЗадание",
    "english_name": "ConfigurationScheduledJob",
@@ -507433,7 +507295,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14589,
+   "id": 14581,
    "type_name": "PictureLib",
    "name": "КонфигурацияПоследовательность",
    "english_name": "ConfigurationSequence",
@@ -507444,7 +507306,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14590,
+   "id": 14582,
    "type_name": "PictureLib",
    "name": "КонфигурацияПараметрСеанса",
    "english_name": "ConfigurationSessionParameter",
@@ -507455,7 +507317,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14591,
+   "id": 14583,
    "type_name": "PictureLib",
    "name": "КонфигурацияХранилищеНастроек",
    "english_name": "ConfigurationSettingsStorage",
@@ -507466,7 +507328,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14592,
+   "id": 14584,
    "type_name": "PictureLib",
    "name": "КонфигурацияСтандартныйРеквизит",
    "english_name": "ConfigurationStandardAttribute",
@@ -507477,7 +507339,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14593,
+   "id": 14585,
    "type_name": "PictureLib",
    "name": "КонфигурацияСтандартнаяТабличнаяЧасть",
    "english_name": "ConfigurationStandardTabularSection",
@@ -507488,7 +507350,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14594,
+   "id": 14586,
    "type_name": "PictureLib",
    "name": "КонфигурацияПодсистема",
    "english_name": "ConfigurationSubsystem",
@@ -507499,7 +507361,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14595,
+   "id": 14587,
    "type_name": "PictureLib",
    "name": "КонфигурацияЗадача",
    "english_name": "ConfigurationTask",
@@ -507510,7 +507372,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14596,
+   "id": 14588,
    "type_name": "PictureLib",
    "name": "КонфигурацияWebСервис",
    "english_name": "ConfigurationWebService",
@@ -507521,7 +507383,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14597,
+   "id": 14589,
    "type_name": "PictureLib",
    "name": "КонфигурацияОперацияВебСервиса",
    "english_name": "ConfigurationWebServiceOperation",
@@ -507532,7 +507394,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14598,
+   "id": 14590,
    "type_name": "PictureLib",
    "name": "ФайлАрхив",
    "english_name": "FileArchive",
@@ -507540,7 +507402,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14599,
+   "id": 14591,
    "type_name": "PictureLib",
    "name": "ФайлВнешняяОбработка",
    "english_name": "FileExternalDataProcessor",
@@ -507548,7 +507410,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14600,
+   "id": 14592,
    "type_name": "PictureLib",
    "name": "ФайлВнешнийОтчет",
    "english_name": "FileExternalReport",
@@ -507556,7 +507418,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14601,
+   "id": 14593,
    "type_name": "PictureLib",
    "name": "ФайлГеографическаяСхема",
    "english_name": "FileGeographicalSchema",
@@ -507564,7 +507426,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14602,
+   "id": 14594,
    "type_name": "PictureLib",
    "name": "ФайлГрафическаяСхема",
    "english_name": "FileGraphicalSchema",
@@ -507572,7 +507434,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14603,
+   "id": 14595,
    "type_name": "PictureLib",
    "name": "ФайлКартинка",
    "english_name": "FileImage",
@@ -507580,7 +507442,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14604,
+   "id": 14596,
    "type_name": "PictureLib",
    "name": "ФайлMSExcel",
    "english_name": "FileMSExcel",
@@ -507588,7 +507450,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14605,
+   "id": 14597,
    "type_name": "PictureLib",
    "name": "ФайлMSPowerPoint",
    "english_name": "FileMSPowerPoint",
@@ -507596,7 +507458,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14606,
+   "id": 14598,
    "type_name": "PictureLib",
    "name": "ФайлMSWord",
    "english_name": "FileMSWord",
@@ -507604,7 +507466,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14607,
+   "id": 14599,
    "type_name": "PictureLib",
    "name": "ФайлOpenDocumentChart",
    "english_name": "FileOpenDocumentChart",
@@ -507612,7 +507474,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14608,
+   "id": 14600,
    "type_name": "PictureLib",
    "name": "ФайлOpenDocumentFormula",
    "english_name": "FileOpenDocumentFormula",
@@ -507620,7 +507482,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14609,
+   "id": 14601,
    "type_name": "PictureLib",
    "name": "ФайлOpenDocumentGraphic",
    "english_name": "FileOpenDocumentGraphic",
@@ -507628,7 +507490,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14610,
+   "id": 14602,
    "type_name": "PictureLib",
    "name": "ФайлOpenDocumentSpreadsheet",
    "english_name": "FileOpenDocumentSpreadsheet",
@@ -507636,7 +507498,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14611,
+   "id": 14603,
    "type_name": "PictureLib",
    "name": "ФайлOpenDocumentText",
    "english_name": "FileOpenDocumentText",
@@ -507644,7 +507506,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14612,
+   "id": 14604,
    "type_name": "PictureLib",
    "name": "ФайлPDF",
    "english_name": "FilePDF",
@@ -507652,7 +507514,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14613,
+   "id": 14605,
    "type_name": "PictureLib",
    "name": "ФайлТабличныйДокумент",
    "english_name": "FileSpreadsheetDocument",
@@ -507660,7 +507522,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14614,
+   "id": 14606,
    "type_name": "PictureLib",
    "name": "ФайлТекст",
    "english_name": "FileText",
@@ -507668,7 +507530,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14615,
+   "id": 14607,
    "type_name": "PictureLib",
    "name": "НачатьВидеоконференциюСЗаписью",
    "english_name": "StartVideoconferenceWithRecording",
@@ -507679,7 +507541,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14616,
+   "id": 14608,
    "type_name": "PictureLib",
    "name": "СнятьФлажкиФлажок",
    "english_name": "UncheckAllCheckBox",
@@ -507687,7 +507549,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14617,
+   "id": 14609,
    "type_name": "PictureLib",
    "name": "СнятьФлажкиВыключатель",
    "english_name": "UncheckAllSwitch",
@@ -507695,7 +507557,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14618,
+   "id": 14610,
    "type_name": "PictureLib",
    "name": "ВидеоЗаписьВидеоконференции",
    "english_name": "VideoconferenceVideoRecording",
@@ -507706,7 +507568,7 @@
    "min_version": "8.5.4"
   },
   {
-   "id": 14619,
+   "id": 14611,
    "type_name": "DataCompositionAppearanceTemplateLib",
    "name": "Нейтральный",
    "english_name": "Neutral",
@@ -507725,7 +507587,7 @@
    }
   },
   {
-   "id": 14620,
+   "id": 14612,
    "type_name": "EventLogUnloadInformation",
    "name": "ДатаАктуальностиДанных",
    "english_name": "DataRelevanceDate",
@@ -507738,13 +507600,13 @@
     "thick_client": true,
     "thin_client": false,
     "web_client": false,
-    "server": true,
+    "server": false,
     "mobile_client": false,
     "external_connection": false
    }
   },
   {
-   "id": 14621,
+   "id": 14613,
    "type_name": "EventLogUnloadInformation",
    "name": "ДанныеАктуальны",
    "english_name": "IsDataRelevant",
@@ -507763,7 +507625,7 @@
    }
   },
   {
-   "id": 14622,
+   "id": 14614,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "СтроитьЦепочкуСертификатов",
    "english_name": "BuildCertificateChain",
@@ -507782,7 +507644,7 @@
    }
   },
   {
-   "id": 14623,
+   "id": 14615,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ПроверятьСтатусСертификата",
    "english_name": "CheckCertificateStatus",
@@ -507801,7 +507663,7 @@
    }
   },
   {
-   "id": 14624,
+   "id": 14616,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ПроверятьСтатусСертификатаПоOCSP",
    "english_name": "CheckCertificateStatusViaOCSP",
@@ -507820,7 +507682,7 @@
    }
   },
   {
-   "id": 14625,
+   "id": 14617,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ПроверятьСрокДействияСертификата",
    "english_name": "CheckCertificateValidityPeriod",
@@ -507839,7 +507701,7 @@
    }
   },
   {
-   "id": 14626,
+   "id": 14618,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ПроверятьДоверенностьКорневогоСертификата",
    "english_name": "CheckRootCertificateTrust",
@@ -507858,7 +507720,7 @@
    }
   },
   {
-   "id": 14627,
+   "id": 14619,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ЗагружатьСписокОтозванныхСертификатов",
    "english_name": "DownloadCertificateRevocationList",
@@ -507877,7 +507739,7 @@
    }
   },
   {
-   "id": 14628,
+   "id": 14620,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ЗагружатьСертификатИздателя",
    "english_name": "DownloadIssuerCertificate",
@@ -507896,7 +507758,7 @@
    }
   },
   {
-   "id": 14629,
+   "id": 14621,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ИскатьСписокОтозванныхСертификатовВХранилище",
    "english_name": "FindCertificateRevocationListInStore",
@@ -507915,7 +507777,7 @@
    }
   },
   {
-   "id": 14630,
+   "id": 14622,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ИскатьСертификатИздателяВХранилище",
    "english_name": "FindIssuerCertificateInStore",
@@ -507934,7 +507796,7 @@
    }
   },
   {
-   "id": 14631,
+   "id": 14623,
    "type_name": "CryptoCertificateVerificationParameters",
    "name": "ПроверятьПодписьСертификата",
    "english_name": "VerifyCertificateSignature",
@@ -507953,7 +507815,7 @@
    }
   },
   {
-   "id": 14632,
+   "id": 14624,
    "type_name": "CryptoErrorType",
    "name": "НеУдалосьСформироватьЦепочкуСертификатов",
    "english_name": "CannotBuildCertificateChain",
@@ -507969,7 +507831,7 @@
    }
   },
   {
-   "id": 14633,
+   "id": 14625,
    "type_name": "CryptoErrorType",
    "name": "СрокДействияСертификатаИстек",
    "english_name": "CertificateExpired",
@@ -507985,7 +507847,7 @@
    }
   },
   {
-   "id": 14634,
+   "id": 14626,
    "type_name": "CryptoErrorType",
    "name": "СписокОтозванныхСертификатовНеНайден",
    "english_name": "CertificateRevocationListNotFound",
@@ -508001,7 +507863,7 @@
    }
   },
   {
-   "id": 14635,
+   "id": 14627,
    "type_name": "CryptoErrorType",
    "name": "СертификатОтозван",
    "english_name": "CertificateRevoked",
@@ -508017,7 +507879,7 @@
    }
   },
   {
-   "id": 14636,
+   "id": 14628,
    "type_name": "CryptoErrorType",
    "name": "СтатусСертификатаНеПроверен",
    "english_name": "CertificateStatusNotChecked",
@@ -508033,7 +507895,7 @@
    }
   },
   {
-   "id": 14637,
+   "id": 14629,
    "type_name": "CryptoErrorType",
    "name": "НеверныйФормат",
    "english_name": "InvalidFormat",
@@ -508049,7 +507911,7 @@
    }
   },
   {
-   "id": 14638,
+   "id": 14630,
    "type_name": "CryptoErrorType",
    "name": "НеверноеХешЗначение",
    "english_name": "InvalidHashValue",
@@ -508065,7 +507927,7 @@
    }
   },
   {
-   "id": 14639,
+   "id": 14631,
    "type_name": "CryptoErrorType",
    "name": "НевернаяПодпись",
    "english_name": "InvalidSignature",
@@ -508081,7 +507943,7 @@
    }
   },
   {
-   "id": 14640,
+   "id": 14632,
    "type_name": "CryptoErrorType",
    "name": "НеизвестнаяОшибка",
    "english_name": "UnknownError",
@@ -508097,7 +507959,7 @@
    }
   },
   {
-   "id": 14641,
+   "id": 14633,
    "type_name": "CryptoErrorType",
    "name": "НеизвестныйАлгоритмХеширования",
    "english_name": "UnknownHashAlgorithm",
@@ -508113,7 +507975,7 @@
    }
   },
   {
-   "id": 14642,
+   "id": 14634,
    "type_name": "CryptoErrorType",
    "name": "НеизвестныйАлгоритмПодписи",
    "english_name": "UnknownSignatureAlgorithm",
@@ -508129,7 +507991,7 @@
    }
   },
   {
-   "id": 14643,
+   "id": 14635,
    "type_name": "CryptoErrorType",
    "name": "НеДоверенныйКорневойСертификат",
    "english_name": "UntrustedRootCertificate",
@@ -508145,7 +508007,7 @@
    }
   },
   {
-   "id": 14644,
+   "id": 14636,
    "type_name": "CryptoManager",
    "name": "Прокси",
    "english_name": "Proxy",
@@ -508164,7 +508026,7 @@
    }
   },
   {
-   "id": 14645,
+   "id": 14637,
    "type_name": "CryptoOperationResult",
    "name": "ДополнительнаяИнформация",
    "english_name": "AdditionalInformation",
@@ -508183,7 +508045,7 @@
    }
   },
   {
-   "id": 14646,
+   "id": 14638,
    "type_name": "CryptoOperationResult",
    "name": "ДополнительныеОперации",
    "english_name": "AdditionalOperations",
@@ -508202,7 +508064,7 @@
    }
   },
   {
-   "id": 14647,
+   "id": 14639,
    "type_name": "CryptoOperationResult",
    "name": "СертификатКриптографии",
    "english_name": "CryptoCertificate",
@@ -508221,7 +508083,7 @@
    }
   },
   {
-   "id": 14648,
+   "id": 14640,
    "type_name": "CryptoOperationResult",
    "name": "ТипОшибки",
    "english_name": "ErrorType",
@@ -508241,7 +508103,7 @@
    }
   },
   {
-   "id": 14649,
+   "id": 14641,
    "type_name": "CryptoOperationResult",
    "name": "УниверсальнаяДатаВыполнения",
    "english_name": "ExecutionUniversalDate",
@@ -508260,7 +508122,7 @@
    }
   },
   {
-   "id": 14650,
+   "id": 14642,
    "type_name": "CryptoOperationResult",
    "name": "ТипОперации",
    "english_name": "OperationType",
@@ -508279,7 +508141,7 @@
    }
   },
   {
-   "id": 14651,
+   "id": 14643,
    "type_name": "CryptoOperationResult",
    "name": "ИсходныйКодОшибки",
    "english_name": "OriginalErrorCode",
@@ -508298,7 +508160,7 @@
    }
   },
   {
-   "id": 14652,
+   "id": 14644,
    "type_name": "CryptoOperationType",
    "name": "ПроверкаСертификата",
    "english_name": "CertificateVerification",
@@ -508314,7 +508176,7 @@
    }
   },
   {
-   "id": 14653,
+   "id": 14645,
    "type_name": "CryptoOperationType",
    "name": "ПроверкаПодписи",
    "english_name": "SignatureVerification",
@@ -508330,7 +508192,7 @@
    }
   },
   {
-   "id": 14654,
+   "id": 14646,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПараметрыПроверкиСертификатаКриптографииСервераАрхивнойМеткиВремени",
    "english_name": "ArchiveTimestampServerCryptoCertificateVerificationParameters",
@@ -508349,7 +508211,7 @@
    }
   },
   {
-   "id": 14655,
+   "id": 14647,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПроверятьАрхивнуюМеткуВремени",
    "english_name": "CheckArchiveTimestamp",
@@ -508368,7 +508230,7 @@
    }
   },
   {
-   "id": 14656,
+   "id": 14648,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПроверятьПоследнююАрхивнуюМеткуВремени",
    "english_name": "CheckLatestArchiveTimestamp",
@@ -508387,7 +508249,7 @@
    }
   },
   {
-   "id": 14657,
+   "id": 14649,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПроверятьМеткуВремени",
    "english_name": "CheckTimestamp",
@@ -508406,7 +508268,7 @@
    }
   },
   {
-   "id": 14658,
+   "id": 14650,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПараметрыПроверкиСертификатаКриптографииСервераПоследнейАрхивнойМеткиВремени",
    "english_name": "LastArchiveTimestampServerCryptoCertificateVerificationParameters",
@@ -508425,7 +508287,7 @@
    }
   },
   {
-   "id": 14659,
+   "id": 14651,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПараметрыПроверкиСертификатаКриптографииСервераOCSP",
    "english_name": "OCSPServerCryptoCertificateVerificationParameters",
@@ -508444,7 +508306,7 @@
    }
   },
   {
-   "id": 14660,
+   "id": 14652,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПараметрыПроверкиСертификатаКриптографииАвтораПодписи",
    "english_name": "SignerCryptoCertificateVerificationParameters",
@@ -508463,7 +508325,7 @@
    }
   },
   {
-   "id": 14661,
+   "id": 14653,
    "type_name": "CryptoSignatureVerificationParameters",
    "name": "ПараметрыПроверкиСертификатаКриптографииСервераМеткиВремени",
    "english_name": "TimestampServerCryptoCertificateVerificationParameters",
@@ -508482,7 +508344,7 @@
    }
   },
   {
-   "id": 14662,
+   "id": 14654,
    "type_name": "CollaborationSystemConversation",
    "name": "Модераторы",
    "english_name": "Moderators",
@@ -508501,7 +508363,7 @@
    }
   },
   {
-   "id": 14663,
+   "id": 14655,
    "type_name": "CollaborationSystemConversation",
    "name": "РазрешенияУчастниковБезПравМодерирования",
    "english_name": "ParticipantsWithoutModerationRightsPermissions",
@@ -508520,7 +508382,7 @@
    }
   },
   {
-   "id": 14664,
+   "id": 14656,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "ИзменятьСоставУчастников",
    "english_name": "ChangeParticipants",
@@ -508539,7 +508401,7 @@
    }
   },
   {
-   "id": 14665,
+   "id": 14657,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "ИзменятьЗаголовок",
    "english_name": "ChangeTitle",
@@ -508558,7 +508420,7 @@
    }
   },
   {
-   "id": 14666,
+   "id": 14658,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "СоздаватьСообщения",
    "english_name": "CreateMessages",
@@ -508577,7 +508439,7 @@
    }
   },
   {
-   "id": 14667,
+   "id": 14659,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "ЗаписыватьВидеоконференции",
    "english_name": "RecordVideoconferences",
@@ -508596,7 +508458,7 @@
    }
   },
   {
-   "id": 14668,
+   "id": 14660,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "ПоказыватьЭкран",
    "english_name": "ShareScreen",
@@ -508615,7 +508477,7 @@
    }
   },
   {
-   "id": 14669,
+   "id": 14661,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "ВключатьКамеру",
    "english_name": "TurnOnCamera",
@@ -508634,7 +508496,7 @@
    }
   },
   {
-   "id": 14670,
+   "id": 14662,
    "type_name": "CollaborationSystemConversationPermissions",
    "name": "ВключатьМикрофон",
    "english_name": "TurnOnMicrophone",
@@ -508653,7 +508515,7 @@
    }
   },
   {
-   "id": 14671,
+   "id": 14663,
    "type_name": "CollaborationSystemVideoconferenceFilter",
    "name": "После",
    "english_name": "After",
@@ -508672,7 +508534,7 @@
    }
   },
   {
-   "id": 14672,
+   "id": 14664,
    "type_name": "CollaborationSystemVideoconferenceFilter",
    "name": "Обсуждение",
    "english_name": "Conversation",
@@ -508691,7 +508553,7 @@
    }
   },
   {
-   "id": 14673,
+   "id": 14665,
    "type_name": "CollaborationSystemVideoconferenceFilter",
    "name": "Количество",
    "english_name": "Count",
@@ -508710,7 +508572,7 @@
    }
   },
   {
-   "id": 14674,
+   "id": 14666,
    "type_name": "CollaborationSystemVideoconferenceFilter",
    "name": "НаправлениеСортировки",
    "english_name": "SortDirection",
@@ -508729,7 +508591,7 @@
    }
   },
   {
-   "id": 14675,
+   "id": 14667,
    "type_name": "CollaborationSystemVideoconferenceFilter",
    "name": "Пользователь",
    "english_name": "User",
@@ -508748,7 +508610,7 @@
    }
   },
   {
-   "id": 14676,
+   "id": 14668,
    "type_name": "CollaborationSystemVideoconferenceStartParameters",
    "name": "ВключитьЗапись",
    "english_name": "StartRecording",
@@ -508767,7 +508629,7 @@
    }
   },
   {
-   "id": 14677,
+   "id": 14669,
    "type_name": "GoskeyDocumentUploadResultForSigning",
    "name": "ВнешнийИдентификаторСценария",
    "english_name": "ExternalScenarioID",
@@ -508786,7 +508648,7 @@
    }
   },
   {
-   "id": 14678,
+   "id": 14670,
    "type_name": "GoskeyDocumentUploadResultForSigning",
    "name": "ВремяДействия",
    "english_name": "TimeLimit",
@@ -508805,7 +508667,7 @@
    }
   },
   {
-   "id": 14679,
+   "id": 14671,
    "type_name": "GoskeySignedDocument",
    "name": "Данные",
    "english_name": "Data",
@@ -508824,7 +508686,7 @@
    }
   },
   {
-   "id": 14680,
+   "id": 14672,
    "type_name": "GoskeySignedDocument",
    "name": "Описание",
    "english_name": "Description",
@@ -508843,7 +508705,7 @@
    }
   },
   {
-   "id": 14681,
+   "id": 14673,
    "type_name": "GoskeySignedDocument",
    "name": "Имя",
    "english_name": "Name",
@@ -508862,7 +508724,7 @@
    }
   },
   {
-   "id": 14682,
+   "id": 14674,
    "type_name": "GoskeySignedDocument",
    "name": "Подпись",
    "english_name": "Signature",
@@ -508881,7 +508743,7 @@
    }
   },
   {
-   "id": 14683,
+   "id": 14675,
    "type_name": "GoskeySignedDocumentReceiptRetrievalResult",
    "name": "Документы",
    "english_name": "Documents",
@@ -508900,7 +508762,7 @@
    }
   },
   {
-   "id": 14684,
+   "id": 14676,
    "type_name": "GoskeySignedDocumentReceiptRetrievalResult",
    "name": "Статус",
    "english_name": "Status",
@@ -508919,7 +508781,7 @@
    }
   },
   {
-   "id": 14685,
+   "id": 14677,
    "type_name": "GoskeySigningDocument",
    "name": "Данные",
    "english_name": "Data",
@@ -508938,7 +508800,7 @@
    }
   },
   {
-   "id": 14686,
+   "id": 14678,
    "type_name": "GoskeySigningDocument",
    "name": "Описание",
    "english_name": "Description",
@@ -508957,7 +508819,7 @@
    }
   },
   {
-   "id": 14687,
+   "id": 14679,
    "type_name": "GoskeySigningDocument",
    "name": "Имя",
    "english_name": "Name",
@@ -508976,7 +508838,7 @@
    }
   },
   {
-   "id": 14688,
+   "id": 14680,
    "type_name": "SystemOfLinearEquationsCalculation",
    "name": "ИспользоватьСменуМетодаРешения",
    "english_name": "UseSolutionMethodChange",
@@ -508995,7 +508857,7 @@
    }
   },
   {
-   "id": 14689,
+   "id": 14681,
    "type_name": "DatabaseCopiesQueriesAnalysisParameters",
    "name": "ИспользованиеКопий",
    "english_name": "CopiesUse",
@@ -509015,7 +508877,7 @@
    }
   },
   {
-   "id": 14690,
+   "id": 14682,
    "type_name": "DatabaseCopiesQueriesAnalysisParameters",
    "name": "МинимальноеВремяВыполнения",
    "english_name": "MinExecutionTime",
@@ -509034,7 +508896,7 @@
    }
   },
   {
-   "id": 14691,
+   "id": 14683,
    "type_name": "DatabaseCopiesQueriesAnalysisParameters",
    "name": "ТипыИсточников",
    "english_name": "SourceTypes",
@@ -509054,7 +508916,7 @@
    }
   },
   {
-   "id": 14692,
+   "id": 14684,
    "type_name": "DatabaseCopiesQueriesAnalysisParameters",
    "name": "Пользователи",
    "english_name": "Users",
@@ -509074,7 +508936,7 @@
    }
   },
   {
-   "id": 14693,
+   "id": 14685,
    "type_name": "DatabaseCopiesQueriesAnalysisState",
    "name": "ВремяАвтоматическогоВыключения",
    "english_name": "AutoTurnOffTime",
@@ -509094,7 +508956,7 @@
    }
   },
   {
-   "id": 14694,
+   "id": 14686,
    "type_name": "DatabaseCopiesQueriesAnalysisState",
    "name": "Параметры",
    "english_name": "Parameters",
@@ -509113,7 +508975,7 @@
    }
   },
   {
-   "id": 14695,
+   "id": 14687,
    "type_name": "DatabaseCopiesQueriesAnalysisState",
    "name": "ВремяВключения",
    "english_name": "TurnOnTime",
@@ -509132,7 +508994,7 @@
    }
   },
   {
-   "id": 14696,
+   "id": 14688,
    "type_name": "DatabaseCopiesQueriesAnalysisState",
    "name": "Включен",
    "english_name": "TurnedOn",
@@ -509151,7 +509013,7 @@
    }
   },
   {
-   "id": 14697,
+   "id": 14689,
    "type_name": "DatabaseCopiesQueriesAnalysisStatistics",
    "name": "КоличествоЗапросов",
    "english_name": "QueriesCount",
@@ -509170,7 +509032,7 @@
    }
   },
   {
-   "id": 14698,
+   "id": 14690,
    "type_name": "DatabaseCopiesQueriesAnalysisStatistics",
    "name": "Пользователи",
    "english_name": "Users",
@@ -509189,7 +509051,7 @@
    }
   },
   {
-   "id": 14699,
+   "id": 14691,
    "type_name": "ConfigurationMetadataObject",
    "name": "ДействиеПриОтсутствииОбъектовРасширяемойКонфигурации",
    "english_name": "ActionOnExtendedConfigurationObjectsMissing",
@@ -509208,7 +509070,7 @@
    }
   },
   {
-   "id": 14700,
+   "id": 14692,
    "type_name": "ConfigurationMetadataObject",
    "name": "ОсновноеДействиеПроверкиСвойстваРасширением",
    "english_name": "DefaultExtensionPropertyCheckAction",
@@ -509227,7 +509089,7 @@
    }
   },
   {
-   "id": 14701,
+   "id": 14693,
    "type_name": "ConfigurationMetadataObject",
    "name": "РежимИспользованияДинамическойРеструктуризацииДанных",
    "english_name": "DynamicDataRestructuringUseMode",
@@ -509246,7 +509108,7 @@
    }
   },
   {
-   "id": 14702,
+   "id": 14694,
    "type_name": "ConfigurationMetadataObject",
    "name": "Очереди",
    "english_name": "Queues",
@@ -509265,7 +509127,7 @@
    }
   },
   {
-   "id": 14703,
+   "id": 14695,
    "type_name": "ConfigurationMetadataObject",
    "name": "РежимСокращенияТипаРасширениемКонфигурации",
    "english_name": "TypeReductionByConfigurationExtensionMode",
@@ -509284,7 +509146,7 @@
    }
   },
   {
-   "id": 14704,
+   "id": 14696,
    "type_name": "MetadataObject: WebService",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509303,7 +509165,7 @@
    }
   },
   {
-   "id": 14705,
+   "id": 14697,
    "type_name": "MetadataObject: WSReference",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509322,7 +509184,7 @@
    }
   },
   {
-   "id": 14706,
+   "id": 14698,
    "type_name": "MetadataObject: BusinessProcess",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509341,7 +509203,7 @@
    }
   },
   {
-   "id": 14707,
+   "id": 14699,
    "type_name": "MetadataObject: Document",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509360,7 +509222,7 @@
    }
   },
   {
-   "id": 14708,
+   "id": 14700,
    "type_name": "MetadataObject: DocumentJournal",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509379,7 +509241,7 @@
    }
   },
   {
-   "id": 14709,
+   "id": 14701,
    "type_name": "MetadataObject: Task",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509398,7 +509260,7 @@
    }
   },
   {
-   "id": 14710,
+   "id": 14702,
    "type_name": "MetadataObject: Interface",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509417,7 +509279,7 @@
    }
   },
   {
-   "id": 14711,
+   "id": 14703,
    "type_name": "MetadataObject: Constant",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509436,7 +509298,7 @@
    }
   },
   {
-   "id": 14712,
+   "id": 14704,
    "type_name": "MetadataObject: FilterCriterion",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509455,7 +509317,7 @@
    }
   },
   {
-   "id": 14713,
+   "id": 14705,
    "type_name": "MetadataObject: DocumentNumerator",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509474,7 +509336,7 @@
    }
   },
   {
-   "id": 14714,
+   "id": 14706,
    "type_name": "MetadataObject: DataProcessor",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509493,7 +509355,7 @@
    }
   },
   {
-   "id": 14715,
+   "id": 14707,
    "type_name": "MetadataObject: CommonPicture",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509512,7 +509374,7 @@
    }
   },
   {
-   "id": 14716,
+   "id": 14708,
    "type_name": "MetadataObject: Template",
    "name": "ДействиеПриОшибкеИзмененияРасширениемКонфигурации",
    "english_name": "ActionOnConfigurationExtensionChangeError",
@@ -509531,7 +509393,7 @@
    }
   },
   {
-   "id": 14717,
+   "id": 14709,
    "type_name": "MetadataObject: Template",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509550,7 +509412,7 @@
    }
   },
   {
-   "id": 14718,
+   "id": 14710,
    "type_name": "MetadataObject: CommonModule",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509569,7 +509431,7 @@
    }
   },
   {
-   "id": 14719,
+   "id": 14711,
    "type_name": "MetadataObject: Form",
    "name": "ДействиеПриОшибкеИзмененияРасширениемКонфигурации",
    "english_name": "ActionOnConfigurationExtensionChangeError",
@@ -509588,7 +509450,7 @@
    }
   },
   {
-   "id": 14720,
+   "id": 14712,
    "type_name": "MetadataObject: Form",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509607,7 +509469,7 @@
    }
   },
   {
-   "id": 14721,
+   "id": 14713,
    "type_name": "MetadataObject: Style",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509626,7 +509488,7 @@
    }
   },
   {
-   "id": 14722,
+   "id": 14714,
    "type_name": "MetadataObject: Language",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509645,7 +509507,7 @@
    }
   },
   {
-   "id": 14723,
+   "id": 14715,
    "type_name": "MetadataObject: Report",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509664,7 +509526,7 @@
    }
   },
   {
-   "id": 14724,
+   "id": 14716,
    "type_name": "MetadataObject: Report",
    "name": "ОсновнаяСхемаСистемыАналитики",
    "english_name": "MainAnalyticsSystemSchema",
@@ -509683,7 +509545,7 @@
    }
   },
   {
-   "id": 14725,
+   "id": 14717,
    "type_name": "MetadataObject: XDTOPackage",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509702,7 +509564,7 @@
    }
   },
   {
-   "id": 14726,
+   "id": 14718,
    "type_name": "MetadataObject: SessionParameter",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509721,7 +509583,7 @@
    }
   },
   {
-   "id": 14727,
+   "id": 14719,
    "type_name": "MetadataObject: Enum",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509740,7 +509602,7 @@
    }
   },
   {
-   "id": 14728,
+   "id": 14720,
    "type_name": "MetadataObject: ChartOfCalculationTypes",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509759,7 +509621,7 @@
    }
   },
   {
-   "id": 14729,
+   "id": 14721,
    "type_name": "MetadataObject: ChartOfCharacteristicTypes",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509778,7 +509640,7 @@
    }
   },
   {
-   "id": 14730,
+   "id": 14722,
    "type_name": "MetadataObject: ExchangePlan",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509797,7 +509659,7 @@
    }
   },
   {
-   "id": 14731,
+   "id": 14723,
    "type_name": "MetadataObject: ChartOfAccounts",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509816,7 +509678,7 @@
    }
   },
   {
-   "id": 14732,
+   "id": 14724,
    "type_name": "MetadataObject: EventSubscription",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509835,7 +509697,7 @@
    }
   },
   {
-   "id": 14733,
+   "id": 14725,
    "type_name": "MetadataObject: Subsystem",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509854,7 +509716,7 @@
    }
   },
   {
-   "id": 14734,
+   "id": 14726,
    "type_name": "MetadataObject: Sequence",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509873,7 +509735,7 @@
    }
   },
   {
-   "id": 14735,
+   "id": 14727,
    "type_name": "MetadataObject: AccountingRegister",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509892,7 +509754,7 @@
    }
   },
   {
-   "id": 14736,
+   "id": 14728,
    "type_name": "MetadataObject: AccumulationRegister",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509911,7 +509773,7 @@
    }
   },
   {
-   "id": 14737,
+   "id": 14729,
    "type_name": "MetadataObject: CalculationRegister",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509930,7 +509792,7 @@
    }
   },
   {
-   "id": 14738,
+   "id": 14730,
    "type_name": "MetadataObject: InformationRegister",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509949,7 +509811,7 @@
    }
   },
   {
-   "id": 14739,
+   "id": 14731,
    "type_name": "MetadataObject: ScheduledJob",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509968,7 +509830,7 @@
    }
   },
   {
-   "id": 14740,
+   "id": 14732,
    "type_name": "MetadataObject: Role",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -509987,7 +509849,7 @@
    }
   },
   {
-   "id": 14741,
+   "id": 14733,
    "type_name": "MetadataObject: Catalog",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510006,7 +509868,7 @@
    }
   },
   {
-   "id": 14742,
+   "id": 14734,
    "type_name": "MetadataObject: StyleItem",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510025,7 +509887,7 @@
    }
   },
   {
-   "id": 14743,
+   "id": 14735,
    "type_name": "MetadataObject: Graph",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510044,7 +509906,7 @@
    }
   },
   {
-   "id": 14744,
+   "id": 14736,
    "type_name": "MetadataObject: Dimension",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510063,7 +509925,7 @@
    }
   },
   {
-   "id": 14745,
+   "id": 14737,
    "type_name": "MetadataObject: EnumValue",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510082,7 +509944,7 @@
    }
   },
   {
-   "id": 14746,
+   "id": 14738,
    "type_name": "MetadataObject: WebServiceOperation",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510101,7 +509963,7 @@
    }
   },
   {
-   "id": 14747,
+   "id": 14739,
    "type_name": "MetadataObject: Recalculation",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510120,7 +509982,7 @@
    }
   },
   {
-   "id": 14748,
+   "id": 14740,
    "type_name": "MetadataObject: WebServiceParameter",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510139,7 +510001,7 @@
    }
   },
   {
-   "id": 14749,
+   "id": 14741,
    "type_name": "MetadataObject: AccountingFlag",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510158,7 +510020,7 @@
    }
   },
   {
-   "id": 14750,
+   "id": 14742,
    "type_name": "MetadataObject: ExtDimensionAccountingFlag",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510177,7 +510039,7 @@
    }
   },
   {
-   "id": 14751,
+   "id": 14743,
    "type_name": "MetadataObject: Attribute",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510196,7 +510058,7 @@
    }
   },
   {
-   "id": 14752,
+   "id": 14744,
    "type_name": "MetadataObject: TabularSection",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510215,7 +510077,7 @@
    }
   },
   {
-   "id": 14753,
+   "id": 14745,
    "type_name": "MetadataObject: Resource",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510234,7 +510096,7 @@
    }
   },
   {
-   "id": 14754,
+   "id": 14746,
    "type_name": "MetadataObject: AddressingAttribute",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510253,7 +510115,7 @@
    }
   },
   {
-   "id": 14755,
+   "id": 14747,
    "type_name": "MetadataObject: FunctionalOption",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510272,7 +510134,7 @@
    }
   },
   {
-   "id": 14756,
+   "id": 14748,
    "type_name": "MetadataObject: FunctionalOptionsParameter",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510291,7 +510153,7 @@
    }
   },
   {
-   "id": 14757,
+   "id": 14749,
    "type_name": "MetadataObject: Command",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510310,7 +510172,7 @@
    }
   },
   {
-   "id": 14758,
+   "id": 14750,
    "type_name": "MetadataObject: CommandGroup",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510329,7 +510191,7 @@
    }
   },
   {
-   "id": 14759,
+   "id": 14751,
    "type_name": "MetadataObject: SettingsStorage",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510348,7 +510210,7 @@
    }
   },
   {
-   "id": 14760,
+   "id": 14752,
    "type_name": "MetadataObject: CommonCommand",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510367,7 +510229,7 @@
    }
   },
   {
-   "id": 14761,
+   "id": 14753,
    "type_name": "MetadataObject: CommonAttribute",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510386,7 +510248,7 @@
    }
   },
   {
-   "id": 14762,
+   "id": 14754,
    "type_name": "MetadataObject: ExternalDataSource",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510405,7 +510267,7 @@
    }
   },
   {
-   "id": 14763,
+   "id": 14755,
    "type_name": "MetadataObject: Field",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510424,7 +510286,7 @@
    }
   },
   {
-   "id": 14764,
+   "id": 14756,
    "type_name": "MetadataObject: Table",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510443,7 +510305,7 @@
    }
   },
   {
-   "id": 14765,
+   "id": 14757,
    "type_name": "MetadataObject: Cube",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510462,7 +510324,7 @@
    }
   },
   {
-   "id": 14766,
+   "id": 14758,
    "type_name": "MetadataObject: DimensionTable",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510481,7 +510343,7 @@
    }
   },
   {
-   "id": 14767,
+   "id": 14759,
    "type_name": "MetadataObject: DefinedType",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510500,7 +510362,7 @@
    }
   },
   {
-   "id": 14768,
+   "id": 14760,
    "type_name": "MetadataObject: Function",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510519,7 +510381,7 @@
    }
   },
   {
-   "id": 14769,
+   "id": 14761,
    "type_name": "MetadataObject: HTTPService",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510538,7 +510400,7 @@
    }
   },
   {
-   "id": 14770,
+   "id": 14762,
    "type_name": "MetadataObject: HTTPServiceURLTemplate",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510557,7 +510419,7 @@
    }
   },
   {
-   "id": 14771,
+   "id": 14763,
    "type_name": "MetadataObject: IntegrationService",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510576,7 +510438,7 @@
    }
   },
   {
-   "id": 14772,
+   "id": 14764,
    "type_name": "MetadataObject: IntegrationServiceChannel",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510595,7 +510457,7 @@
    }
   },
   {
-   "id": 14773,
+   "id": 14765,
    "type_name": "MetadataObject: Bot",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510614,7 +510476,7 @@
    }
   },
   {
-   "id": 14774,
+   "id": 14766,
    "type_name": "MetadataObject: WebSocketClient",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510633,7 +510495,7 @@
    }
   },
   {
-   "id": 14775,
+   "id": 14767,
    "type_name": "MetadataObject: PaletteColor",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510652,7 +510514,7 @@
    }
   },
   {
-   "id": 14776,
+   "id": 14768,
    "type_name": "MetadataObject: Queue",
    "name": "ДействиеПриОтсутствииОбъектаКонфигурации",
    "english_name": "ActionOnConfigurationObjectMissing",
@@ -510671,7 +510533,7 @@
    }
   },
   {
-   "id": 14777,
+   "id": 14769,
    "type_name": "MetadataObject: Queue",
    "name": "Реквизиты",
    "english_name": "Attributes",
@@ -510690,7 +510552,7 @@
    }
   },
   {
-   "id": 14778,
+   "id": 14770,
    "type_name": "MetadataObject: Queue",
    "name": "АвтоматическаяОбработка",
    "english_name": "AutoProcessing",
@@ -510709,7 +510571,7 @@
    }
   },
   {
-   "id": 14779,
+   "id": 14771,
    "type_name": "MetadataObject: Queue",
    "name": "Измерения",
    "english_name": "Dimensions",
@@ -510728,7 +510590,7 @@
    }
   },
   {
-   "id": 14780,
+   "id": 14772,
    "type_name": "MetadataObject: Queue",
    "name": "МодульМенеджера",
    "english_name": "ManagerModule",
@@ -510747,7 +510609,7 @@
    }
   },
   {
-   "id": 14781,
+   "id": 14773,
    "type_name": "MetadataObject: Queue",
    "name": "РазмерПорцииОбработки",
    "english_name": "ProcessingPortionSize",
@@ -510766,7 +510628,7 @@
    }
   },
   {
-   "id": 14782,
+   "id": 14774,
    "type_name": "MetadataObject: Queue",
    "name": "ВТранзакции",
    "english_name": "Transactioned",
@@ -510785,7 +510647,7 @@
    }
   },
   {
-   "id": 14783,
+   "id": 14775,
    "type_name": "LicenseManagerAvailabilityCheckResult",
    "name": "Доступен",
    "english_name": "Available",
@@ -510804,7 +510666,7 @@
    }
   },
   {
-   "id": 14784,
+   "id": 14776,
    "type_name": "LicenseManagerAvailabilityCheckResult",
    "name": "Описание",
    "english_name": "Description",
@@ -510823,7 +510685,7 @@
    }
   },
   {
-   "id": 14785,
+   "id": 14777,
    "type_name": "LicenseManagerAvailabilityCheckResult",
    "name": "ОписаниеОшибки",
    "english_name": "ErrorDescription",
@@ -510842,7 +510704,7 @@
    }
   },
   {
-   "id": 14786,
+   "id": 14778,
    "type_name": "BinaryDataExternalStorageAccessParameters",
    "name": "КлючПодписиТокенаДоступа",
    "english_name": "AccessTokenSignatureKey",
@@ -510861,7 +510723,7 @@
    }
   },
   {
-   "id": 14787,
+   "id": 14779,
    "type_name": "BinaryDataExternalStorageAccessParameters",
    "name": "ИмяКлючаПодписиТокенаДоступа",
    "english_name": "AccessTokenSignatureKeyName",
@@ -510880,7 +510742,7 @@
    }
   },
   {
-   "id": 14788,
+   "id": 14780,
    "type_name": "BinaryDataExternalStorageAccessParameters",
    "name": "ТипПодписиТокенаДоступа",
    "english_name": "AccessTokenSignatureType",
@@ -510899,7 +510761,7 @@
    }
   },
   {
-   "id": 14789,
+   "id": 14781,
    "type_name": "BinaryDataExternalStorageConnectionParameters",
    "name": "СтрокаПодключения",
    "english_name": "ConnectionString",
@@ -510918,7 +510780,7 @@
    }
   },
   {
-   "id": 14790,
+   "id": 14782,
    "type_name": "BinaryDataExternalStorageManager",
    "name": "ТипХранилища",
    "english_name": "StorageType",
@@ -510937,7 +510799,7 @@
    }
   },
   {
-   "id": 14791,
+   "id": 14783,
    "type_name": "BinaryDataExternalStorageType",
    "name": "ВстроенноеХранилище",
    "english_name": "EmbeddedStorage",
@@ -510953,7 +510815,7 @@
    }
   },
   {
-   "id": 14792,
+   "id": 14784,
    "type_name": "BinaryDataExternalStorageType",
    "name": "S3Хранилище",
    "english_name": "S3Storage",
@@ -510969,7 +510831,7 @@
    }
   },
   {
-   "id": 14793,
+   "id": 14785,
    "type_name": "BinaryDataPlacementUpdateInformation",
    "name": "Начало",
    "english_name": "Begin",
@@ -510988,7 +510850,7 @@
    }
   },
   {
-   "id": 14794,
+   "id": 14786,
    "type_name": "BinaryDataPlacementUpdateInformation",
    "name": "Конец",
    "english_name": "End",
@@ -511007,7 +510869,7 @@
    }
   },
   {
-   "id": 14795,
+   "id": 14787,
    "type_name": "BinaryDataPlacementUpdateInformation",
    "name": "ОписаниеОшибки",
    "english_name": "ErrorDescription",
@@ -511027,7 +510889,7 @@
    }
   },
   {
-   "id": 14796,
+   "id": 14788,
    "type_name": "BinaryDataPlacementUpdateInformation",
    "name": "Состояние",
    "english_name": "State",
@@ -511046,7 +510908,7 @@
    }
   },
   {
-   "id": 14797,
+   "id": 14789,
    "type_name": "BinaryDataStorageAccessTokenVerificationKey",
    "name": "ВремяСоздания",
    "english_name": "CreationTime",
@@ -511065,7 +510927,7 @@
    }
   },
   {
-   "id": 14798,
+   "id": 14790,
    "type_name": "BinaryDataStorageAccessTokenVerificationKey",
    "name": "Ключ",
    "english_name": "Key",
@@ -511084,7 +510946,7 @@
    }
   },
   {
-   "id": 14799,
+   "id": 14791,
    "type_name": "BinaryDataStorageAccessTokenVerificationKey",
    "name": "Имя",
    "english_name": "Name",
@@ -511103,7 +510965,7 @@
    }
   },
   {
-   "id": 14800,
+   "id": 14792,
    "type_name": "TagNDEF",
    "name": "ИдентификаторМетки",
    "english_name": "TagID",
@@ -511123,7 +510985,7 @@
    }
   },
   {
-   "id": 14801,
+   "id": 14793,
    "type_name": "DelayedSpeechToTextParameters",
    "name": "ДополнительныеГрамматики",
    "english_name": "AdditionalGrammar",
@@ -511142,7 +511004,7 @@
    }
   },
   {
-   "id": 14802,
+   "id": 14794,
    "type_name": "DelayedSpeechToTextParameters",
    "name": "ИспользоватьТолькоДополнительныеГрамматики",
    "english_name": "UseAdditionalGrammarsOnly",
@@ -511161,7 +511023,7 @@
    }
   },
   {
-   "id": 14803,
+   "id": 14795,
    "type_name": "PhraseForSpeechToText",
    "name": "КлючКоманды",
    "english_name": "CommandKey",
@@ -511180,7 +511042,7 @@
    }
   },
   {
-   "id": 14804,
+   "id": 14796,
    "type_name": "PhraseForSpeechToText",
    "name": "Ключ",
    "english_name": "Key",
@@ -511199,7 +511061,7 @@
    }
   },
   {
-   "id": 14805,
+   "id": 14797,
    "type_name": "PhraseForSpeechToText",
    "name": "ВариантыФразы",
    "english_name": "PhraseVariants",
@@ -511219,7 +511081,7 @@
    }
   },
   {
-   "id": 14806,
+   "id": 14798,
    "type_name": "SpeechToTextModelDescription",
    "name": "ДоступнаДляРаспознаванияФраз",
    "english_name": "AvailableForSpeechToPhrase",
@@ -511238,7 +511100,7 @@
    }
   },
   {
-   "id": 14807,
+   "id": 14799,
    "type_name": "SpeechToTextStreamingParameters",
    "name": "ТолькоДляВидимойФормы",
    "english_name": "ForVisibleFormOnly",
@@ -511257,7 +511119,7 @@
    }
   },
   {
-   "id": 14808,
+   "id": 14800,
    "type_name": "SpeechToTextStreamingParameters",
    "name": "ОтправлятьДанныеДляУлучшенияРаспознавания",
    "english_name": "SendDataForSpeechToTextImprovement",
@@ -511276,7 +511138,7 @@
    }
   },
   {
-   "id": 14809,
+   "id": 14801,
    "type_name": "SpeechToTextStreamingParameters",
    "name": "ИспользоватьПунктуацию",
    "english_name": "UsePunctuation",
@@ -511295,7 +511157,7 @@
    }
   },
   {
-   "id": 14810,
+   "id": 14802,
    "type_name": "TextToSpeechVoiceDescription",
    "name": "ДоступнаВоВнешнемВарианте",
    "english_name": "AvailableAtExternalVariant",
@@ -511314,7 +511176,7 @@
    }
   },
   {
-   "id": 14811,
+   "id": 14803,
    "type_name": "TextToSpeechVoiceDescription",
    "name": "ДоступнаВЛокальномВарианте",
    "english_name": "AvailableAtLocalVariant",
@@ -511333,7 +511195,7 @@
    }
   },
   {
-   "id": 14812,
+   "id": 14804,
    "type_name": "TextToSpeechVoiceDescription",
    "name": "ДоступнаДляПолучения",
    "english_name": "AvailableForGetting",
@@ -511352,7 +511214,7 @@
    }
   },
   {
-   "id": 14813,
+   "id": 14805,
    "type_name": "TextToSpeechVoiceDescription",
    "name": "ИдентификаторМодели",
    "english_name": "ModelID",
@@ -511371,7 +511233,7 @@
    }
   },
   {
-   "id": 14814,
+   "id": 14806,
    "type_name": "TextToSpeechVoiceDescription",
    "name": "Версия",
    "english_name": "Version",
@@ -511390,7 +511252,7 @@
    }
   },
   {
-   "id": 14815,
+   "id": 14807,
    "type_name": "ArchiveFileEntry",
    "name": "ИмяКакДвоичныеДанные",
    "english_name": "NameAsBinaryData",
@@ -511409,7 +511271,7 @@
    }
   },
   {
-   "id": 14816,
+   "id": 14808,
    "type_name": "ArchiveFileReaderParameters",
    "name": "КодировкаИменФайлов",
    "english_name": "FileNamesEncoding",
@@ -511429,7 +511291,7 @@
    }
   },
   {
-   "id": 14817,
+   "id": 14809,
    "type_name": "LicenseMonitoringBusyLicense",
    "name": "ВремяПодтверждения",
    "english_name": "ConfirmationTime",
@@ -511448,7 +511310,7 @@
    }
   },
   {
-   "id": 14818,
+   "id": 14810,
    "type_name": "LicenseMonitoringBusyLicense",
    "name": "Идентификатор",
    "english_name": "ID",
@@ -511467,7 +511329,7 @@
    }
   },
   {
-   "id": 14819,
+   "id": 14811,
    "type_name": "LicenseMonitoringBusyLicense",
    "name": "ПолучателиЛицензии",
    "english_name": "LicenseRecipients",
@@ -511486,7 +511348,7 @@
    }
   },
   {
-   "id": 14820,
+   "id": 14812,
    "type_name": "LicenseMonitoringBusyLicense",
    "name": "ВидЗапросаЛицензии",
    "english_name": "LicenseRequestType",
@@ -511505,7 +511367,7 @@
    }
   },
   {
-   "id": 14821,
+   "id": 14813,
    "type_name": "LicenseMonitoringBusyLicense",
    "name": "Продукт",
    "english_name": "Product",
@@ -511524,7 +511386,7 @@
    }
   },
   {
-   "id": 14822,
+   "id": 14814,
    "type_name": "LicenseMonitoringBusyLicense",
    "name": "ВремяПолучения",
    "english_name": "ReceiptTime",
@@ -511543,7 +511405,7 @@
    }
   },
   {
-   "id": 14823,
+   "id": 14815,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "Активный",
    "english_name": "Active",
@@ -511562,7 +511424,7 @@
    }
   },
   {
-   "id": 14824,
+   "id": 14816,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "ВремяИзмененияАктивности",
    "english_name": "ActivityChangeTime",
@@ -511581,7 +511443,7 @@
    }
   },
   {
-   "id": 14825,
+   "id": 14817,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "Описание",
    "english_name": "Description",
@@ -511600,7 +511462,7 @@
    }
   },
   {
-   "id": 14826,
+   "id": 14818,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "СрокДействия",
    "english_name": "ExpirationTime",
@@ -511619,7 +511481,7 @@
    }
   },
   {
-   "id": 14827,
+   "id": 14819,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "СрокДействияПривязки",
    "english_name": "FingerprintExpirationTime",
@@ -511638,7 +511500,7 @@
    }
   },
   {
-   "id": 14828,
+   "id": 14820,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "РасхожденияПривязки",
    "english_name": "FingerprintMismatches",
@@ -511657,7 +511519,7 @@
    }
   },
   {
-   "id": 14829,
+   "id": 14821,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "Идентификатор",
    "english_name": "ID",
@@ -511676,7 +511538,7 @@
    }
   },
   {
-   "id": 14830,
+   "id": 14822,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "КоличествоЗанятыхЛицензий",
    "english_name": "InUseLicenseCount",
@@ -511695,7 +511557,7 @@
    }
   },
   {
-   "id": 14831,
+   "id": 14823,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "ИдентификаторКлючаЗащиты",
    "english_name": "LicenseDongleID",
@@ -511714,7 +511576,7 @@
    }
   },
   {
-   "id": 14832,
+   "id": 14824,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "ИмяФайлаЛицензии",
    "english_name": "LicenseFileName",
@@ -511733,7 +511595,7 @@
    }
   },
   {
-   "id": 14833,
+   "id": 14825,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "МенеджерЛицензий",
    "english_name": "LicenseManager",
@@ -511752,7 +511614,7 @@
    }
   },
   {
-   "id": 14834,
+   "id": 14826,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "ВидЛицензии",
    "english_name": "LicenseType",
@@ -511771,7 +511633,7 @@
    }
   },
   {
-   "id": 14835,
+   "id": 14827,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "КоличествоПредметовЛицензирования",
    "english_name": "LicensingSubjectCount",
@@ -511790,7 +511652,7 @@
    }
   },
   {
-   "id": 14836,
+   "id": 14828,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "МаксимальноеКоличествоЗанятыхЛицензий",
    "english_name": "MaxInUseLicenseCount",
@@ -511809,7 +511671,7 @@
    }
   },
   {
-   "id": 14837,
+   "id": 14829,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "СоставПродукта",
    "english_name": "ProductContent",
@@ -511828,7 +511690,7 @@
    }
   },
   {
-   "id": 14838,
+   "id": 14830,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "ВремяПроизводства",
    "english_name": "ProductionTime",
@@ -511847,7 +511709,7 @@
    }
   },
   {
-   "id": 14839,
+   "id": 14831,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "РегистрационныйНомер",
    "english_name": "RegistrationNumber",
@@ -511866,7 +511728,7 @@
    }
   },
   {
-   "id": 14840,
+   "id": 14832,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "ВремяЗапроса",
    "english_name": "RequestTime",
@@ -511885,7 +511747,7 @@
    }
   },
   {
-   "id": 14841,
+   "id": 14833,
    "type_name": "LicenseMonitoringInstalledProduct",
    "name": "КоличествоИспользуемыхПинкодов",
    "english_name": "UsedPinCount",
@@ -511904,7 +511766,7 @@
    }
   },
   {
-   "id": 14842,
+   "id": 14834,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "ВерсияПриложения",
    "english_name": "ApplicationVersion",
@@ -511923,7 +511785,7 @@
    }
   },
   {
-   "id": 14843,
+   "id": 14835,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "АдресКомпьютера",
    "english_name": "ComputerAddress",
@@ -511942,7 +511804,7 @@
    }
   },
   {
-   "id": 14844,
+   "id": 14836,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "ИмяКомпьютера",
    "english_name": "ComputerName",
@@ -511961,7 +511823,7 @@
    }
   },
   {
-   "id": 14845,
+   "id": 14837,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "Описание",
    "english_name": "Description",
@@ -511980,7 +511842,7 @@
    }
   },
   {
-   "id": 14846,
+   "id": 14838,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "ПараметрыПривязки",
    "english_name": "FingerprintParameters",
@@ -511999,7 +511861,7 @@
    }
   },
   {
-   "id": 14847,
+   "id": 14839,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "Идентификатор",
    "english_name": "ID",
@@ -512018,7 +511880,7 @@
    }
   },
   {
-   "id": 14848,
+   "id": 14840,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "Порт",
    "english_name": "Port",
@@ -512037,7 +511899,7 @@
    }
   },
   {
-   "id": 14849,
+   "id": 14841,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "ИдентификаторПроцесса",
    "english_name": "ProcessID",
@@ -512056,7 +511918,7 @@
    }
   },
   {
-   "id": 14850,
+   "id": 14842,
    "type_name": "LicenseMonitoringLicenseManager",
    "name": "ВремяЗапуска",
    "english_name": "StartTime",
@@ -512075,7 +511937,7 @@
    }
   },
   {
-   "id": 14851,
+   "id": 14843,
    "type_name": "LicenseMonitoringLicenseManagerSearchParameters",
    "name": "АдресаМенеджеровЛицензий",
    "english_name": "LicenseManagerAddresses",
@@ -512095,7 +511957,7 @@
    }
   },
   {
-   "id": 14852,
+   "id": 14844,
    "type_name": "LicenseMonitoringLicenseManagerSearchParameters",
    "name": "ПортыПоискаМенеджеровЛицензий",
    "english_name": "LicenseManagerLookupPorts",
@@ -512115,7 +511977,7 @@
    }
   },
   {
-   "id": 14853,
+   "id": 14845,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ВидПриложения",
    "english_name": "ApplicationType",
@@ -512134,7 +511996,7 @@
    }
   },
   {
-   "id": 14854,
+   "id": 14846,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ВерсияПриложения",
    "english_name": "ApplicationVersion",
@@ -512153,7 +512015,7 @@
    }
   },
   {
-   "id": 14855,
+   "id": 14847,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "IPАдресКлиента",
    "english_name": "ClientIPAddress",
@@ -512172,7 +512034,7 @@
    }
   },
   {
-   "id": 14856,
+   "id": 14848,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ИмяКомпьютера",
    "english_name": "ComputerName",
@@ -512191,7 +512053,7 @@
    }
   },
   {
-   "id": 14857,
+   "id": 14849,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ВремяПодтверждения",
    "english_name": "ConfirmationTime",
@@ -512210,7 +512072,7 @@
    }
   },
   {
-   "id": 14858,
+   "id": 14850,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ОбластьДанных",
    "english_name": "DataZone",
@@ -512229,7 +512091,7 @@
    }
   },
   {
-   "id": 14859,
+   "id": 14851,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "Описание",
    "english_name": "Description",
@@ -512248,7 +512110,7 @@
    }
   },
   {
-   "id": 14860,
+   "id": 14852,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ИмяФайла",
    "english_name": "FileName",
@@ -512267,7 +512129,7 @@
    }
   },
   {
-   "id": 14861,
+   "id": 14853,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "СтрокаСоединенияИнформационнойБазы",
    "english_name": "InfoBaseConnectionString",
@@ -512286,7 +512148,7 @@
    }
   },
   {
-   "id": 14862,
+   "id": 14854,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "URLИнформационнойБазы",
    "english_name": "InfoBaseURL",
@@ -512305,7 +512167,7 @@
    }
   },
   {
-   "id": 14863,
+   "id": 14855,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ИдентификаторПроцесса",
    "english_name": "ProcessID",
@@ -512324,7 +512186,7 @@
    }
   },
   {
-   "id": 14864,
+   "id": 14856,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ВремяПолучения",
    "english_name": "ReceiptTime",
@@ -512343,7 +512205,7 @@
    }
   },
   {
-   "id": 14865,
+   "id": 14857,
    "type_name": "LicenseMonitoringLicenseRecipient",
    "name": "ИмяПользователя",
    "english_name": "UserName",
@@ -512362,7 +512224,7 @@
    }
   },
   {
-   "id": 14866,
+   "id": 14858,
    "type_name": "MonitoringAvailabilityExternalResourceManager",
    "name": "Адрес",
    "english_name": "Address",
@@ -512381,7 +512243,7 @@
    }
   },
   {
-   "id": 14867,
+   "id": 14859,
    "type_name": "MonitoringAvailabilityExternalResourceManager",
    "name": "ПериодПроверкиДоступности",
    "english_name": "AvailabilityCheckPeriod",
@@ -512400,7 +512262,7 @@
    }
   },
   {
-   "id": 14868,
+   "id": 14860,
    "type_name": "MonitoringAvailabilityExternalResourceManager",
    "name": "ПроверятьДоступностьСоВсехКлиентов",
    "english_name": "CheckAvailabilityWithAllClients",
@@ -512419,7 +512281,7 @@
    }
   },
   {
-   "id": 14869,
+   "id": 14861,
    "type_name": "MonitoringAvailabilityExternalResourceManager",
    "name": "Идентификатор",
    "english_name": "ID",
@@ -512438,7 +512300,7 @@
    }
   },
   {
-   "id": 14870,
+   "id": 14862,
    "type_name": "MonitoringAvailabilityExternalResourceManager",
    "name": "РазмерТестовыхДанных",
    "english_name": "TestDataSize",
@@ -512457,7 +512319,7 @@
    }
   },
   {
-   "id": 14871,
+   "id": 14863,
    "type_name": "GanttChart",
    "name": "НачальнаяГраницаРедактированияИнтервала",
    "english_name": "IntervalEditBeginBorder",
@@ -512477,7 +512339,7 @@
    }
   },
   {
-   "id": 14872,
+   "id": 14864,
    "type_name": "GanttChart",
    "name": "КонечнаяГраницаРедактированияИнтервала",
    "english_name": "IntervalEditEndBorder",
@@ -512497,7 +512359,7 @@
    }
   },
   {
-   "id": 14873,
+   "id": 14865,
    "type_name": "GanttChart",
    "name": "ШагРедактированияИнтервала",
    "english_name": "IntervalEditStep",
@@ -512516,7 +512378,7 @@
    }
   },
   {
-   "id": 14874,
+   "id": 14866,
    "type_name": "InfoBaseUser",
    "name": "АутентификацияРазрешена",
    "english_name": "AuthenticationAllowed",
@@ -512535,7 +512397,7 @@
    }
   },
   {
-   "id": 14875,
+   "id": 14867,
    "type_name": "InfoBaseUser",
    "name": "ДатаКонцаРазрешенногоПериодаАутентификации",
    "english_name": "AuthenticationAllowedPeriodEndDate",
@@ -512554,7 +512416,7 @@
    }
   },
   {
-   "id": 14876,
+   "id": 14868,
    "type_name": "InfoBaseUser",
    "name": "ДатаНачалаРазрешенногоПериодаАутентификации",
    "english_name": "AuthenticationAllowedPeriodStartDate",
@@ -512573,7 +512435,7 @@
    }
   },
   {
-   "id": 14877,
+   "id": 14869,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "Активен",
    "english_name": "Active",
@@ -512592,7 +512454,7 @@
    }
   },
   {
-   "id": 14878,
+   "id": 14870,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "ТекстДляОкнаАутентификации",
    "english_name": "AuthenticationWindowText",
@@ -512611,7 +512473,7 @@
    }
   },
   {
-   "id": 14879,
+   "id": 14871,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "УвеличенныйМинимальныйИнтервалПовтораПодтверждения",
    "english_name": "IncreasedMinVerificationRepeatInterval",
@@ -512630,7 +512492,7 @@
    }
   },
   {
-   "id": 14880,
+   "id": 14872,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "МаксимальноеКоличествоНеуспешныхПопыток",
    "english_name": "MaxUnsuccessfulAttemptsCount",
@@ -512649,7 +512511,7 @@
    }
   },
   {
-   "id": 14881,
+   "id": 14873,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "МинимальныйИнтервалПовтораПодтверждения",
    "english_name": "MinVerificationRepeatInterval",
@@ -512668,7 +512530,7 @@
    }
   },
   {
-   "id": 14882,
+   "id": 14874,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "КоличествоНеуспешныхПопытокДоУвеличенияИнтервалаПовтораПодтверждения",
    "english_name": "UnsuccessfulAttemptsCountBeforeIncreaseVerificationRepeatInterval",
@@ -512687,7 +512549,7 @@
    }
   },
   {
-   "id": 14883,
+   "id": 14875,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "ДлинаКодаПодтверждения",
    "english_name": "VerificationCodeLength",
@@ -512706,7 +512568,7 @@
    }
   },
   {
-   "id": 14884,
+   "id": 14876,
    "type_name": "SecondAuthenticationFactorSettingTemplate",
    "name": "ВремяВводаПодтверждения",
    "english_name": "VerificationValidityTime",
@@ -512723,6 +512585,193 @@
     "mobile_client": false,
     "external_connection": false
    }
+  },
+  {
+   "type_name": "CollaborationSystemCommandSource",
+   "name": "ИнформацияОВидеоконференции",
+   "english_name": "VideoconferenceInformation",
+   "property_types": [
+    "ИсточникКомандСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14877
+  },
+  {
+   "type_name": "CollaborationSystemCommandSource",
+   "name": "Обсуждение",
+   "english_name": "Conversation",
+   "property_types": [
+    "ИсточникКомандСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14878
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ИзменитьЗаголовокОбсуждения",
+   "english_name": "ChangeConversationTitle",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14879
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ВыйтиИзВидеоконференции",
+   "english_name": "LeaveVideoconference",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14880
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПокинутьОбсуждение",
+   "english_name": "LeaveConversation",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14881
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПодготовитьРасшифровкуИКонспектВидеоконференции",
+   "english_name": "PrepareVideoconferenceSummaryAndTranscription",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14882
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПодготовитьКонспектВидеоконференции",
+   "english_name": "PrepareVideoconferenceSummary",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14883
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПерейтиКОбсуждению",
+   "english_name": "GotoConversation",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14884
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПовторитьВидеоконференцию",
+   "english_name": "RepeatVideoconference",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14885
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПодготовитьРасшифровкуВидеоконференции",
+   "english_name": "PrepareVideoconferenceTranscription",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14886
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПолучитьНавигационнуюСсылкуВидеоконференции",
+   "english_name": "GetVideoconferenceURL",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14887
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПодключитьсяКВидеоконференции",
+   "english_name": "JoinVideoconference",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14888
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПолучитьНавигационнуюСсылкуОбсуждения",
+   "english_name": "GetConversationURL",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14889
+  },
+  {
+   "type_name": "CollaborationSystemStandardCommand",
+   "name": "ПометитьОбсуждениеКакПрочитанное",
+   "english_name": "MarkConversationAsRead",
+   "property_types": [
+    "СтандартнаяКомандаСистемыВзаимодействия"
+   ],
+   "is_readonly": true,
+   "context": null,
+   "min_version": "8.5.4",
+   "id": 14890
+  },
+  {
+   "type_name": "SpeechToTextPhraseData",
+   "name": "ВремяОкончания",
+   "english_name": "EndTime",
+   "property_types": [
+    "Число"
+   ],
+   "is_readonly": true,
+   "context": {
+    "thick_client": true,
+    "thin_client": true,
+    "web_client": true,
+    "server": true,
+    "mobile_client": true,
+    "external_connection": false
+   },
+   "min_version": "8.5.4",
+   "id": 14891
   }
  ]
 }
