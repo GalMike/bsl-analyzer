@@ -126,6 +126,7 @@ const DATAFLOW_DIAGNOSTICS: &[DiagnosticCode] =
 pub(crate) const WEAVING_DIAGNOSTICS: &[DiagnosticCode] = &[
     DiagnosticCode::WeavingSignatureMismatch,
     DiagnosticCode::WeavingAnnotationNotApplicable,
+    DiagnosticCode::WeavingTargetNotFound,
     DiagnosticCode::ExtensionMethodVisibleMode,
 ];
 

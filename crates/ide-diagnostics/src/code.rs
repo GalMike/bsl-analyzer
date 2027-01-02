@@ -207,6 +207,7 @@ pub enum DiagnosticCode {
     TransferringParametersBetweenClientAndServer,
     UnsafeFindByCode,
     WeavingAnnotationNotApplicable,
+    WeavingTargetNotFound,
     WeavingSignatureMismatch,
 
     UnresolvedName,

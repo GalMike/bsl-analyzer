@@ -56,6 +56,10 @@ fn setup() -> Fixture {
 }
 
 fn setup_with(base: &str, ext: &str) -> Fixture {
+    setup_at("CommonModules/М/Ext/Module.bsl", base, ext)
+}
+
+fn setup_at(module: &str, base: &str, ext: &str) -> Fixture {
     let temp = stdx::test_temp::tempdir().unwrap();
     let main_root = temp.path().join("src/cf");
     let ext_root = temp.path().join("src/cfe/X");
@@ -72,8 +76,8 @@ fn setup_with(base: &str, ext: &str) -> Fixture {
     let main_file = FileId(0);
     let ext_file = FileId(1);
     let mut file_set = FileSet::default();
-    let main_path = main_root.join("CommonModules/М/Ext/Module.bsl");
-    let ext_path = ext_root.join("CommonModules/М/Ext/Module.bsl");
+    let main_path = main_root.join(module);
+    let ext_path = ext_root.join(module);
     file_set.insert(main_file, VfsPath::new(main_path.to_string_lossy().as_ref()));
     file_set.insert(ext_file, VfsPath::new(ext_path.to_string_lossy().as_ref()));
     db.set_source_root(SourceRootId(0), SourceRoot::new_local(file_set));
@@ -496,4 +500,65 @@ fn an_object_name_case_variant_never_pairs() {
         "объект м — не объект М: регистр имени значим"
     );
     assert!(ide_db::weaving_target(db, fx.ext_file).is_none());
+}
+
+const TARGET_BASE: &str =
+    "Процедура Доступный() Экспорт\nКонецПроцедуры\n\nПроцедура Закрытый()\nКонецПроцедуры";
+
+fn missing_targets(ext: &str) -> Vec<String> {
+    let fx = setup_with(TARGET_BASE, ext);
+    fx.analysis
+        .diagnostics(fx.ext_file, &DiagnosticsConfig::all_enabled())
+        .into_iter()
+        .filter(|d| d.code == ide::DiagnosticCode::WeavingTargetNotFound)
+        .map(|d| ext[d.range].to_string())
+        .collect()
+}
+
+#[test]
+fn weaving_missing_target_is_reported_on_the_annotation_string() {
+    for annotation in ["Перед", "После", "Вместо", "ИзменениеИКонтроль", "Before", "Around"]
+    {
+        let ext = format!("&{annotation}(\"Удаленный\")\nПроцедура Расш1_Тест()\nКонецПроцедуры");
+        assert_eq!(missing_targets(&ext), ["\"Удаленный\""], "&{annotation}");
+    }
+}
+
+#[test]
+fn weaving_target_in_another_letter_case_is_reported() {
+    let ext = "&После(\"доступный\")\nПроцедура Расш1_Тест()\nКонецПроцедуры";
+    assert_eq!(missing_targets(ext), ["\"доступный\""]);
+}
+
+#[test]
+fn weaving_existing_target_is_clean() {
+    for name in ["Доступный", "Закрытый"] {
+        let ext = format!("&Перед(\"{name}\")\nПроцедура Расш1_Тест()\nКонецПроцедуры");
+        assert!(missing_targets(&ext).is_empty(), "{name}");
+    }
+}
+
+#[test]
+fn weaving_application_event_is_not_a_missing_target() {
+    let cases = [
+        ("Процедура СвойМетод()\nКонецПроцедуры", "ПриНачалеРаботыСистемы"),
+        ("Процедура приначалеработысистемы()\nКонецПроцедуры", "ПриНачалеРаботыСистемы"),
+    ];
+    for (base, target) in cases {
+        let ext = format!("&После(\"{target}\")\nПроцедура Расш1_Тест()\nКонецПроцедуры");
+        let fx = setup_at("Ext/ManagedApplicationModule.bsl", base, &ext);
+        let diags = fx.analysis.diagnostics(fx.ext_file, &DiagnosticsConfig::all_enabled());
+        assert!(
+            !diags.iter().any(|d| d.code == ide::DiagnosticCode::WeavingTargetNotFound),
+            "{target} over {base}",
+        );
+    }
+}
+
+#[test]
+fn weaving_existing_target_with_other_parameters_reports_only_the_signature() {
+    let fx = setup_with(SIG_BASE, SIG_EXT_BAD);
+    let diags = fx.analysis.diagnostics(fx.ext_file, &DiagnosticsConfig::all_enabled());
+    assert!(!diags.iter().any(|d| d.code == ide::DiagnosticCode::WeavingTargetNotFound));
+    assert!(diags.iter().any(|d| d.code == ide::DiagnosticCode::WeavingSignatureMismatch));
 }
