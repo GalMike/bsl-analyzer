@@ -20,10 +20,17 @@ The diagnostic reports unlimited-length string fields used in:
 - `GROUP BY` (`СГРУППИРОВАТЬ ПО`);
 - `ORDER BY` (`УПОРЯДОЧИТЬ ПО`);
 - `SELECT DISTINCT` (`ВЫБРАТЬ РАЗЛИЧНЫЕ`);
-- `TOTALS BY` (`ИТОГИ ... ПО`).
+- `TOTALS BY` (`ИТОГИ ... ПО`);
+- the argument of the aggregate functions `SUM`, `AVG`, `MIN`, `MAX`, `COUNT`.
+  The platform allows these functions in the `TOTALS` clause.
+
+The result of `CAST(... AS STRING)` without a length is an unlimited-length
+string as well. To the left of `IN (SELECT ...)` such a cast of a bounded string
+is allowed and is not reported.
 
 To use such a field in these positions, cast it to a bounded-length string
-with `ВЫРАЗИТЬ(... КАК СТРОКА(N))`. Pattern matching with `ПОДОБНО` (`LIKE`)
+with `ВЫРАЗИТЬ(... КАК СТРОКА(N))`. Characters after `N` are dropped, so choose the
+length by the data. Pattern matching with `ПОДОБНО` (`LIKE`)
 and `NULL` checks (`ЕСТЬ NULL`) are allowed by the platform and are not
 reported.
 
