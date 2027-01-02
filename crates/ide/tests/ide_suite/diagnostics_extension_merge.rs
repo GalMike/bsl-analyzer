@@ -497,3 +497,39 @@ fn an_object_name_case_variant_never_pairs() {
     );
     assert!(ide_db::weaving_target(db, fx.ext_file).is_none());
 }
+
+const TARGET_BASE: &str =
+    "Процедура Доступный() Экспорт\nКонецПроцедуры\n\nПроцедура Закрытый()\nКонецПроцедуры";
+
+fn missing_targets(ext: &str) -> Vec<String> {
+    let fx = setup_with(TARGET_BASE, ext);
+    fx.analysis
+        .diagnostics(fx.ext_file, &DiagnosticsConfig::all_enabled())
+        .into_iter()
+        .filter(|d| d.code == ide::DiagnosticCode::WeavingTargetNotFound)
+        .map(|d| ext[d.range].to_string())
+        .collect()
+}
+
+#[test]
+fn weaving_missing_target_is_reported_on_the_annotation_string() {
+    for annotation in ["Перед", "После", "Вместо", "ИзменениеИКонтроль", "Before", "Around"]
+    {
+        let ext = format!("&{annotation}(\"Удаленный\")\nПроцедура Расш1_Тест()\nКонецПроцедуры");
+        assert_eq!(missing_targets(&ext), ["\"Удаленный\""], "&{annotation}");
+    }
+}
+
+#[test]
+fn weaving_target_in_another_letter_case_is_reported() {
+    let ext = "&После(\"доступный\")\nПроцедура Расш1_Тест()\nКонецПроцедуры";
+    assert_eq!(missing_targets(ext), ["\"доступный\""]);
+}
+
+#[test]
+fn weaving_existing_target_is_clean() {
+    for name in ["Доступный", "Закрытый"] {
+        let ext = format!("&Перед(\"{name}\")\nПроцедура Расш1_Тест()\nКонецПроцедуры");
+        assert!(missing_targets(&ext).is_empty(), "{name}");
+    }
+}
