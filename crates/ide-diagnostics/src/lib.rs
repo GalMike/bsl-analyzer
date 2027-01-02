@@ -463,6 +463,9 @@ pub fn apply_extension_merge_with_suppressed<'db>(
                 standalone.extend(safe_collect("merge:weaving_annotation", || {
                     handlers::weaving_annotation_not_applicable::check(&std_ctx, &base_symbols)
                 }));
+                standalone.extend(safe_collect("merge:weaving_target", || {
+                    handlers::weaving_target_not_found::check(&std_ctx, &base_symbols)
+                }));
                 standalone.extend(safe_collect("merge:extension_visible_mode", || {
                     handlers::extension_method_visible_mode::check(
                         &std_ctx,

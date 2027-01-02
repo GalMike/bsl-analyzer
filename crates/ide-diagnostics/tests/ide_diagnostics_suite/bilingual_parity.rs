@@ -72,6 +72,10 @@ const EXCLUSIONS_DOCUMENTED: &[(DiagnosticCode, &str)] = &[
         "structural annotation/method-kind check across an ext/base module pair; no identifier lookup",
     ),
     (
+        DiagnosticCode::WeavingTargetNotFound,
+        "annotation target lookup across an ext/base module pair; the name is matched as written",
+    ),
+    (
         DiagnosticCode::ExtensionMethodVisibleMode,
         "structural execution-environment subset comparison across an ext/base module pair; requires paired CFE metadata",
     ),
@@ -1132,7 +1136,7 @@ EndFunction"#,
 #[test]
 fn bilingual_inventory_has_expected_size() {
     let all = all_codes();
-    assert_eq!(all.len(), 280, "update the bilingual inventory when DiagnosticCode changes");
+    assert_eq!(all.len(), 281, "update the bilingual inventory when DiagnosticCode changes");
 }
 
 #[test]

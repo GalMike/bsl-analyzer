@@ -251,6 +251,7 @@ pub fn standards(code: DiagnosticCode) -> &'static [u16] {
         DiagnosticCode::TransferringParametersBetweenClientAndServer => &[487],
         DiagnosticCode::UnsafeFindByCode => &[],
         DiagnosticCode::WeavingAnnotationNotApplicable => &[],
+        DiagnosticCode::WeavingTargetNotFound => &[],
         DiagnosticCode::WeavingSignatureMismatch => &[],
         DiagnosticCode::ChangeAndValidateInsteadOfAround => &[],
         DiagnosticCode::ExtensionMethodVisibleMode => &[],

@@ -279,6 +279,7 @@ pub mod value_is_filled_of_boolean;
 pub mod virtual_table_call_without_parameters;
 pub mod weaving_annotation_not_applicable;
 pub mod weaving_signature_mismatch;
+pub mod weaving_target_not_found;
 pub mod wrong_data_path_for_form_elements;
 pub mod wrong_http_service_handler;
 pub mod wrong_type_function_usage;
@@ -657,6 +658,7 @@ pub fn get_metadata(code: DiagnosticCode) -> Option<&'static DiagnosticMetadata>
             Some(&weaving_annotation_not_applicable::METADATA)
         }
         DiagnosticCode::WeavingSignatureMismatch => Some(&weaving_signature_mismatch::METADATA),
+        DiagnosticCode::WeavingTargetNotFound => Some(&weaving_target_not_found::METADATA),
 
         DiagnosticCode::DataExchangeLoading => Some(&data_exchange_loading::METADATA),
         DiagnosticCode::ExecuteExternalCode => Some(&execute_external_code::METADATA),
