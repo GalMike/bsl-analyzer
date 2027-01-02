@@ -210,7 +210,7 @@ EFFECTS: list[P] = [
     P("metadata form", "object_type", "dump", {"object_name": "Контрагенты"}, "Справочник", lambda a, b: "ФормаВыбора" in a.text, "формы справочника"),
     P("metadata form", "object_name", "dump", {"object_type": "Справочник"}, "Контрагенты", lambda a, b: "ФормаВыбора" in a.text, "формы контрагентов"),
     P("metadata form", "form_name", "dump", ORDER, "ФормаДокумента", lambda a, b: "КонтрагентПриИзменении" in a.text and "КонтрагентПриИзменении" not in b.text, "состав формы документа"),
-    P("metadata form", "root_id", "ext", {**ORDER, "form_name": "др_Форма"}, "Доработки", lambda a, b: "др_Поле" in a.text and "др_Поле" not in b.text, "форма расширения"),
+    P("metadata form", "root_id", "ext", ORDER, "", lambda a, b: "ФормаДокумента" in a.text and "др_Форма" not in a.text and "др_Форма" in b.text, "только формы основной конфигурации"),
     P("metadata form", "mode", "dump", ORDER, "infobase", lambda a, b: a.refuses("infobase"), "отказ: формы читаются из исходников", allow_refusal=True),
     P("metadata form", "max_output_tokens", "dump", {**ORDER, "form_name": "ФормаДокумента", }, 60, lambda a, b: budget_refusal(a) or (a.ok and not a.soft and size(a) < size(b)), "короче", allow_refusal=True),
     P("metadata template", "object_type", "dump", {"object_name": "АнализПродаж"}, "Отчет", lambda a, b: "ОсновнаяСхема" in a.text, "макет отчёта"),
