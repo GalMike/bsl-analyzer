@@ -164,7 +164,10 @@ use crate::graph::input::{db_for_files_in_snapshot, GraphBatchSnapshot};
 // 49: `ПродолжитьВызов` inside an `&Вместо` interceptor is a `call` edge to the method it
 // replaces. Older graphs lack those edges, and the `unresolved_calls` rows of the interceptors
 // without an original, for unchanged sources.
-pub(crate) const SCHEMA_VERSION: u32 = 49;
+// 51: columns of a nested query and of a temporary table are named as the platform names them,
+// and an unaliased standard field answers to both spellings. A dereference through such a column
+// yields other edges for unchanged sources. 50 is taken by a change still in review.
+pub(crate) const SCHEMA_VERSION: u32 = 51;
 
 /// One file's persisted identity in the `files` table: its complete content hash,
 /// a compact projection retained for the existing drift API, and (for `.bsl`) its
